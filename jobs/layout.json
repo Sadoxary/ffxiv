@@ -211,8 +211,8 @@
   {
     "title": "Машинист",
     "id": "machinist",
-    "scale": 100,
-    "x": 0,
+    "scale": 98,
+    "x": -13,
     "y": 0,
     "mScale": 100,
     "mX": 0,
