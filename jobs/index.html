@@ -1,0 +1,91 @@
+<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset=utf-8><title>FFXIV UNITE · Профессии</title>
+<style>
+@font-face{font-family:book;src:url(cormorant.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#fff4e2;background:#060f20;font:20px book}main{position:relative;overflow:hidden;height:100vh;min-height:640px;isolation:isolate;background:linear-gradient(90deg,#050e20 6%,#08152af7 29%,#051428a0 47%,#06142a15 76%,#07152993),linear-gradient(#050e21c9,transparent 47%,#071327f2),var(--bg) center/cover}
+header,nav,footer,.logo,.tags{display:flex;align-items:center}header,footer{margin:0 4%;justify-content:space-between}header{height:10%;border-bottom:1px solid #efcc8344}.logo{gap:10px;font:21px Georgia}.logo img{width:53px}.logo small{display:block;font:15px book;letter-spacing:1px}nav{gap:3vw;height:100%}b{color:#ffdc9e;font-weight:400}nav b{border-bottom:1px solid;height:100%;display:grid;place-items:center;position:relative}nav b:after{content:'◆';position:absolute;bottom:-9px;font-size:13px;text-shadow:0 0 12px orange}
+aside{position:absolute;top:21%;left:4.2%;display:grid;gap:21px;justify-items:center;color:#e6c691}aside i{display:grid;place-items:center;width:65px;height:65px;background:#102239;border:1px solid #c8d2df77;border-radius:50%;font:24px Georgia;color:#b6c4df}i.sel{background:#121625 url(viper.png) center 0/400% auto;border:2px solid #edcd96;box-shadow:0 0 0 5px #061124,0 0 0 6px #cfb180,0 0 22px #efcc8355}
+section{position:absolute;top:28%;left:15%;width:32%}label,.tags,footer{font:12px Segoe UI,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#edd09c}h1{font:6.7vw/1 book;margin:28px 0 18px}.tags{gap:12px;letter-spacing:1px}.tags span{color:white;letter-spacing:1px}p{font:17px/1.7 Segoe UI;color:#d0daeb;max-width:390px;margin:26px 0 32px}.link{display:inline-block;padding:11px 0;border-bottom:1px solid #ffdc9e80;color:#ffdc9e}footer{position:absolute;bottom:0;width:92%;height:9%;border-top:1px solid #efcc8344;font-size:11px;letter-spacing:1px;color:#bed0e1}
+.ring{position:absolute;left:71%;top:48%;width:44vw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:100%;border:1px solid #ffdf9e70;outline:1px dashed #ffdf9e60;outline-offset:12px;background:radial-gradient(#ffdb9430,#9bd9ff30,transparent 72%);box-shadow:0 0 90px #6dbaff47}.ring:after{content:"";position:absolute;inset:14%;border:1px solid #ffdf9e40;transform:rotate(45deg)}.name{position:absolute;left:44%;top:35%;font:18vw/.9 Georgia;color:transparent;-webkit-text-stroke:1px #fff3da44;letter-spacing:-.05em}.figure{position:absolute;left:71%;transform:translateX(-50%);bottom:10%;height:min(77vh,43vw);filter:drop-shadow(0 10px 24px #020814bb)}.tab{position:absolute;left:15%;top:14%;display:flex;gap:24px;font-size:18px}.right{font:15px book;letter-spacing:0;text-transform:none}
+button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:hover,button:hover{color:#ffe0a2;text-shadow:0 0 12px #fff8}aside{top:50%;transform:translateY(-46%);gap:26px}aside button.pic{border:1px solid #e6dfc3a6;width:78px;height:78px;position:relative;border-radius:50%;background-color:#22364d;background-repeat:no-repeat;box-shadow:0 4px 14px #0007}aside button.on{outline:2px solid #fad795;outline-offset:4px;box-shadow:0 0 34px #ffc65970}section{top:26%;width:31%}.name{font-size:14vw;left:48%;top:36%;opacity:.72}.ring{width:39vw;top:51%}.figure{bottom:11%;height:min(75vh,42vw)}.tab{font-size:17px;gap:22px}
+.pic i,.emblem,.role{display:block;width:40px;height:40px;border-radius:5px;background:url(jobs.png) -780px var(--y);box-shadow:0 0 0 1px #e6cf93}
+.pic i{position:absolute;bottom:-6px;right:-7px;transform:scale(.62);transform-origin:bottom right}
+.role{background:url(roles.png);width:56px;height:56px;transform:scale(.55);margin:-12px;border-radius:10px}
+h1{font-size:clamp(58px,5.3vw,90px);margin:0}.title{display:flex;align-items:center;gap:20px;margin:17px 0 14px}
+.info{border-block:1px solid #eed39b66;padding:13px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}.info>div{display:flex;align-items:center;gap:12px}.info small{display:block;font:10px/1.6 Segoe UI;letter-spacing:1.6px;color:#e8c794;text-transform:uppercase}.info span{font-size:20px}
+p{margin:21px 0 14px;max-width:410px}.place{position:absolute;bottom:13%;right:5%;text-align:right;text-shadow:0 1px 5px #000;background:#051021ad;padding:10px 15px;border-right:2px solid #e3c48d;font-size:21px}.place small{font:11px Segoe UI;display:block;letter-spacing:2px;color:var(--gold,#ffd591);text-transform:uppercase}
+footer{letter-spacing:1px}.right{color:#ded9cc}.link{font-size:21px}
+aside button.pic{width:66px;height:66px}aside button.pic:nth-child(n+5) i{bottom:12px;right:12px;transform:none}.title h1{font-size:min(4vw,62px)}aside{gap:clamp(5px,1.4vh,15px);transform:translateY(-50%)}aside button.pic{width:clamp(44px,7vh,66px);height:clamp(44px,7vh,66px)}aside button.pic:nth-child(n+5){background-size:cover!important;display:grid;place-items:center}aside button.pic:nth-child(n+5) i{position:static}.title h1{font-size:min(3.55vw,56px)}aside{gap:1vh}aside button.pic{width:min(6.6vh,60px);height:min(6.6vh,60px)}aside{gap:0.85vh}aside button.pic{width:5.25vh;height:5.25vh}aside button.pic:nth-child(n+5) i{transform:scale(.84);transform-origin:center}#dots{white-space:nowrap}#dots button{padding:3px}aside{left:3%;grid-template-columns:repeat(2,1fr);gap:1.55vh 12px}aside button:first-child,aside button:last-child{grid-column:1/-1}aside button.pic{width:min(6vh,4vw);height:min(6vh,4vw);padding:0}aside button.pic:nth-child(n+5) i{transform:scale(.88)}#dots{font-size:11px}aside{gap:clamp(7px,1.55vh,16px) 14px}
+aside button.pic{display:grid;place-items:center;width:44px;height:44px;background:#111c2c;border-radius:7px;border:1px solid #b49b73;outline:none;box-shadow:0 3px 8px #0006}
+aside button.pic i,aside button.pic:nth-child(n+5) i,.title .emblem{position:static;transform:none;width:38px;height:38px;background-position:-218px calc(var(--y) - 1px);border-radius:4px;box-shadow:none}
+aside button.pic:not(.on) i{filter:brightness(.82)}
+aside button.pic:hover i,aside button.pic:focus-visible i{filter:brightness(1.12)}
+aside button.pic.on,aside button.pic:focus-visible{outline:2px solid #ffda92;outline-offset:2px;border-color:#ffc86e;box-shadow:0 0 16px #f4ca7355}
+.title .emblem{border:2px solid #efcd92;box-sizing:content-box}
+@media(max-height:745px){aside{gap:9px 14px;scale:.88;transform-origin:top left}}
+
+main aside{--step:min(9.4vh,6vw);display:flex;flex-direction:column;align-items:center;gap:6px;top:51%;transform:translateY(-50%);scale:1;left:4%}
+.rail{height:calc(5 * var(--step));overflow-y:auto;scrollbar-width:none;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.rail button{display:grid;place-items:center;width:var(--step);height:var(--step);scroll-snap-align:start;padding:0;position:relative}
+.rail img{width:66%;height:66%;object-fit:contain;filter:drop-shadow(0 3px 4px #000);transition:.2s}
+.rail button:hover img,.rail button.on img{transform:scale(1.13)}
+.rail button.on{outline:0;box-shadow:none;background:radial-gradient(#ffc36a40,transparent 71%)}
+.rail button.on:before{content:'';position:absolute;inset:5%;border:1px solid #efcd87;border-radius:50%}
+.rail button:focus-visible{outline:1px solid gold;outline-offset:-3px}
+.move{height:32px;width:50px;display:grid;place-items:center}
+.move:before{content:'';width:12px;height:12px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(-45deg)}
+.move:last-child{transform:rotate(180deg)}.move:disabled{opacity:.25;cursor:default}
+label span{display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:#dcb879;margin:0 15px 2px}
+.gem{width:54px;height:54px;object-fit:contain}
+.figure.print{mix-blend-mode:multiply;filter:none;height:min(75vh,43vw)}
+.paper{position:absolute;left:71%;top:51%;transform:translate(-50%,-50%);width:min(57vw,98vh);aspect-ratio:1;background:radial-gradient(closest-side,#fffdf4 30%,#eeebdfeb 59%,#eadbb860 80%,transparent)}
+.figure.only{height:min(32vh,23vw);bottom:33%}
+#dots{letter-spacing:3px}
+.figure.hero{left:72.5%;top:50%;bottom:auto;height:auto;pointer-events:none;filter:drop-shadow(0 8px 10px #02061277)}.place{z-index:2}footer{z-index:3}section .place{display:flex;align-items:center;gap:14px;position:static;background:none;padding:0;border:none;font-size:18px;margin-top:3vh}section .place small{border-right:1px solid #e3c48d80;padding-right:14px}.job3{flex:none;width:30px;height:30px;margin:0 7px;border-radius:6px;transform:scale(1.43);background:url(jobs.png) -274px var(--row) no-repeat;box-shadow:0 2px 6px #0007}
+@media(max-width:980px),(max-aspect-ratio:6/5){
+main{height:auto;min-height:100svh;padding-top:calc(180px + 46svh);background-position:center,center,center top;background-size:cover,cover,auto calc(225px + 46svh);background-repeat:no-repeat}
+main .figure.hero,main .figure.only{top:calc(168px + 23svh);left:56%;max-width:84vw;max-height:49svh;width:auto!important;height:auto}
+main .figure.only{width:32vw!important;transform:translate(-50%,-50%)}
+main aside{top:calc(168px + 23svh);left:1%;--step:min(12vw,7.5svh);z-index:3}
+.ring,.name{display:none}section{position:relative;inset:auto;width:auto;padding:20px 6%;background:#060f20e8}
+.title h1{font-size:clamp(28px,8vw,46px)}.info{gap:10px;font-size:16px}p{font-size:16px}footer{position:static;height:auto;padding:20px 0;gap:14px;flex-wrap:wrap}.right{font-size:13px}
+}
+@media(min-width:981px) and (max-height:780px){section{top:25%;width:34%}section p{font-size:16px;margin:12px 0}.title h1{margin:12px 0}.info{padding:9px 0}}
+</style><main>
+<div class=ring></div><div class=name></div>
+<aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
+<script>
+
+const data=[["viper","Вайпер","VPR",1017,"Парные клинки","Dawntrail","Тулийоллал","tural-art","dawntrail/world","Два клинка в руках вайпера на мгновение становятся одним. За серией быстрых ударов следует мощный взмах сдвоенного меча.","вайпер.jpg",2],["reaper","Жнец","RPR",924,"Коса","Endwalker","Гарлемалд","rpr-art","endwalker/patch_6_0","Жнец сражается косой и призывает на помощь аватара из Бездны. На короткое время они сливаются воедино, и удары жнеца становятся стремительнее.","рипер.png",2],["scholar","Учёный","SCH",458,"Кодекс","Endwalker","Старый Шарлаян","sharlayan","endwalker/patch_6_0","Учёный защищает союзников барьерами и призывает фею. Пока фея лечит раненых, учёный может подготовить группу к следующему удару.","школяр.png",1],["sage","Мудрец","SGE",970,"Нулиты","Endwalker","Старый Шарлаян","sage-art","endwalker/patch_6_0","Мудрец защищает группу барьерами. Связав себя с союзником с помощью «Кардии», он восстанавливает ему здоровье, когда атакует врагов.","сейдж.jpg",1],["pictomancer","Пиктомант","PCT",1064,"Кисть","Dawntrail","Тулийоллал","tural-art","dawntrail/world","Пиктомант рисует на холсте существ, оружие и пейзажи. В бою эти образы оживают, наносят урон врагам и усиливают союзников.","пиктомансер.jpg",4],["darkknight","Тёмный рыцарь","DRK",551,"Двуручный меч","Heavensward","Ишгард","snow","heavensward","Тёмный рыцарь принимает удары на себя и расходует ману, чтобы защитить союзника или себя щитом тьмы.","темный рыцарь.jpg",0],["astrologian","Астролог","AST",645,"Звёздный глобус","Heavensward","Ишгард","snow","heavensward","Астролог читает судьбу по звёздам и картам. Одни карты усиливают атаки союзников, другие помогают пережить удар.","астролог.jpg",1],["summoner","Призыватель","SMN",364,"Гримуар","A Realm Reborn","Лимса Ломинса","sea","a_realm_reborn","Призыватель обращается к силе Ифрита, Титана и Гаруды. С каждым призывом меняются стихия и ритм заклинаний.","самонер.jpg",4],["warrior","Воин","WAR",129,"Секира","A Realm Reborn","Лимса Ломинса","sea","a_realm_reborn","Воин сдерживает врагов и восстанавливает здоровье, нанося удары секирой.","вар.jpg",0],["whitemage","Белый маг","WHM",411,"Посох","A Realm Reborn","Гридания","forest","a_realm_reborn","Белый маг восстанавливает здоровье всей группы. В бою на его шкале распускаются лилии, которые можно потратить на мгновенное исцеление.","белый маг.jpg",1],["bard","Бард","BRD",270,"Лук","A Realm Reborn","Гридания","forest","a_realm_reborn","Бард стреляет на ходу и чередует песни, чтобы усиливать союзников.","бард.jpg",3],["dragoon","Драгун","DRG",176,"Копьё","A Realm Reborn","Гридания","forest","a_realm_reborn","Драгун стремительно сближается с целью в прыжке и обрушивает на неё удары копья.","драгун.jpg",2],["paladin","Паладин","PLD",81,"Меч и щит","A Realm Reborn","Уль’да","sand","a_realm_reborn","Паладин встречает атаки щитом и чередует удары мечом с заклинаниями. Он может прикрыть союзника и принять удар на себя.","паладин.jpg",0],["monk","Монах","MNK",223,"Кастеты","A Realm Reborn","Уль’да","sand","a_realm_reborn","Монах меняет стойки с каждым ударом и открывает чакры, чтобы провести мощную атаку.","монк.jpg",2],["blackmage","Чёрный маг","BLM",317,"Посох","A Realm Reborn","Уль’да","sand","a_realm_reborn","Чёрный маг расходует ману на огненные заклинания и восстанавливает её под действием льда.","-",4],["gunbreaker","Ганбрейкер","GNB",0,"Ганблейд","Shadowbringers","Ишгард","snow","","Заряды ганблейда усиливают удары и позволяют продолжить атаку серией взрывов.","ганбрейкер.jpg",0],["dancer","Танцор","DNC",0,"Чакрамы","Shadowbringers","Лимса Ломинса","sea","","Танцор выбирает партнёра и исполняет танцевальные шаги, чтобы усилить их обоих.","денсер.jpg",3],["machinist","Машинист","MCH",0,"Ружьё","Heavensward","Ишгард","snow","","Машинист сочетает выстрелы с атаками механических помощников и выпускает очередь при перегреве оружия.","машинист.jpg",3],["ninja","Ниндзя","NIN",0,"Парные кинжалы","A Realm Reborn","Лимса Ломинса","sea","","Ниндзя складывает печати руками. От их последовательности зависит, какое ниндзюцу он применит.","ниндзя.jpg",2],["redmage","Красный маг","RDM",0,"Рапира и кристалл","Stormblood","Уль’да","sand","","Красный маг чередует белую и чёрную магию. Накопив ману, он сближается с целью и атакует рапирой.","красный маг.jpg",4],["samurai","Самурай","SAM",0,"Катана","Stormblood","Куганэ","kugane","","Самурай завершает комбинации ударов, собирая печати для приёмов иайдзюцу.","самурай.jpg",2]]
+const rows={"PLD":81,"WAR":128,"DRG":175,"MNK":222,"BRD":269,"BLM":316,"SMN":363,"WHM":410,"SCH":457,"NIN":504,"DRK":551,"MCH":598,"AST":645,"SAM":692,"RDM":739,"GNB":829,"DNC":876,"RPR":923,"SGE":970,"VPR":1017,"PCT":1064};const gem=id=>'stones/'+id.replace(/^(white|black|red|dark)/,'$1-')+'.png'
+let idx=0;const q=s=>document.querySelector(s),rail=q('.rail')
+rail.innerHTML=data.map(([id,t],k)=>'<button aria-label="'+t+'" title="'+t+'" onclick="pick('+k+')"><img alt="" src="'+gem(id)+'"></button>').join('')
+function bounds(){q('.move').disabled=rail.scrollTop<1;q('.move:last-child').disabled=rail.scrollTop+rail.clientHeight>=rail.scrollHeight-1}
+rail.onscroll=bounds;window.onresize=bounds
+function shiftList(d){rail.scrollBy({top:d*rail.clientHeight*.8,behavior:'smooth'})}
+function pick(n){
+idx=(n+data.length)%data.length
+const [id,title,abbr,y,weapon,dlc,city,img,url,body,file,r]=data[idx]
+q('main').style.setProperty('--bg','url('+img+'.jpg)')
+const f=q('.figure'),size=({"astrologian":[1920,1920,523,221,1397,1699],"bard":[1920,1920,449,250,1551,1750],"dancer":[1920,1920,95,164,1705,1775],"darkknight":[1920,1920,183,50,1885,1897],"dragoon":[2500,1920,70,169,2428,1897],"gunbreaker":[1920,1920,172,98,1520,1897],"machinist":[1920,1920,221,252,1596,1710],"monk":[1920,1920,432,223,1543,1791],"ninja":[1920,1920,393,278,1501,1716],"paladin":[1920,1920,114,167,1543,1793],"pictomancer":[1577,1920,112,165,1538,1781],"reaper":[1920,1920,26,185,1802,1777],"redmage":[1920,1920,526,120,1676,1897],"sage":[2000,2154,20,174,1981,2147],"samurai":[1920,1920,205,32,1580,1897],"scholar":[1920,1920,305,137,1516,1831],"summoner":[1920,1920,314,113,1831,1872],"viper":[1920,1646,186,159,1509,1546],"warrior":[1920,1920,26,303,1808,1897],"whitemage":[1920,1920,395,102,1376,1801]})[id]
+f.className='figure'+(size?' hero':' only')
+f.removeAttribute('style')
+if(size){
+const [w,h,x,y,r,b]=size
+f.style.clipPath='polygon(0 0,100% 0,100% 97.4%,62% 97.4%,62% 100%,0 100%)';f.style.width='min('+52*w/(r-x)+'vw,'+78*w/(b-y)+'vh)'
+f.style.transform='translate('+(-50*(x+r)/w)+'%,'+(-50*(y+b)/h)+'%)'
+}
+f.src=size?'characters/'+id+'.png':gem(id);f.alt=title
+q('.name').textContent=abbr
+q('.place').innerHTML='<small>'+dlc+'</small>'+city+' ↗';q('.place').href=img+'.jpg'
+Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
+rail.children[idx].scrollIntoView({block:'nearest'});bounds()
+const locationLink=q('.place');q('section').innerHTML='<label>Профессии<span></span>'+abbr+'</label><div class=title><span aria-hidden=true class=job3 style="--row:'+(15-rows[abbr])+'px"></span><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([38,110,413,485,561][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Магический урон'][r])+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
+q('section').append(locationLink);q('#dots').textContent=String(idx+1).padStart(2,'0')+' / '+data.length
+}
+pick(12);onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
+</script>
+
+
+
+
+
