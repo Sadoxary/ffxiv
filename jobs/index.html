@@ -53,7 +53,7 @@ main aside{top:calc(168px + 23svh);left:1%;--step:min(12vw,7.5svh);z-index:3}
 .rail .future img{width:80%;height:80%;border-radius:50%;background:radial-gradient(#9ec7dc88,#17304555 65%,transparent 70%)}
 .title .role{flex:none;transform:scale(.78);margin:-6px}
 @media(min-width:981px) and (min-aspect-ratio:6/5){.figure.hero{top:53.5%}section{top:max(156px,26%)}}
-@media(max-width:980px),(max-aspect-ratio:6/5){main .figure.hero[src*="paladin.png"]{max-width:none;max-height:none;width:min(135vw,76svh)!important}}
+
 </style><main>
 <div class=ring></div><div class=name></div>
 <aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
@@ -74,15 +74,13 @@ function pick(n){
 idx=(n+data.length)%data.length
 const [id,title,abbr,y,weapon,dlc,city,img,url,body,file,r]=data[idx]
 q('main').style.setProperty('--bg','url('+img+'.jpg)')
-const f=q('.figure'),size=({blackmage:[1920,1920,540,110,1370,1850],bastion:[1920,1920,250,35,1556,1853],falconer:[1920,1920,91,117,1883,1853],"astrologian":[1440,2560,17,183,1439,2394],"bard":[1920,1920,449,250,1551,1750],"dancer":[1920,1920,95,164,1705,1775],"darkknight":[1440,2560,42,167,1260,2526],"dragoon":[2500,1920,70,169,2428,1897],"gunbreaker":[1920,1920,172,98,1520,1897],"machinist":[1920,1920,221,252,1596,1710],"monk":[1920,1920,432,223,1543,1791],"ninja":[1920,1920,393,278,1501,1716],"paladin":[2560,1440,355,30,1859,1394],"pictomancer":[1577,1920,112,165,1538,1781],"reaper":[1920,1920,26,185,1802,1777],"redmage":[1440,2560,21,342,1420,2420],"sage":[2000,2154,20,174,1981,2147],"samurai":[1920,1920,205,32,1580,1897],"scholar":[1920,1920,305,137,1516,1831],"summoner":[1920,1920,314,113,1831,1872],"viper":[1920,1646,186,159,1509,1546],"warrior":[1920,1920,26,303,1808,1897],"whitemage":[1920,1920,395,102,1376,1801]})[id]
-f.className='figure'+(size?' hero':' only')
-f.removeAttribute('style')
-if(size){
-const [w,h,x,y,r,b]=size
-f.style.width='min('+52*w/(r-x)+'vw,'+71*w/(b-y)+'vh)'
-f.style.transform='translate('+(-50*(x+r)/w)+'%,'+(-50*(y+b)/h)+'%)'
-}
-f.src=size?'characters/'+id+'.png?v=24':gem(id);f.alt=title
+const f=q('.figure'), config=layout.find(o=>o.id===id)||{}
+f.className='figure hero'
+f.style.visibility='hidden'
+f.onload=()=>{measure(f);positionHero();f.style.visibility='visible'}
+f.onerror=()=>{f.onerror=null;f.src='characters/'+id+'.png?v=25'}
+f.src=/^\/ffxiv\/media\/[^?#]+$/i.test(config.image||'')?config.image:'characters/'+id+'.png?v=25'
+f.alt=config.title||title
 q('.name').textContent=upcoming(id)?'':abbr
 q('.place').innerHTML='<small>'+dlc+'</small>'+city+' ↗';q('.place').href=img+'.jpg'
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
@@ -97,8 +95,45 @@ if(upcoming(id)){
  locationLink.innerHTML='<small>Evercold</small>23 февраля 2027'
  locationLink.href=link.href
 }
+q('h1').textContent=f.alt
+if(config.description)q('section p').textContent=config.description
+if(config.weapon)q('.info>div:last-child span').lastChild.textContent=config.weapon
 q('section').append(locationLink);q('#dots').textContent=String(idx+1).padStart(2,'0')+' / '+data.length
 }
+let layout=[],box,cache=new Map()
+const compact=matchMedia('(max-width:980px),(max-aspect-ratio:6/5)')
+function measure(f){
+ if(cache.has(f.src)){box=cache.get(f.src);return}
+ const c=document.createElement('canvas'),w=c.width=400,h=c.height=Math.max(1,Math.round(w*f.naturalHeight/f.naturalWidth)),ctx=c.getContext('2d')
+ ctx.drawImage(f,0,0,w,h)
+ const pixels=ctx.getImageData(0,0,w,h).data
+ let l=w,t=h,r=0,b=0
+ for(let i=0;i<w*h;i++)if(pixels[i*4+3]>55){
+ const x=i%w,y=Math.floor(i/w);l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1)}
+ box=r>l?[w,h,l,t,r,b]:[w,h,0,0,w,h];cache.set(f.src,box)
+}
+function positionHero(){
+ if(!box)return
+ const f=q('.figure'),[w,h,l,t,r,b]=box,m=compact.matches,W=innerWidth,H=innerHeight
+ const o=layout.find(v=>v.id===data[idx][0])||{}
+ const val=(k,d,min,max)=>Math.max(min,Math.min(max,Number(o[k]??d)||d))
+ const scale=val(m?'mScale':'scale',100,25,200)/100
+ const top=m?168:Math.max(78,Math.min(108,H*.1))+64
+ const height=m?H*.46:Math.max(120,H-top-92)
+ const width=w*Math.min(W*(m?.79:.50)/(r-l),height/(b-t))*scale
+ f.style.setProperty('width',width+'px','important')
+ f.style.maxWidth=f.style.maxHeight='none'
+ f.style.left=W*((m?.56:.73)+val(m?'mX':'x',0,-50,50)/100)+'px'
+ f.style.top=top+height/2+H*val(m?'mY':'y',0,-50,50)/100+'px'
+ f.style.transform='translate('+(-50*(l+r)/w)+'%,'+(-50*(t+b)/h)+'%)'
+}
+addEventListener('resize',positionHero)
+window.editorAPI={data,layout:null,positionHero,pick,compact,index:()=>idx}
+window.readyJobs=fetch('layout.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(Array.isArray(v))layout=v.filter(o=>o&&o.id)}).catch(()=>{}).then(()=>{
+ window.editorAPI.layout=layout
+ data.forEach(([id,title],i)=>{const a=layout.find(o=>o.id===id)?.title||title;rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
+ pick(idx)
+})
 pick(12);onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
 </script>
 

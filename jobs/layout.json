@@ -1,0 +1,232 @@
+[
+  {
+    "title": "Вайпер",
+    "id": "viper",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Жнец",
+    "id": "reaper",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Учёный",
+    "id": "scholar",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Мудрец",
+    "id": "sage",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Пиктомант",
+    "id": "pictomancer",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Тёмный рыцарь",
+    "id": "darkknight",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Астролог",
+    "id": "astrologian",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Призыватель",
+    "id": "summoner",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Воин",
+    "id": "warrior",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Белый маг",
+    "id": "whitemage",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Бард",
+    "id": "bard",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Драгун",
+    "id": "dragoon",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Паладин",
+    "id": "paladin",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Бастион",
+    "id": "bastion",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Фалконер",
+    "id": "falconer",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Монах",
+    "id": "monk",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Чёрный маг",
+    "id": "blackmage",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Ганбрейкер",
+    "id": "gunbreaker",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Танцор",
+    "id": "dancer",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Машинист",
+    "id": "machinist",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Ниндзя",
+    "id": "ninja",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Красный маг",
+    "id": "redmage",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  },
+  {
+    "title": "Самурай",
+    "id": "samurai",
+    "scale": 100,
+    "x": 0,
+    "y": 0,
+    "mScale": 100,
+    "mX": 0,
+    "mY": 0
+  }
+]

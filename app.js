@@ -37,7 +37,7 @@ function about(){
   if(!sections.length)return '<section class="screen inner"><h2>Об игре</h2></section>';
   const row=sections[chapter];
   const tabs=`<div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
-  if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=23" title="Профессии FFXIV"></iframe></section>`;
+  if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=25" title="Профессии FFXIV"></iframe></section>`;
   const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
   const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
   return `<section class="screen inner about">${back(4,row.image)}${tabs}

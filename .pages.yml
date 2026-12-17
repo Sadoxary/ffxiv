@@ -134,3 +134,62 @@ content:
       - name: label
         label: Текст ссылки в ответе
         type: string
+  - name: jobs
+    label: Профессии
+    type: file
+    path: jobs/layout.json
+    list: true
+    fields:
+      - name: title
+        label: "Название"
+        type: string
+        required: true
+      - name: id
+        label: "Код профессии (не менять)"
+        type: string
+        required: true
+      - name: image
+        label: "Заменить PNG (пусто — исходный персонаж)"
+        type: image
+      - name: description
+        label: "Новое описание (необязательно)"
+        type: text
+      - name: weapon
+        label: "Новое название оружия (необязательно)"
+        type: string
+      - name: scale
+        label: "ПК · Масштаб (%)"
+        type: number
+        options:
+          min: 25
+          max: 200
+      - name: x
+        label: "ПК · X (вправо +, влево −)"
+        type: number
+        options:
+          min: -50
+          max: 50
+      - name: y
+        label: "ПК · Y (вниз +, вверх −)"
+        type: number
+        options:
+          min: -50
+          max: 50
+      - name: mScale
+        label: "Телефон · Масштаб (%)"
+        type: number
+        options:
+          min: 25
+          max: 200
+      - name: mX
+        label: "Телефон · X (вправо +, влево −)"
+        type: number
+        options:
+          min: -50
+          max: 50
+      - name: mY
+        label: "Телефон · Y (вниз +, вверх −)"
+        type: number
+        options:
+          min: -50
+          max: 50

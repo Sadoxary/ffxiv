@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Профессии · Редактор UNITE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f1e8;background:#030915;font:14px/1.45 "Segoe UI",sans-serif}iframe{position:absolute;border:0;inset:0;width:100%;height:100%;margin:auto}aside{position:fixed;left:2vw;top:3vh;width:min(320px,94vw);max-height:94vh;overflow:auto;background:#081729f7;padding:20px;border:1px solid #cfa97288;box-shadow:0 12px 50px #0009;border-radius:12px}h1{font:25px Georgia;margin:0 0 15px;color:#ffdfa8}select,button,input{font:inherit;color:inherit;accent-color:#e4bd7d;background:#11263d;border:1px solid #40506a;padding:8px;border-radius:5px;min-width:0}select,button{width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{color:#ffdfa8;border-color:#e4bd7d}div,label{display:flex;align-items:center;gap:6px;margin:12px 0}label span{width:72px}input[type=range]{width:100%;flex:1;padding:0}input[type=number]{width:64px}small,p{color:#bbcadc}a{color:#ffdfa8}#save{background:#e8c68b;color:#071425;font-weight:600}output{color:#f3d09a;font-size:13px}#flip{width:auto;float:right;padding:2px 9px}body.right aside{left:auto;right:2vw}body.phone iframe{width:min(390px,100%);height:min(844px,100%);outline:1px solid #53667c}summary{cursor:pointer}details[open] summary{margin-bottom:10px}
+@media(max-width:760px){aside{top:auto;bottom:1vh;max-height:45vh;padding:12px}h1{font-size:18px}}
+</style>
+<iframe title="Предпросмотр" src="index.html?v=25"></iframe>
+<aside><button id="flip" title="Перенести панель">⇄</button><h1>Профессии</h1>
+<select id="job" aria-label="Профессия"></select>
+<div><button id="pc">Компьютер</button><button id="mobile">Телефон</button></div>
+<section></section><small>Перетащите персонажа мышью. X и Y — смещение в процентах ширины и высоты экрана. Золотая линия отмечает край меню.</small>
+<div><button id="reset">Сбросить</button><button id="save">В черновик</button></div>
+<output>Предпросмотр без публикации</output>
+<details><summary>Как опубликовать</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/Sadoxary/ffxiv/main" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
+</aside>
+<script>
+const $=s=>document.querySelector(s),frame=$('iframe'),key='unite.jobs.draft.1'
+$('#flip').onclick=()=>document.body.classList.toggle('right')
+frame.onload=async()=>{
+ const w=frame.contentWindow,d=frame.contentDocument
+ await w.readyJobs
+ const {data,layout,pick,positionHero}=w.editorAPI
+ if(!layout.length){$('output').textContent='Не удалось загрузить настройки. Обновите страницу.';return}
+ const style=d.createElement('style')
+ style.textContent='main .figure.hero{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;z-index:2}body:after{content:"Область меню";position:fixed;inset:0 0 auto;display:grid;place-items:center;height:calc(clamp(78px,10vh,108px) + 52px);color:#e4bd7d;background:#071328b8;font:14px Segoe UI;border-bottom:1px dashed #e4bd7d;pointer-events:none;z-index:8}@media(max-width:980px),(max-aspect-ratio:6/5){body:after{height:153px}}'
+ d.head.append(style)
+ let mobile=false,drag,keys,record
+ const names=['Масштаб','X','Y']
+ data.forEach(([id,title],i)=>$('#job').add(new Option(layout.find(o=>o.id===id)?.title||title,i)))
+ $('#job').value=6
+ function draw(){
+ keys=mobile?['mScale','mX','mY']:['scale','x','y']
+ record=layout.find(o=>o.id===data[$('#job').value][0])
+ if(!record){record={id:data[$('#job').value][0],title:data[$('#job').value][1]};layout.push(record)}
+ $('section').replaceChildren()
+ keys.forEach((k,i)=>{
+ const el=document.createElement('label')
+ el.innerHTML='<span>'+names[i]+'</span><input type="range"><input type="number" aria-label="'+names[i]+'">%'
+ for(const n of el.querySelectorAll('input')){
+ n.min=i?-50:25;n.max=i?50:200;n.value=record[k]??(i?0:100)
+ n.oninput=()=>{if(n.value===''||!n.validity.valid)return;record[k]=+n.value;sync()}
+ n.onchange=sync
+ }
+ $('section').append(el)
+ })
+ $('#pc').setAttribute('aria-pressed',!mobile);$('#mobile').setAttribute('aria-pressed',mobile)
+ positionHero()
+ }
+ function sync(){document.querySelectorAll('label').forEach((el,i)=>el.querySelectorAll('input').forEach(n=>n.value=record[keys[i]]??(i?0:100)));positionHero();$('output').textContent='Изменения только в предпросмотре'}
+ $('#job').onchange=()=>{pick(+$('#job').value);draw()}
+ d.querySelector('.rail').addEventListener('click',()=>{$('#job').value=w.editorAPI.index();draw()})
+ w.onkeydown=null
+ $('#pc').onclick=$('#mobile').onclick=e=>{document.body.classList.toggle('phone',e.target.id==='mobile');mobile=w.editorAPI.compact.matches;draw()}
+ w.editorAPI.compact.onchange=e=>{mobile=e.matches;draw()}
+ mobile=w.editorAPI.compact.matches
+ const f=d.querySelector('.figure')
+ f.ondragstart=()=>false
+ f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,record[keys[1]]||0,record[keys[2]]||0]}
+ f.onpointermove=e=>{if(!drag)return;const clamp=v=>Math.max(-50,Math.min(50,Math.round(v)));record[keys[1]]=clamp(drag[2]+100*(e.clientX-drag[0])/w.innerWidth);record[keys[2]]=clamp(drag[3]+100*(e.clientY-drag[1])/w.innerHeight);sync()}
+ f.onlostpointercapture=f.onpointerup=()=>drag=null
+ $('#reset').onclick=()=>{keys.forEach((k,i)=>record[k]=i?0:100);sync()}
+ $('#save').onclick=()=>{localStorage.setItem(key,JSON.stringify(layout));$('output').textContent='Черновик сохранён в этом браузере'}
+ if(localStorage.getItem(key)){
+ const btn=document.createElement('button');btn.textContent='Загрузить черновик';$('aside').append(btn)
+ btn.onclick=()=>{for(const r of JSON.parse(localStorage.getItem(key))){const o=layout.find(a=>a.id===r.id);if(o)for(const k of ['scale','x','y','mScale','mX','mY'])if(Number.isFinite(r[k]))o[k]=r[k]}draw();sync()}
+ }
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(layout,null,2));$('output').textContent='Настройки скопированы'}catch{$('output').textContent='Скачайте файл вместо копирования'}}
+ $('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(layout,null,2)],{type:'application/json'}));a.download='layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ $('#job').onchange()
+}
+</script></html>
