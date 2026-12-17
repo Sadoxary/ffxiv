@@ -53,6 +53,7 @@ main aside{top:calc(168px + 23svh);left:1%;--step:min(12vw,7.5svh);z-index:3}
 .rail .future img{width:80%;height:80%;border-radius:50%;background:radial-gradient(#9ec7dc88,#17304555 65%,transparent 70%)}
 .title .role{flex:none;transform:scale(.78);margin:-6px}
 @media(min-width:981px) and (min-aspect-ratio:6/5){.figure.hero{top:53.5%}section{top:max(156px,26%)}}
+@media(max-width:980px),(max-aspect-ratio:6/5){main .figure.hero[src*="paladin.png"]{max-width:none;max-height:none;width:min(135vw,76svh)!important}}
 </style><main>
 <div class=ring></div><div class=name></div>
 <aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
@@ -73,7 +74,7 @@ function pick(n){
 idx=(n+data.length)%data.length
 const [id,title,abbr,y,weapon,dlc,city,img,url,body,file,r]=data[idx]
 q('main').style.setProperty('--bg','url('+img+'.jpg)')
-const f=q('.figure'),size=({blackmage:[1920,1920,540,110,1370,1850],bastion:[1920,1920,250,35,1556,1853],falconer:[1920,1920,91,117,1883,1853],"astrologian":[1920,1920,523,221,1397,1699],"bard":[1920,1920,449,250,1551,1750],"dancer":[1920,1920,95,164,1705,1775],"darkknight":[1920,1920,183,50,1885,1897],"dragoon":[2500,1920,70,169,2428,1897],"gunbreaker":[1920,1920,172,98,1520,1897],"machinist":[1920,1920,221,252,1596,1710],"monk":[1920,1920,432,223,1543,1791],"ninja":[1920,1920,393,278,1501,1716],"paladin":[1920,1920,114,167,1543,1793],"pictomancer":[1577,1920,112,165,1538,1781],"reaper":[1920,1920,26,185,1802,1777],"redmage":[1920,1920,526,120,1676,1897],"sage":[2000,2154,20,174,1981,2147],"samurai":[1920,1920,205,32,1580,1897],"scholar":[1920,1920,305,137,1516,1831],"summoner":[1920,1920,314,113,1831,1872],"viper":[1920,1646,186,159,1509,1546],"warrior":[1920,1920,26,303,1808,1897],"whitemage":[1920,1920,395,102,1376,1801]})[id]
+const f=q('.figure'),size=({blackmage:[1920,1920,540,110,1370,1850],bastion:[1920,1920,250,35,1556,1853],falconer:[1920,1920,91,117,1883,1853],"astrologian":[1440,2560,17,183,1439,2394],"bard":[1920,1920,449,250,1551,1750],"dancer":[1920,1920,95,164,1705,1775],"darkknight":[1440,2560,42,167,1260,2526],"dragoon":[2500,1920,70,169,2428,1897],"gunbreaker":[1920,1920,172,98,1520,1897],"machinist":[1920,1920,221,252,1596,1710],"monk":[1920,1920,432,223,1543,1791],"ninja":[1920,1920,393,278,1501,1716],"paladin":[2560,1440,355,30,1859,1394],"pictomancer":[1577,1920,112,165,1538,1781],"reaper":[1920,1920,26,185,1802,1777],"redmage":[1440,2560,21,342,1420,2420],"sage":[2000,2154,20,174,1981,2147],"samurai":[1920,1920,205,32,1580,1897],"scholar":[1920,1920,305,137,1516,1831],"summoner":[1920,1920,314,113,1831,1872],"viper":[1920,1646,186,159,1509,1546],"warrior":[1920,1920,26,303,1808,1897],"whitemage":[1920,1920,395,102,1376,1801]})[id]
 f.className='figure'+(size?' hero':' only')
 f.removeAttribute('style')
 if(size){
@@ -81,7 +82,7 @@ const [w,h,x,y,r,b]=size
 f.style.width='min('+52*w/(r-x)+'vw,'+71*w/(b-y)+'vh)'
 f.style.transform='translate('+(-50*(x+r)/w)+'%,'+(-50*(y+b)/h)+'%)'
 }
-f.src=size?'characters/'+id+'.png':gem(id);f.alt=title
+f.src=size?'characters/'+id+'.png?v=24':gem(id);f.alt=title
 q('.name').textContent=upcoming(id)?'':abbr
 q('.place').innerHTML='<small>'+dlc+'</small>'+city+' ↗';q('.place').href=img+'.jpg'
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
