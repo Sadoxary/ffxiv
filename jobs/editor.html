@@ -17,11 +17,12 @@ body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 <section></section><small>Перетащите персонажа мышью. X и Y — смещение в процентах ширины и высоты экрана. Золотая линия отмечает край меню.</small>
 <div><button id="reset">Сбросить</button><button id="save">В черновик</button></div>
 <button id="publish">Опубликовать на сайте</button>
-<dialog>
+<button id="logout" hidden></button><dialog>
 <h1>Публикация · UNITE</h1>
 <p>Только для администратора Sadoxary. Настройки всех изменённых профессий попадут на сайт.</p>
-<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен GitHub ↗</a><br>Выберите только Sadoxary/ffxiv, короткий срок и Contents → Read and write. Токен даёт запись во весь репозиторий. Редактор отправит его только в GitHub и не сохранит.</p>
+<article id="auth"><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен GitHub ↗</a><br>Выберите только Sadoxary/ffxiv, короткий срок и Contents → Read and write. Токен даёт запись во весь репозиторий. Редактор отправит его только в GitHub.</p>
 <input type="password" id="secret" autocomplete="off" spellcheck="false" aria-label="Токен GitHub" placeholder="github_pat_…">
+<div><input id="remember" type="checkbox" aria-labelledby="keep"><small id="keep">Запомнить на 30 минут в этой вкладке. Только на личном устройстве.</small></div></article>
 <p id="status" role="status"></p><div><button id="cancel">Отмена</button><button id="submit">Опубликовать</button></div>
 </dialog><output>Предпросмотр без публикации</output>
 <details><summary>Экспорт настроек без новых PNG</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/github/Sadoxary/ffxiv/main/file/jobs" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
@@ -141,6 +142,24 @@ restore.onclick=async()=>{
 const props=['scale','x','y','mScale','mX','mY']
 const baseline=structuredClone(layout)
 const dialog=$('dialog'),secret=$('#secret'),status=$('#status'),submit=$('#submit')
+let session='',expires=0,timer
+const logout=$('#logout'),remember=$('#remember'),auth=$('#auth')
+function forget(){
+ clearTimeout(timer);session='';expires=0;secret.value='';remember.checked=false
+ logout.hidden=true;auth.hidden=false
+}
+logout.onclick=forget
+window.addEventListener('pagehide',forget)
+function active(){
+ if(session&&Date.now()>=expires)forget()
+ return Boolean(session)
+}
+function keep(token){
+ session=token;expires=Date.now()+1800000
+ timer=setTimeout(forget,1800000)
+ logout.textContent='Sadoxary · До '+new Date(expires).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · Выйти'
+ logout.hidden=false
+}
 const changes=()=>layout.flatMap(o=>{
  const before=baseline.find(a=>a.id===o.id)
  if(!before)return []
@@ -151,19 +170,21 @@ $('#publish').onclick=()=>{
  if(!changes().length){$('output').textContent='Нет изменений для публикации';return}
  if(window!==window.top||location.origin!=='https://sadoxary.github.io'){ $('output').textContent='Откройте редактор на сайте UNITE';return }
  status.textContent='Изменено профессий: '+new Set(changes().map(c=>c.id)).size
- dialog.showModal()
+ auth.hidden=active();remember.checked=false;dialog.showModal()
 }
 dialog.onclose=()=>secret.value=''
 $('#cancel').onclick=()=>dialog.close()
 dialog.oncancel=e=>{if(submit.disabled)e.preventDefault()}
 submit.onclick=async()=>{
- let token=secret.value.trim()
+ const reuse=active(),saveLogin=!reuse&&remember.checked
+ let token=reuse?session:secret.value.trim()
  secret.value=''
  if(!token.startsWith('github_pat_')){status.textContent='Нужен fine-grained токен GitHub';return}
  submit.disabled=$('#cancel').disabled=true
  const patch=changes()
  async function api(path,body,method){
  const res=await fetch('https://api.github.com'+path,{method:method||(body?'PUT':'GET'),headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000),body:body?JSON.stringify(body):undefined})
+ if([401,403].includes(res.status))forget()
  if(!res.ok)throw Error(({401:'Проверьте токен и срок действия.',403:'Нет доступа. Проверьте права Contents на запись.',409:'Настройки уже изменились. Обновите редактор.',422:'GitHub отклонил изменение. Проверьте правила ветки main.'})[res.status]||'GitHub вернул ошибку '+res.status)
  return res.json()
  }
@@ -171,7 +192,7 @@ submit.onclick=async()=>{
  status.textContent='Проверяем права…'
  const repo='/repos/Sadoxary/ffxiv',path=repo+'/contents/jobs/layout.json'
  const user=await api('/user')
- if(user.login!=='Sadoxary'||!(await api(repo)).permissions?.admin)throw Error('Публикация доступна только администратору Sadoxary.')
+ if(user.login!=='Sadoxary'||!(await api(repo)).permissions?.admin){forget();throw Error('Публикация доступна только администратору Sadoxary.')}
  const head=pending.size?await api(repo+'/commits/main'):null
  const file=await api(path+'?ref='+(head?.sha||'main'))
  const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
@@ -210,6 +231,7 @@ submit.onclick=async()=>{
  }
  }
  for(const {id,k,value} of patch)baseline.find(o=>o.id===id)[k]=value
+ if(saveLogin&&remember.checked)keep(token)
  dialog.close()
  $('output').textContent='Сохранено в GitHub. Сайт обновится после сборки.'
  }catch(err){status.textContent=err.message||'Ошибка соединения'}
