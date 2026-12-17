@@ -7,7 +7,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/viper.png"
   },
   {
     "title": "Жнец",
@@ -17,7 +18,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/reaper.png"
   },
   {
     "title": "Учёный",
@@ -27,7 +29,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/scholar.png"
   },
   {
     "title": "Мудрец",
@@ -37,7 +40,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/sage.png"
   },
   {
     "title": "Пиктомант",
@@ -47,7 +51,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/pictomancer.png"
   },
   {
     "title": "Тёмный рыцарь",
@@ -57,7 +62,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/darkknight.png"
   },
   {
     "title": "Астролог",
@@ -67,7 +73,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/astrologian.png"
   },
   {
     "title": "Призыватель",
@@ -77,7 +84,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/summoner.png"
   },
   {
     "title": "Воин",
@@ -87,7 +95,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/warrior.png"
   },
   {
     "title": "Белый маг",
@@ -97,7 +106,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/whitemage.png"
   },
   {
     "title": "Бард",
@@ -107,7 +117,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/bard.png"
   },
   {
     "title": "Драгун",
@@ -117,7 +128,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/dragoon.png"
   },
   {
     "title": "Паладин",
@@ -127,7 +139,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/paladin.png"
   },
   {
     "title": "Бастион",
@@ -137,7 +150,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/bastion.png"
   },
   {
     "title": "Фалконер",
@@ -147,7 +161,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/falconer.png"
   },
   {
     "title": "Монах",
@@ -157,7 +172,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/monk.png"
   },
   {
     "title": "Чёрный маг",
@@ -167,7 +183,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/blackmage.png"
   },
   {
     "title": "Ганбрейкер",
@@ -177,7 +194,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/gunbreaker.png"
   },
   {
     "title": "Танцор",
@@ -187,7 +205,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/dancer.png"
   },
   {
     "title": "Машинист",
@@ -197,7 +216,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/machinist.png"
   },
   {
     "title": "Ниндзя",
@@ -207,7 +227,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/ninja.png"
   },
   {
     "title": "Красный маг",
@@ -217,7 +238,8 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/redmage.png"
   },
   {
     "title": "Самурай",
@@ -227,6 +249,7 @@
     "y": 0,
     "mScale": 100,
     "mX": 0,
-    "mY": 0
+    "mY": 0,
+    "image": "/ffxiv/media/jobs/samurai.png"
   }
 ]

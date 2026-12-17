@@ -8,9 +8,11 @@ button[aria-pressed=true]{background:#423721;box-shadow:inset 0 -2px #e4bd7d}
 dialog{background:#081729;color:white;border:1px solid #cfa97288;border-radius:12px;width:min(410px,94vw);padding:24px}dialog::backdrop{background:#020814ce}#secret{width:100%}#status{color:#ffdfa8}button:disabled{opacity:.55}
 body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 </style>
-<iframe title="Предпросмотр" src="index.html?v=25"></iframe>
+<iframe title="Предпросмотр" src="index.html?v=26"></iframe>
 <aside><button id="flip" title="Перенести панель">⇄</button><h1>Профессии</h1>
 <select id="job" aria-label="Профессия"></select>
+<div><img id="sample" width="60" height="72" style="object-fit:contain;background:#142b41;border-radius:6px" alt=""><article style="flex:1" id="photo"><small id="fileName"></small><button id="chooseImage">Заменить PNG</button><button id="undoImage" hidden>Отменить замену</button></article></div>
+<input hidden id="upload" type="file" accept="image/png"><button hidden id="restore">Загрузить черновик</button>
 <div><button id="pc">Компьютер</button><button id="mobile">Телефон</button></div>
 <section></section><small>Перетащите персонажа мышью. X и Y — смещение в процентах ширины и высоты экрана. Золотая линия отмечает край меню.</small>
 <div><button id="reset">Сбросить</button><button id="save">В черновик</button></div>
@@ -22,7 +24,7 @@ body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 <input type="password" id="secret" autocomplete="off" spellcheck="false" aria-label="Токен GitHub" placeholder="github_pat_…">
 <p id="status" role="status"></p><div><button id="cancel">Отмена</button><button id="submit">Опубликовать</button></div>
 </dialog><output>Предпросмотр без публикации</output>
-<details><summary>Другие способы публикации</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/github/Sadoxary/ffxiv/main/file/jobs" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
+<details><summary>Экспорт настроек без новых PNG</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/github/Sadoxary/ffxiv/main/file/jobs" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
 </aside>
 <script>
 const $=s=>document.querySelector(s),frame=$('iframe'),key='unite.jobs.draft.1'
@@ -44,6 +46,7 @@ frame.onload=async()=>{
  record=layout.find(o=>o.id===data[$('#job').value][0])
  if(!record){record={id:data[$('#job').value][0],title:data[$('#job').value][1]};layout.push(record)}
  $('section').replaceChildren()
+ refreshImage()
  keys.forEach((k,i)=>{
  const el=document.createElement('label')
  el.innerHTML='<span>'+names[i]+'</span><input type="range"><input type="number" aria-label="'+names[i]+'">%'
@@ -78,11 +81,61 @@ frame.onload=async()=>{
  f.onpointermove=e=>{if(!drag)return;const clamp=v=>Math.max(-50,Math.min(50,Math.round(v)));record[keys[1]]=clamp(drag[2]+100*(e.clientX-drag[0])/w.innerWidth);record[keys[2]]=clamp(drag[3]+100*(e.clientY-drag[1])/w.innerHeight);sync()}
  f.onlostpointercapture=f.onpointerup=()=>drag=null
  $('#reset').onclick=()=>{keys.forEach((k,i)=>record[k]=i?0:100);sync()}
- $('#save').onclick=()=>{localStorage.setItem(key,JSON.stringify(layout));$('output').textContent='Черновик сохранён в этом браузере'}
- if(localStorage.getItem(key)){
- const btn=document.createElement('button');btn.textContent='Загрузить черновик';$('aside').append(btn)
- btn.onclick=()=>{for(const r of JSON.parse(localStorage.getItem(key))){const o=layout.find(a=>a.id===r.id);if(o)for(const k of ['scale','x','y','mScale','mX','mY'])if(Number.isFinite(r[k]))o[k]=r[k]}draw();sync()}
+const sent=new Map(),pending=new Map(),sample=$('#sample'),upload=$('#upload')
+function refreshImage(){
+ const entry=pending.get(record.id)
+ sample.src=entry?.url||sent.get(record.id)||record.image||'characters/'+record.id+'.png'
+ $('#undoImage').hidden=!entry
+ $('#fileName').textContent=entry?'Новый PNG': 'Текущее изображение'
+}
+function replaceFile(id,file){
+ const old=pending.get(id)
+ if(old)URL.revokeObjectURL(old.url)
+ pending.delete(id)
+ if(file)pending.set(id,{file,url:URL.createObjectURL(file),path:'/ffxiv/media/jobs/'+id+'-'+crypto.randomUUID()+'.png'})
+ w.editorAPI.preview(id,pending.get(id)?.url||sent.get(id))
+ refreshImage()
+}
+$('#chooseImage').onclick=()=>upload.click()
+$('#undoImage').onclick=()=>{replaceFile(record.id,null);sync()}
+upload.onchange=async()=>{
+ const file=upload.files[0],id=record.id
+ upload.value=''
+ if(!file)return
+ try{
+ if(file.size>10*1024*1024)throw Error('Максимальный размер PNG — 10 МБ.')
+ const head=new DataView(await file.slice(0,24).arrayBuffer())
+ if(head.byteLength<24||head.getUint32(0)!==0x89504e47||head.getUint32(4)!==0x0d0a1a0a)throw Error('Выберите файл PNG.')
+ const width=head.getUint32(16),height=head.getUint32(20)
+ if(!width||!height||width*height>26000000||height>width*10||width>height*10)throw Error('Проверьте размер и пропорции PNG.')
+ const bitmap=await createImageBitmap(file).catch(()=>{throw Error('Не удалось открыть PNG.')})
+ bitmap.close()
+ replaceFile(id,file);sync()
+ }catch(err){$('output').textContent=err.message}
+}
+function draft(save){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('unite-job-art',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('drafts')
+ req.onerror=()=>reject(req.error)
+ req.onsuccess=()=>{
+ const db=req.result,tr=db.transaction('drafts',save?'readwrite':'readonly'),store=tr.objectStore('drafts')
+ const op=save?store.put({layout:structuredClone(layout),files:Array.from(pending,([id,v])=>[id,v.file])},key):store.get(key)
+ tr.oncomplete=()=>{db.close();resolve(op.result)}
+ tr.onabort=()=>reject(tr.error)
  }
+ })
+}
+const restore=$('#restore')
+$('#save').onclick=async()=>{try{await draft(true);restore.hidden=false;$('output').textContent='Черновик с изображениями сохранён в браузере'}catch{$('output').textContent='Не удалось сохранить черновик. Проверьте место в браузере.'}}
+draft(false).then(v=>restore.hidden=!v&&!localStorage.getItem(key)).catch(()=>{})
+restore.onclick=async()=>{
+ const saved=await draft(false)||{layout:JSON.parse(localStorage.getItem(key)),files:[]}
+ for(const r of saved.layout){const o=layout.find(a=>a.id===r.id);if(o)for(const k of props)if(Number.isFinite(r[k]))o[k]=r[k]}
+ for(const id of [...pending.keys()])replaceFile(id,null)
+ for(const [id,file] of saved.files)if(data.some(row=>row[0]===id))replaceFile(id,file)
+ draw();sync()
+}
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(layout,null,2));$('output').textContent='Настройки скопированы'}catch{$('output').textContent='Скачайте файл вместо копирования'}}
  $('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(layout,null,2)],{type:'application/json'}));a.download='layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const props=['scale','x','y','mScale','mX','mY']
@@ -90,7 +143,9 @@ const baseline=structuredClone(layout)
 const dialog=$('dialog'),secret=$('#secret'),status=$('#status'),submit=$('#submit')
 const changes=()=>layout.flatMap(o=>{
  const before=baseline.find(a=>a.id===o.id)
- return before?props.filter(k=>o[k]!==before[k]).map(k=>({id:o.id,k,value:o[k],old:before[k]})):[]
+ if(!before)return []
+ const img=pending.get(o.id)
+ return [...(img?[{id:o.id,k:'image',value:img.path,old:before.image}]:[]),...props.filter(k=>o[k]!==before[k]).map(k=>({id:o.id,k,value:o[k],old:before[k]}))]
 })
 $('#publish').onclick=()=>{
  if(!changes().length){$('output').textContent='Нет изменений для публикации';return}
@@ -107,8 +162,8 @@ submit.onclick=async()=>{
  if(!token.startsWith('github_pat_')){status.textContent='Нужен fine-grained токен GitHub';return}
  submit.disabled=$('#cancel').disabled=true
  const patch=changes()
- async function api(path,body){
- const res=await fetch('https://api.github.com'+path,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000),body:body?JSON.stringify(body):undefined})
+ async function api(path,body,method){
+ const res=await fetch('https://api.github.com'+path,{method:method||(body?'PUT':'GET'),headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000),body:body?JSON.stringify(body):undefined})
  if(!res.ok)throw Error(({401:'Проверьте токен и срок действия.',403:'Нет доступа. Проверьте права Contents на запись.',409:'Настройки уже изменились. Обновите редактор.',422:'GitHub отклонил изменение. Проверьте правила ветки main.'})[res.status]||'GitHub вернул ошибку '+res.status)
  return res.json()
  }
@@ -117,21 +172,42 @@ submit.onclick=async()=>{
  const repo='/repos/Sadoxary/ffxiv',path=repo+'/contents/jobs/layout.json'
  const user=await api('/user')
  if(user.login!=='Sadoxary'||!(await api(repo)).permissions?.admin)throw Error('Публикация доступна только администратору Sadoxary.')
- const file=await api(path+'?ref=main')
+ const head=pending.size?await api(repo+'/commits/main'):null
+ const file=await api(path+'?ref='+(head?.sha||'main'))
  const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
  let modified=false
  for(const {id,k,value,old} of patch){
  const row=current.find(a=>a.id===id)
  if(!row||row[k]!==old&&row[k]!==value)throw Error('Конфликт настроек. Сохраните черновик и обновите страницу.')
+ if(k==='image'){row.image=value;modified=true;continue}
  const zoom=/scale/i.test(k)
  if(!Number.isFinite(value)||value<(zoom?25:-50)||value>(zoom?200:50))throw Error('Значение вне диапазона.')
  if(row[k]!==value){modified=true;row[k]=value}
  }
  if(modified){
  status.textContent='Отправляем настройки…'
+ const json=JSON.stringify(current,null,2)+'\n'
+ if(pending.size){
+ const tree=[{path:'jobs/layout.json',mode:'100644',type:'blob',content:json}]
+ for(const [id,entry] of pending){
+ status.textContent='Загружаем PNG · '+id
+ const content=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(entry.file)})
+ const blob=await api(repo+'/git/blobs',{content,encoding:'base64'},'POST')
+ tree.push({path:entry.path.slice('/ffxiv/'.length),mode:'100644',type:'blob',sha:blob.sha})
+ }
+ const root=await api(repo+'/git/trees',{base_tree:head.commit.tree.sha,tree},'POST')
+ const commit=await api(repo+'/git/commits',{message:'Update UNITE job artwork and layout',tree:root.sha,parents:[head.sha]},'POST')
+ await api(repo+'/git/refs/heads/main',{sha:commit.sha,force:false},'PATCH')
+ for(const [id,entry] of pending)layout.find(o=>o.id===id).image=entry.path
+ for(const [id,entry] of pending)sent.set(id,entry.url)
+ pending.clear()
+ $('#undoImage').hidden=true
+ $('#fileName').textContent='Отправлено на сайт'
+ }else{
  let binary=''
- for(const byte of new TextEncoder().encode(JSON.stringify(current,null,2)+'\n'))binary+=String.fromCharCode(byte)
+ for(const byte of new TextEncoder().encode(json))binary+=String.fromCharCode(byte)
  await api(path,{message:'Update job artwork positions from UNITE editor',branch:'main',sha:file.sha,content:btoa(binary)})
+ }
  }
  for(const {id,k,value} of patch)baseline.find(o=>o.id===id)[k]=value
  dialog.close()

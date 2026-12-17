@@ -150,7 +150,7 @@ content:
         type: string
         required: true
       - name: image
-        label: "Заменить PNG (пусто — исходный персонаж)"
+        label: "Текущее изображение персонажа"
         type: image
       - name: description
         label: "Новое описание (необязательно)"

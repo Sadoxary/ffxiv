@@ -64,6 +64,7 @@ data.splice(13,0,
 ["bastion","Бастион","Bastion",0,"Skyltborg","Evercold","Четвёртый мир","snow","","Бастион принимает на себя главный удар. В бою он использует два массивных щита с выдвижными клинками.","",0],
 ["falconer","Фалконер","Zephyr",0,"Арбалет","Evercold","Четвёртый мир","snow","","Фалконер ведёт огонь из арбалета, пока его крылатый спутник атакует с воздуха.","",3])
 const upcoming=id=>id==='bastion'||id==='falconer'
+const previews=new Map()
 const gem=id=>upcoming(id)?'characters/'+id+'.png':'stones/'+id.replace(/^(white|black|red|dark)/,'$1-')+'.png'
 let idx=0;const q=s=>document.querySelector(s),rail=q('.rail')
 rail.innerHTML=data.map(([id,t],k)=>'<button aria-label="'+t+'" title="'+t+(upcoming(id)?' · Evercold':'')+'" class="'+(upcoming(id)?'future':'')+'" onclick="pick('+k+')"><img alt="" src="'+gem(id)+'"></button>').join('')
@@ -79,8 +80,9 @@ f.className='figure hero'
 f.style.visibility='hidden'
 f.onload=()=>{measure(f);positionHero();f.style.visibility='visible'}
 f.onerror=()=>{f.onerror=null;f.src='characters/'+id+'.png?v=25'}
-f.src=/^\/ffxiv\/media\/[^?#]+$/i.test(config.image||'')?config.image:'characters/'+id+'.png?v=25'
+f.src=previews.get(id)||(/^\/ffxiv\/media\/[^?#]+$/i.test(config.image||'')?config.image:'characters/'+id+'.png?v=25')
 f.alt=config.title||title
+if(upcoming(id))rail.children[idx].querySelector('img').src=f.src
 q('.name').textContent=upcoming(id)?'':abbr
 q('.place').innerHTML='<small>'+dlc+'</small>'+city+' ↗';q('.place').href=img+'.jpg'
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
@@ -128,7 +130,11 @@ function positionHero(){
  f.style.transform='translate('+(-50*(l+r)/w)+'%,'+(-50*(t+b)/h)+'%)'
 }
 addEventListener('resize',positionHero)
-window.editorAPI={data,layout:null,positionHero,pick,compact,index:()=>idx}
+function preview(id,url){
+ if(url)previews.set(id,url);else previews.delete(id)
+ if(data[idx][0]===id)pick(idx)
+}
+window.editorAPI={preview,data,layout:null,positionHero,pick,compact,index:()=>idx}
 window.readyJobs=fetch('layout.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(Array.isArray(v))layout=v.filter(o=>o&&o.id)}).catch(()=>{}).then(()=>{
  window.editorAPI.layout=layout
  data.forEach(([id,title],i)=>{const a=layout.find(o=>o.id===id)?.title||title;rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
