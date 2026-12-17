@@ -142,6 +142,7 @@ content:
     fields:
       - name: title
         label: "Название"
+        description: "[Открыть визуальный редактор профессий ↗](https://sadoxary.github.io/ffxiv/jobs/editor.html)"
         type: string
         required: true
       - name: id

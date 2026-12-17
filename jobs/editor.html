@@ -1,7 +1,12 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Профессии · Редактор UNITE</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f6f1e8;background:#030915;font:14px/1.45 "Segoe UI",sans-serif}iframe{position:absolute;border:0;inset:0;width:100%;height:100%;margin:auto}aside{position:fixed;left:2vw;top:3vh;width:min(320px,94vw);max-height:94vh;overflow:auto;background:#081729f7;padding:20px;border:1px solid #cfa97288;box-shadow:0 12px 50px #0009;border-radius:12px}h1{font:25px Georgia;margin:0 0 15px;color:#ffdfa8}select,button,input{font:inherit;color:inherit;accent-color:#e4bd7d;background:#11263d;border:1px solid #40506a;padding:8px;border-radius:5px;min-width:0}select,button{width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{color:#ffdfa8;border-color:#e4bd7d}div,label{display:flex;align-items:center;gap:6px;margin:12px 0}label span{width:72px}input[type=range]{width:100%;flex:1;padding:0}input[type=number]{width:64px}small,p{color:#bbcadc}a{color:#ffdfa8}#save{background:#e8c68b;color:#071425;font-weight:600}output{color:#f3d09a;font-size:13px}#flip{width:auto;float:right;padding:2px 9px}body.right aside{left:auto;right:2vw}body.phone iframe{width:min(390px,100%);height:min(844px,100%);outline:1px solid #53667c}summary{cursor:pointer}details[open] summary{margin-bottom:10px}
+*{box-sizing:border-box}body{margin:0;color:#f6f1e8;background:#030915;font:14px/1.45 "Segoe UI",sans-serif}iframe{position:absolute;border:0;inset:0;width:100%;height:100%;margin:auto}aside{position:fixed;left:2vw;top:3vh;width:min(320px,94vw);max-height:94vh;overflow:auto;background:#081729f7;padding:20px;border:1px solid #cfa97288;box-shadow:0 12px 50px #0009;border-radius:12px}h1{font:25px Georgia;margin:0 0 15px;color:#ffdfa8}select,button,input{font:inherit;color:inherit;accent-color:#e4bd7d;background:#11263d;border:1px solid #40506a;padding:8px;border-radius:5px;min-width:0}select,button{width:100%;cursor:pointer}button:not([aria-pressed]):hover,button[aria-pressed=true]{color:#ffdfa8;border-color:#e4bd7d}div,label{display:flex;align-items:center;gap:6px;margin:12px 0}label span{width:72px}input[type=range]{width:100%;flex:1;padding:0}input[type=number]{width:64px}small,p{color:#bbcadc}a{color:#ffdfa8}#save{background:#e8c68b;color:#071425;font-weight:600}output{color:#f3d09a;font-size:13px}#flip{width:auto;float:right;padding:2px 9px}body.right aside{left:auto;right:2vw}body.phone iframe{width:min(390px,100%);height:min(844px,100%);outline:1px solid #53667c}summary{cursor:pointer}details[open] summary{margin-bottom:10px}
 @media(max-width:760px){aside{top:auto;bottom:1vh;max-height:45vh;padding:12px}h1{font-size:18px}}
+
+#publish,#submit{background:#e8c68b;color:#061329;font-weight:600}#publish{margin-bottom:10px}#save{background:#11263d;color:#fff}
+button[aria-pressed=true]{background:#423721;box-shadow:inset 0 -2px #e4bd7d}
+dialog{background:#081729;color:white;border:1px solid #cfa97288;border-radius:12px;width:min(410px,94vw);padding:24px}dialog::backdrop{background:#020814ce}#secret{width:100%}#status{color:#ffdfa8}button:disabled{opacity:.55}
+body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 </style>
 <iframe title="Предпросмотр" src="index.html?v=25"></iframe>
 <aside><button id="flip" title="Перенести панель">⇄</button><h1>Профессии</h1>
@@ -9,8 +14,15 @@
 <div><button id="pc">Компьютер</button><button id="mobile">Телефон</button></div>
 <section></section><small>Перетащите персонажа мышью. X и Y — смещение в процентах ширины и высоты экрана. Золотая линия отмечает край меню.</small>
 <div><button id="reset">Сбросить</button><button id="save">В черновик</button></div>
-<output>Предпросмотр без публикации</output>
-<details><summary>Как опубликовать</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/github/Sadoxary/ffxiv/main/file/jobs" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
+<button id="publish">Опубликовать на сайте</button>
+<dialog>
+<h1>Публикация · UNITE</h1>
+<p>Только для администратора Sadoxary. Настройки всех изменённых профессий попадут на сайт.</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен GitHub ↗</a><br>Выберите только Sadoxary/ffxiv, короткий срок и Contents → Read and write. Токен даёт запись во весь репозиторий. Редактор отправит его только в GitHub и не сохранит.</p>
+<input type="password" id="secret" autocomplete="off" spellcheck="false" aria-label="Токен GitHub" placeholder="github_pat_…">
+<p id="status" role="status"></p><div><button id="cancel">Отмена</button><button id="submit">Опубликовать</button></div>
+</dialog><output>Предпросмотр без публикации</output>
+<details><summary>Другие способы публикации</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/github/Sadoxary/ffxiv/main/file/jobs" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
 </aside>
 <script>
 const $=s=>document.querySelector(s),frame=$('iframe'),key='unite.jobs.draft.1'
@@ -49,9 +61,17 @@ frame.onload=async()=>{
  $('#job').onchange=()=>{pick(+$('#job').value);draw()}
  d.querySelector('.rail').addEventListener('click',()=>{$('#job').value=w.editorAPI.index();draw()})
  w.onkeydown=null
- $('#pc').onclick=$('#mobile').onclick=e=>{document.body.classList.toggle('phone',e.target.id==='mobile');mobile=w.editorAPI.compact.matches;draw()}
- w.editorAPI.compact.onchange=e=>{mobile=e.matches;draw()}
- mobile=w.editorAPI.compact.matches
+ function fit(){
+ const W=innerWidth,H=innerHeight
+ const width=mobile?390:Math.max(W,1100,Math.ceil(H*1.35)),height=mobile?844:Math.max(740,H)
+ const ratio=Math.min(W/width,H/height,1)
+ Object.assign(frame.style,{width:width+'px',height:height+'px',left:(W-width*ratio)/2+'px',top:(H-height*ratio)/2+'px',transform:'scale('+ratio+')'})
+ void frame.offsetWidth
+ positionHero()
+ }
+ $('#pc').onclick=$('#mobile').onclick=e=>{mobile=e.currentTarget.id==='mobile';document.body.classList.toggle('phone',mobile);fit();draw()}
+ window.onresize=fit
+ fit()
  const f=d.querySelector('.figure')
  f.ondragstart=()=>false
  f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,record[keys[1]]||0,record[keys[2]]||0]}
@@ -65,6 +85,60 @@ frame.onload=async()=>{
  }
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(layout,null,2));$('output').textContent='Настройки скопированы'}catch{$('output').textContent='Скачайте файл вместо копирования'}}
  $('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(layout,null,2)],{type:'application/json'}));a.download='layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const props=['scale','x','y','mScale','mX','mY']
+const baseline=structuredClone(layout)
+const dialog=$('dialog'),secret=$('#secret'),status=$('#status'),submit=$('#submit')
+const changes=()=>layout.flatMap(o=>{
+ const before=baseline.find(a=>a.id===o.id)
+ return before?props.filter(k=>o[k]!==before[k]).map(k=>({id:o.id,k,value:o[k],old:before[k]})):[]
+})
+$('#publish').onclick=()=>{
+ if(!changes().length){$('output').textContent='Нет изменений для публикации';return}
+ if(window!==window.top||location.origin!=='https://sadoxary.github.io'){ $('output').textContent='Откройте редактор на сайте UNITE';return }
+ status.textContent='Изменено профессий: '+new Set(changes().map(c=>c.id)).size
+ dialog.showModal()
+}
+dialog.onclose=()=>secret.value=''
+$('#cancel').onclick=()=>dialog.close()
+dialog.oncancel=e=>{if(submit.disabled)e.preventDefault()}
+submit.onclick=async()=>{
+ let token=secret.value.trim()
+ secret.value=''
+ if(!token.startsWith('github_pat_')){status.textContent='Нужен fine-grained токен GitHub';return}
+ submit.disabled=$('#cancel').disabled=true
+ const patch=changes()
+ async function api(path,body){
+ const res=await fetch('https://api.github.com'+path,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000),body:body?JSON.stringify(body):undefined})
+ if(!res.ok)throw Error(({401:'Проверьте токен и срок действия.',403:'Нет доступа. Проверьте права Contents на запись.',409:'Настройки уже изменились. Обновите редактор.',422:'GitHub отклонил изменение. Проверьте правила ветки main.'})[res.status]||'GitHub вернул ошибку '+res.status)
+ return res.json()
+ }
+ try{
+ status.textContent='Проверяем права…'
+ const repo='/repos/Sadoxary/ffxiv',path=repo+'/contents/jobs/layout.json'
+ const user=await api('/user')
+ if(user.login!=='Sadoxary'||!(await api(repo)).permissions?.admin)throw Error('Публикация доступна только администратору Sadoxary.')
+ const file=await api(path+'?ref=main')
+ const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
+ let modified=false
+ for(const {id,k,value,old} of patch){
+ const row=current.find(a=>a.id===id)
+ if(!row||row[k]!==old&&row[k]!==value)throw Error('Конфликт настроек. Сохраните черновик и обновите страницу.')
+ const zoom=/scale/i.test(k)
+ if(!Number.isFinite(value)||value<(zoom?25:-50)||value>(zoom?200:50))throw Error('Значение вне диапазона.')
+ if(row[k]!==value){modified=true;row[k]=value}
+ }
+ if(modified){
+ status.textContent='Отправляем настройки…'
+ let binary=''
+ for(const byte of new TextEncoder().encode(JSON.stringify(current,null,2)+'\n'))binary+=String.fromCharCode(byte)
+ await api(path,{message:'Update job artwork positions from UNITE editor',branch:'main',sha:file.sha,content:btoa(binary)})
+ }
+ for(const {id,k,value} of patch)baseline.find(o=>o.id===id)[k]=value
+ dialog.close()
+ $('output').textContent='Сохранено в GitHub. Сайт обновится после сборки.'
+ }catch(err){status.textContent=err.message||'Ошибка соединения'}
+ finally{token='';submit.disabled=$('#cancel').disabled=false}
+}
  $('#job').onchange()
 }
 </script></html>
