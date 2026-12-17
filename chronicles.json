@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Тайный Санта 2026",
+    "image": "/ffxiv/media/unite-3.webp",
+    "description": "Арт-ивент"
+  },
+  {
+    "title": "Прощай Dawntrail",
+    "image": "/ffxiv/media/20261116002914-1.jpg",
+    "description": "Конкурс скриншотов · Завершён",
+    "works": [
+      {
+        "title": "Lin Lyn [Sagittarius]",
+        "image": "/ffxiv/media/2026-11-13-16-05-17-941-off.png",
+        "description": "В этом месте каждый раз ловлю дух приключения!"
+      },
+      {
+        "title": "Mad Qualia [Cerberus]",
+        "image": "/ffxiv/media/20261113153525-1.jpg",
+        "description": "Though the world be sundered and our souls set adrift, where you walk, my dearest friend, fate shall surely follow."
+      },
+      {
+        "title": "Rin",
+        "image": "/ffxiv/media/ffxiv-06112026-185102-263.png",
+        "description": "Буду скучать по этим дивам"
+      },
+      {
+        "title": "Kaito Nagiru [Cerberus]",
+        "image": "/ffxiv/media/image.png",
+        "description": "Однажды застрял в процессе исследования Хак Турала, местные таверны оказались трудно проходимыми.....мимо \n"
+      },
+      {
+        "title": "ПОБЕДИТЕЛЬ - Naire Lavatein [Cerberus]",
+        "image": "/ffxiv/media/20261116002914-1-1.jpg",
+        "description": "and never forget that you're my pride and joy.. "
+      }
+    ]
+  },
+  {
+    "title": "Подземелье вкусностей",
+    "image": "/ffxiv/media/unite-7.webp",
+    "description": "Конкурс скриншотов · 16 декабря 2025 · Завершён"
+  },
+  {
+    "title": "Моменты UNITE",
+    "image": "/ffxiv/media/unite-10.webp",
+    "description": "Фотоистории сообщества",
+    "works": [
+      {
+        "title": "После похода",
+        "image": "/ffxiv/media/unite-3.webp",
+        "description": "Щиты можно отложить. У костра уже расстелили пледы, и кто-то достал гитару."
+      },
+      {
+        "title": "Переждём дождь",
+        "image": "/ffxiv/media/unite-10.webp",
+        "description": "Четверо у фонтана, один рассказчик и шляпа, под которой можно спрятаться от дождя."
+      },
+      {
+        "title": "Держись крепче",
+        "image": "/ffxiv/media/unite-4.webp",
+        "description": "Когда друг обещал показать мир с высоты, но забыл уточнить, за что держаться."
+      }
+    ]
+  }
+]

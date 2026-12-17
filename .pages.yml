@@ -1,0 +1,136 @@
+media:
+  input: media
+  output: /ffxiv/media
+  extensions: [jpg, jpeg, webp, png, avif]
+  rename: safe
+content:
+  - name: gallery
+    label: Галерея
+    type: file
+    path: gallery.json
+    list: true
+    fields:
+      - name: title
+        label: Название
+        type: string
+        required: true
+      - name: image
+        label: Изображение
+        type: image
+        required: true
+      - name: author
+        label: Автор или соавторы через запятую
+        type: string
+      - name: description
+        label: Описание
+        type: text
+  - name: chronicles
+    label: Хроники UNITE
+    type: file
+    path: chronicles.json
+    list: true
+    fields:
+      - name: title
+        label: Название события
+        type: string
+        required: true
+      - name: image
+        label: Обложка альбома
+        type: image
+        required: true
+      - name: description
+        label: Дата и описание события
+        type: text
+      - name: works
+        label: Работы участников
+        type: object
+        list: true
+        fields:
+            - name: title
+              label: Название
+              type: string
+              required: true
+            - name: image
+              label: Изображение
+              type: image
+              required: true
+            - name: author
+              label: Автор или соавторы через запятую
+              type: string
+            - name: description
+              label: Описание
+              type: text
+  - name: home
+    label: Главная
+    type: file
+    path: home.json
+    fields:
+      - name: image
+        label: Фон главной
+        type: image
+        required: true
+      - name: subtitle
+        label: Подпись
+        type: string
+        required: true
+      - name: game
+        label: Вторая строка
+        type: string
+        required: true
+  - name: about
+    label: Об игре
+    type: file
+    path: about.json
+    list: true
+    fields:
+      - name: tab
+        label: Название вкладки
+        type: string
+        required: true
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: image
+        label: Фон
+        type: image
+        required: true
+      - name: first
+        label: Первый абзац
+        type: text
+        required: true
+      - name: second
+        label: Второй абзац
+        type: text
+      - name: primary
+        label: Адрес основной кнопки
+        type: string
+      - name: action
+        label: Текст основной кнопки
+        type: string
+      - name: href
+        label: Адрес дополнительной ссылки
+        type: string
+      - name: label
+        label: Текст дополнительной ссылки
+        type: string
+  - name: faq
+    label: Частые вопросы
+    type: file
+    path: faq.json
+    list: true
+    fields:
+      - name: question
+        label: Вопрос
+        type: string
+        required: true
+      - name: answer
+        label: Ответ
+        type: text
+        required: true
+      - name: link
+        label: Ссылка (https)
+        type: string
+      - name: label
+        label: Текст ссылки в ответе
+        type: string
