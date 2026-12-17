@@ -13,9 +13,9 @@
   {
     "title": "Жнец",
     "id": "reaper",
-    "scale": 100,
-    "x": 0,
-    "y": 0,
+    "scale": 128,
+    "x": -3,
+    "y": 3,
     "mScale": 100,
     "mX": 0,
     "mY": 0,
@@ -68,7 +68,7 @@
   {
     "title": "Астролог",
     "id": "astrologian",
-    "scale": 100,
+    "scale": 94,
     "x": 0,
     "y": 0,
     "mScale": 100,
