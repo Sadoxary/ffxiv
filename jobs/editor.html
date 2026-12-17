@@ -5,7 +5,7 @@
 
 #publish,#submit{background:#e8c68b;color:#061329;font-weight:600}#publish{margin-bottom:10px}#save{background:#11263d;color:#fff}
 button[aria-pressed=true]{background:#423721;box-shadow:inset 0 -2px #e4bd7d}
-dialog{background:#081729;color:white;border:1px solid #cfa97288;border-radius:12px;width:min(410px,94vw);padding:24px}dialog::backdrop{background:#020814ce}#secret{width:100%}#status{color:#ffdfa8}button:disabled{opacity:.55}
+dialog{background:#081729;color:white;border:1px solid #cfa97288;border-radius:12px;width:min(410px,94vw);padding:24px}dialog::backdrop{background:#020814ce}#secret,#username{width:100%}#credentials label{display:block;margin:10px 0 4px}#status{color:#ffdfa8}button:disabled{opacity:.55}
 body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 </style>
 <iframe title="Предпросмотр" src="index.html?v=26"></iframe>
@@ -17,14 +17,21 @@ body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 <section></section><small>Перетащите персонажа мышью. X и Y — смещение в процентах ширины и высоты экрана. Золотая линия отмечает край меню.</small>
 <div><button id="reset">Сбросить</button><button id="save">В черновик</button></div>
 <button id="publish">Опубликовать на сайте</button>
-<button id="logout" hidden></button><dialog>
+<button id="logout" hidden></button><dialog><form id="publication" method="dialog" autocomplete="on">
 <h1>Публикация · UNITE</h1>
 <p>Только для администратора Sadoxary. Настройки всех изменённых профессий попадут на сайт.</p>
 <article id="auth"><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен GitHub ↗</a><br>Выберите только Sadoxary/ffxiv, короткий срок и Contents → Read and write. Токен даёт запись во весь репозиторий. Редактор отправит его только в GitHub.</p>
-<input type="password" id="secret" autocomplete="off" spellcheck="false" aria-label="Токен GitHub" placeholder="github_pat_…">
+<div id="credentials" style="display:block"></div>
+<template id="login-fields">
+<label for="username">Логин GitHub</label>
+<input id="username" name="username" type="text" autocomplete="username" value="Sadoxary" spellcheck="false" autocapitalize="none">
+<label for="secret">Токен GitHub</label>
+<input type="password" id="secret" name="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_…">
+<small>Для автозаполнения выберите Sadoxary в менеджере паролей браузера.</small>
+</template>
 <div><input id="remember" type="checkbox" aria-labelledby="keep"><small id="keep">Запомнить на 30 минут в этой вкладке. Только на личном устройстве.</small></div></article>
-<p id="status" role="status"></p><div><button id="cancel">Отмена</button><button id="submit">Опубликовать</button></div>
-</dialog><output>Предпросмотр без публикации</output>
+<p id="status" role="status"></p><div><button type="button" id="cancel">Отмена</button><button type="submit" id="submit">Опубликовать</button></div>
+</form></dialog><output>Предпросмотр без публикации</output>
 <details><summary>Экспорт настроек без новых PNG</summary>Откройте «Профессии» в <a href="https://app.pagescms.org/github/Sadoxary/ffxiv/main/file/jobs" target="_blank" rel="noopener">Pages CMS</a>, перенесите значения в карточку и сохраните. Для всех карточек сразу замените <a href="https://github.com/Sadoxary/ffxiv/edit/main/jobs/layout.json" target="_blank" rel="noopener">layout.json в GitHub</a> содержимым файла ниже.<div><button id="copy">Копировать JSON</button><button id="download">Скачать layout.json</button></div></details>
 </aside>
 <script>
@@ -61,7 +68,7 @@ frame.onload=async()=>{
  $('#pc').setAttribute('aria-pressed',!mobile);$('#mobile').setAttribute('aria-pressed',mobile)
  positionHero()
  }
- function sync(){document.querySelectorAll('label').forEach((el,i)=>el.querySelectorAll('input').forEach(n=>n.value=record[keys[i]]??(i?0:100)));positionHero();$('output').textContent='Изменения только в предпросмотре'}
+ function sync(){document.querySelectorAll('section>label').forEach((el,i)=>el.querySelectorAll('input').forEach(n=>n.value=record[keys[i]]??(i?0:100)));positionHero();$('output').textContent='Изменения только в предпросмотре'}
  $('#job').onchange=()=>{pick(+$('#job').value);draw()}
  d.querySelector('.rail').addEventListener('click',()=>{$('#job').value=w.editorAPI.index();draw()})
  w.onkeydown=null
@@ -141,12 +148,16 @@ restore.onclick=async()=>{
  $('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(layout,null,2)],{type:'application/json'}));a.download='layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const props=['scale','x','y','mScale','mX','mY']
 const baseline=structuredClone(layout)
-const dialog=$('dialog'),secret=$('#secret'),status=$('#status'),submit=$('#submit')
+const dialog=$('dialog'),credentials=$('#credentials'),status=$('#status'),submit=$('#submit')
+function showLogin(){
+ credentials.replaceChildren($('#login-fields').content.cloneNode(true))
+ $('#secret').focus()
+}
 let session='',expires=0,timer
 const logout=$('#logout'),remember=$('#remember'),auth=$('#auth')
 function forget(){
- clearTimeout(timer);session='';expires=0;secret.value='';remember.checked=false
- logout.hidden=true;auth.hidden=false
+ clearTimeout(timer);session='';expires=0;credentials.replaceChildren();remember.checked=false
+ logout.hidden=true;auth.hidden=false;if(dialog.open)showLogin()
 }
 logout.onclick=forget
 window.addEventListener('pagehide',forget)
@@ -170,15 +181,19 @@ $('#publish').onclick=()=>{
  if(!changes().length){$('output').textContent='Нет изменений для публикации';return}
  if(window!==window.top||location.origin!=='https://sadoxary.github.io'){ $('output').textContent='Откройте редактор на сайте UNITE';return }
  status.textContent='Изменено профессий: '+new Set(changes().map(c=>c.id)).size
- auth.hidden=active();remember.checked=false;dialog.showModal()
+ auth.hidden=active();remember.checked=false;dialog.showModal();if(!auth.hidden)showLogin()
 }
-dialog.onclose=()=>secret.value=''
+dialog.onclose=()=>credentials.replaceChildren()
 $('#cancel').onclick=()=>dialog.close()
 dialog.oncancel=e=>{if(submit.disabled)e.preventDefault()}
-submit.onclick=async()=>{
+$('#publication').onsubmit=async event=>{
+ event.preventDefault()
+ if(submit.disabled)return
  const reuse=active(),saveLogin=!reuse&&remember.checked
+ const secret=$('#secret')
+ if(!reuse&&$('#username')?.value.trim().toLowerCase()!=='sadoxary'){status.textContent='Выберите учётную запись Sadoxary';return}
  let token=reuse?session:secret.value.trim()
- secret.value=''
+ if(secret)secret.value=''
  if(!token.startsWith('github_pat_')){status.textContent='Нужен fine-grained токен GitHub';return}
  submit.disabled=$('#cancel').disabled=true
  const patch=changes()
