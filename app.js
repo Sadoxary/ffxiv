@@ -183,6 +183,106 @@ function folders(box,events){
  const live=events.filter(e=>e.announcement),past=events.filter(e=>!e.announcement);
  box.innerHTML=(live.length?'<h3>Анонсы</h3>'+cards(live):'')+(past.length?'<h3>Прошедшие события</h3>'+cards(past):'')||'<p>Событий пока нет.</p>';
 }
+let reel=null;
+function mountReel(box,items){
+ const n=items.length;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,timer,paused=reduced.matches,busy=false,start,dragged=false;
+ box.closest('.album').classList.add('exhibition');
+ box.className='reel';
+ box.setAttribute('role','region');
+ box.setAttribute('aria-label','Работы участников');
+ box.innerHTML=`<div class="railWindow"><div class="film"></div></div>
+ <div class="workBar"><div class="workText"></div>
+ <div class="reelNav" ${n<2?'hidden':''}>
+ <button aria-label="Предыдущая работа" data-step="-1">←</button>
+ <output></output>
+ <button aria-label="Следующая работа" data-step="1">→</button>
+ <button class="playReel"></button></div></div>`;
+ const film=box.querySelector('.film'),play=box.querySelector('.playReel');
+ const wrap=i=>(i%n+n)%n;
+ function card(i){
+  const item=items[wrap(i)],el=document.createElement('button');
+  el.className='work';
+  el.innerHTML='<img draggable="false" alt="" src="'+esc(item.image)+'">';
+  el.style.setProperty('--shot','url('+JSON.stringify(el.firstChild.src)+')');
+  el.setAttribute('aria-label',item.title);
+  return el;
+ }
+ for(let i=n>1?-2:0;i<=(n>1?2:0);i++)film.append(card(i));
+ function schedule(){
+  clearTimeout(timer);
+  if(!paused&&n>1&&box.isConnected)timer=setTimeout(()=>{
+   if(document.hidden||dialog.open||start||film.matches(':has(:focus-visible)'))schedule();
+   else step(1);
+  },6500);
+ }
+ function paint(){
+  const item=items[index];
+  [...film.children].forEach((el,k)=>{
+   const offset=n===1?0:k-2;
+   el.dataset.offset=offset;
+   el.tabIndex=offset? -1:0;
+   el.setAttribute('aria-hidden',!!offset);
+  });
+  box.querySelector('.workText').innerHTML='<h3>'+esc(item.title)+'</h3>'+credit(item);
+  box.querySelector('output').textContent=String(index+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  play.setAttribute('aria-label',paused?'Включить автопрокрутку':'Приостановить автопрокрутку');
+  play.title=play.getAttribute('aria-label');
+  play.textContent=paused?'▶':'Ⅱ';
+  schedule();
+ }
+ async function step(dir){
+  if(busy||n<2)return;
+  clearTimeout(timer);
+  busy=true;
+  const focused=film.contains(document.activeElement);
+  const x=dir>0?'-20%':'20%';
+  film.children[2].classList.add('leaving');
+  film.children[2+dir].classList.add('entering');
+  if(!reduced.matches)await film.animate([{transform:'translateX(0)'},{transform:'translateX('+x+')'}],{duration:480,easing:'cubic-bezier(.25,.7,.25,1)'}).finished;
+  if(!box.isConnected)return;
+  index=wrap(index+dir);
+  if(dir>0){film.firstChild.remove();film.append(card(index+2))}
+  else{film.lastChild.remove();film.prepend(card(index-2))}
+  for(const el of film.children)el.classList.remove('leaving','entering');
+  paint();
+  if(focused)film.children[2].focus({preventScroll:true});
+  busy=false;
+ }
+ play.onclick=()=>{paused=!paused;paint()};
+ box.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>step(+el.dataset.step));
+ film.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  start=[e.clientX,e.clientY];dragged=false;
+  e.target.setPointerCapture(e.pointerId);
+ };
+ film.onpointercancel=()=>{start=null};
+ film.onpointerup=e=>{
+  if(!start)return;
+  const dx=e.clientX-start[0],dy=e.clientY-start[1];
+  start=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dragged=true;step(dx<0?1:-1)}
+ };
+ film.onclick=e=>{
+  const button=e.target.closest('.work');
+  if(!button||busy||dragged&&e.detail)return;
+  const offset=+button.dataset.offset;
+  if(offset)step(Math.sign(offset));else viewer(index);
+ };
+ let last=-Infinity;
+ box.onwheel=e=>{
+  if(e.ctrlKey||n<2)return;
+  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+  if(!horizontal&&document.documentElement.scrollHeight>innerHeight+2&&!e.shiftKey)return;
+  const delta=horizontal?e.deltaX:e.deltaY;
+  if(!delta)return;
+  e.preventDefault();
+  if(performance.now()-last>550){step(Math.sign(delta));last=performance.now()}
+ };
+ reel={step,stop:()=>clearTimeout(timer),sync:i=>{if(index===i)return;index=i;film.replaceChildren();for(let j=-2;j<=2;j++)film.append(card(i+j));paint()}};
+ paint();
+}
 function album(history){
  const key=history?'chronicles':'gallery';
  const token=++request;
@@ -204,6 +304,7 @@ function album(history){
      rows=event?.works||[];
    }
    pictures=rows.filter(validPhoto);
+   if(history&&pictures.length)return mountReel(box,pictures);
    box.innerHTML=pictures.map((row,i)=>{
      const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
      return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
@@ -216,6 +317,7 @@ function menu(open){
   nav.classList.toggle('open',open);
 }
 function render(){
+  reel?.stop();reel=null;
   const old=location.hash.match(/^#projects(?:\/(\d+))?$/);
   const selected=location.hash==='#about/3'?2:Number(old?.[1]||location.hash.match(/^#(?:community\/projects|about\/5)\/(\d+)$/)?.[1]||0);
   if(old||location.hash==='#about/3')history.replaceState(null,'',old&&selected===3?'#community/2':'#community/projects');
@@ -284,7 +386,7 @@ document.addEventListener('click',event=>{
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
   }
 });
-dialog.addEventListener('close',()=>{content.innerHTML=''});
+dialog.addEventListener('close',()=>{content.innerHTML='';if(!dialog.open&&photo<pictures.length)reel?.sync(photo)});
 $('#close').onclick=()=>dialog.close();
 
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
@@ -306,6 +408,7 @@ document.addEventListener('keydown',e=>{
   if(dialog.open){
     if(dialog.classList.contains('viewer'))viewer(photo+dir);
   }
+  else if(reel){e.preventDefault();reel.step(dir)}
   else if($('.about')){const n=document.querySelectorAll('.tabs button').length;if(n)pick('chapter',(chapter+dir+n)%n)}
 });
 async function start(){

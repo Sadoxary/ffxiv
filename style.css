@@ -512,3 +512,36 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 
 .activities .actions[hidden]{display:none}
 @media(max-width:380px){.projectBar button{font-size:13px;padding-inline:0}}
+
+/* Event albums */
+.screen.album.exhibition{padding:calc(var(--head) + 18px) 0 22px;justify-content:flex-start;background:radial-gradient(ellipse at 30% 0,#1b3857,transparent 65%),#050e1d}
+.exhibition>div{width:100%;margin:0}
+.exhibition>div>:is(.label,h2,.summary),.workBar{margin-inline:var(--gutter)}
+.exhibition h2{font-size:clamp(32px,3vw,54px);line-height:1.04;margin-block:8px}
+.exhibition .summary{margin-bottom:18px}
+.exhibition .description{margin:0;line-height:1.45;color:#d9e3ef}
+.railWindow{overflow:hidden;touch-action:pan-y pinch-zoom}
+.film{display:flex;width:390%;margin-left:-145%;height:max(300px,calc(100svh - var(--head) - clamp(270px,30vh,330px)))}
+.work{position:relative;flex:0 0 20%;padding:0 clamp(5px,.7vw,15px);height:100%;opacity:.48;transform:scaleY(.9);transition:opacity .45s,transform .45s;user-select:none;overflow:hidden}
+.work img{display:block;width:100%;height:100%;object-fit:contain;position:relative;box-shadow:0 0 0 1px var(--edge);pointer-events:none}
+.work:before{content:"";position:absolute;inset:0 clamp(5px,.7vw,15px);background:var(--shot) center/cover;filter:blur(18px) brightness(.46);clip-path:inset(0)}
+.work:not([data-offset="0"]):not(.entering) img{object-fit:cover}
+.work[data-offset="0"]:not(.leaving),.work.entering{opacity:1;transform:none;cursor:zoom-in}
+.work:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.work:only-child{margin:auto;opacity:1}
+.workBar,.reelNav{display:flex;align-items:center;gap:14px}
+.workBar{justify-content:space-between;margin-top:18px;align-items:flex-start}
+.workText{overflow-wrap:anywhere;max-width:85ch}
+.workText h3{font:600 clamp(23px,2vw,34px)/1.12 var(--title);color:var(--gold);margin:0 0 6px}
+.reelNav[hidden]{display:none}
+.reelNav button{border:1px solid var(--edge);width:46px;height:46px;border-radius:50%;font:24px Georgia;color:var(--gold)}
+.reelNav button:hover{background:#ffdfaa20;border-color:var(--gold)}
+.reelNav output{white-space:nowrap;letter-spacing:2px;font:14px monospace}
+.reelNav .playReel{font:16px Arial}
+@media(max-width:760px){
+ .film{width:450%;margin-left:-175%;height:clamp(240px,calc(100svh - var(--head) - 330px),65svh)}
+ .workBar{flex-direction:column-reverse;gap:16px}
+ .reelNav{align-self:center}
+ .exhibition .description{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.work{transition:none}}
