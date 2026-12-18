@@ -35,7 +35,7 @@ function safeLink(value){
 }
 function about(key){
   const rows=group(key);
-  chapter=Math.max(0,rows.findIndex((_,i)=>routeFor(key,i)===(["#guide","#faq"].includes(location.hash)?"#about/faq":location.hash)));
+  chapter=Math.max(0,rows.findIndex((_,i)=>routeFor(key,i)===(["#guide","#faq"].includes(location.hash)?"#about/faq":location.hash.startsWith("#community/projects/")?"#community/projects":location.hash)));
   if(!rows.length)return '<section class="screen inner"><h2>Об игре</h2></section>';
   const row=rows[chapter];
   const tabs=`<div class="tabs">${rows.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
@@ -43,13 +43,13 @@ function about(key){
   if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=26" title="Профессии FFXIV"></iframe></section>`;
   const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
   const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
-  return `<section class="screen inner about">${back(4,row.image)}${tabs}
+  return `<section class="screen inner about${row.projects?" projects":""}">${back(4,row.image)}${tabs}
     <div class="copy">
       <span class="label">${key==="about"?"Final Fantasy XIV Online":"FFXIV ✦ UNITE"}</span>
       
       <div aria-live="polite"><h2>${title}</h2>${[first,second].filter(Boolean).map(s=>"<p>"+s+"</p>").join("")}${row.tab==="Evercold"?countdown():""}${entries(row.tab==="Активности"?community.activities:row.entries)}${row.projects?projectList(row.projects):""}${row.people?.map(author).join("")||""}</div>
       <div class="actions">
-        ${!primary&&!href&&!row.people?join():""}${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
+        ${!primary&&!href&&!row.projects&&!row.people?join():""}${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
         ${href?`<a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>`:""}
       </div>
     </div>
@@ -110,25 +110,44 @@ function entries(rows=[]){
  (p.author?'<p>'+esc(p.author)+'</p>':'')+(url?'<a class="more" href="'+url+'" '+external+'>Открыть ↗</a>':'')+'</details>'
  }).join('');
 }
+const motifs=[
+ 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1',
+ 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8',
+ 'M2 5h12M8 2v3M5 8q2 5 6 7m1-10Q10 13 2 17m10 4 5-13 5 13m-8-4h6'
+];
 function projectList(rows){
- return rows.map((row,i)=>{
-  const url=safeLink(row.primary||row.href);
-  const title=row.tab==='Лор'?'Лорные статьи':row.title;
-  return '<details name="projects" '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary>'+
-   [row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')+entries(row.entries)+
-   (url?'<a class="more" href="'+url+'" '+external+'>'+esc(row.action||row.label||'Открыть')+' ↗</a>':'')+'</details>';
- }).join('');
+ const items=rows.map((row,i)=>{
+  const icon=motifs[['Лор','Озвучка','Русификатор'].indexOf(row.tab)]||motifs[0];
+  return `<button role="tab" id="project-${i}" aria-controls="panel-${i}" aria-selected="${i===0}" tabindex="${i?-1:0}" data-do="project" data-i="${i}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icon}"/></svg>${esc(row.tab)}</button>`;
+ });
+ const panels=rows.map((row,i)=>{
+  const url=safeLink(row.href);
+  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}><h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${entries(row.entries)}<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div></div>`;
+ });
+ return '<div class="projectBar" role="tablist" aria-label="Проекты UNITE">'+items.join('')+'</div>'+panels.join('');
+}
+function selectProject(i){
+ const buttons=document.querySelectorAll('.projectBar button');
+ if(!buttons[i])return;
+ buttons.forEach((button,k)=>{
+  button.setAttribute('aria-selected',k===i);
+  button.tabIndex=k===i?0:-1;
+  $('#panel-'+k).hidden=k!==i;
+ });
+ const image=community.projects[i].image;
+ if(validPhoto({image,title:true}))$('.backdrop').src=image;
+ history.replaceState(null,'','#community/projects'+(i?'/'+i:''));
 }
 function group(key){
  if(key==='about')return sections;
- const projects=[...(community.projects||[]),sections.find(s=>s.tab==='Русификатор')].filter(Boolean);
+ const projects=community.projects||[];
  const people=community.creators?.filter(p=>p.body?.trim())||[];
  return [...(community.pages||[]),...(projects.length?[{tab:"Проекты",title:"Проекты UNITE",projects,image:projects[0].image}]:[]),...(people.length?[{tab:'От создателей',title:'От создателей',people}]:[])];
 }
 function routeFor(key,i){
  const row=group(key)[i];
  if(row.projects)return '#community/projects';
- return '#'+key+(i?'/'+(row.faq?'faq':row.tab==='Evercold'?'evercold':i):'');
+ return '#'+key+(i?'/'+(row.faq?'faq':row.tab==='Evercold'?'evercold':key==='about'&&i>=3?i+1:i):'');
 }
 
 function credit(row){
@@ -186,8 +205,8 @@ function menu(open){
 }
 function render(){
   const old=location.hash.match(/^#projects(?:\/(\d+))?$/);
-  const selected=Number(old?.[1]||0);
-  if(old)history.replaceState(null,'',selected===(community.projects?.length||0)+1?'#community/2':'#community/projects');
+  const selected=location.hash==='#about/3'?2:Number(old?.[1]||location.hash.match(/^#community\/projects\/(\d+)$/)?.[1]||0);
+  if(old||location.hash==='#about/3')history.replaceState(null,'',old&&selected===3?'#community/2':'#community/projects');
   const labels=['Главная','О нас','Об игре','Хроники UNITE','Галерея'];
   const hash=(['#guide','#faq'].includes(location.hash)?'about/faq':location.hash.slice(1));
   const page = Math.max(0,routes.indexOf(hash.split('/')[0]));
@@ -200,7 +219,7 @@ function render(){
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
   stage.innerHTML=[home,about,about,()=>album(true),()=>album(false)][page](routes[page]);
-  if(old&&selected){const item=document.querySelectorAll('details[name="projects"]')[selected];if(item)item.open=true}
+  if(selected)selectProject(selected);
   updateClock();
 }
 function show(type,html){
@@ -235,7 +254,7 @@ function pick(key,i){
  location.hash=routeFor(route,i);
 }
 const actions={
-  photo:viewer,next:()=>viewer(photo+1),prev:()=>viewer(photo-1)
+  project:selectProject,photo:viewer,next:()=>viewer(photo+1),prev:()=>viewer(photo-1)
 };
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-do]');
@@ -264,6 +283,12 @@ window.addEventListener('hashchange',()=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('form'))return;
+  if(e.target.closest('.projectBar')&&['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+    e.preventDefault();
+    const tabs=document.querySelectorAll('.projectBar button');
+    const i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(Number(e.target.dataset.i)+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    selectProject(i);tabs[i].focus();return;
+  }
   const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
   if(!dir)return;
   if(dialog.open){

@@ -20,15 +20,6 @@
     "label": "О дополнении"
   },
   {
-    "tab": "Русификатор",
-    "title": "Project Prima",
-    "image": "/ffxiv/media/unite-9.webp",
-    "first": "Участники FFXIV UNITE помогают переводить Final Fantasy XIV на русский язык в рамках Project Prima. Это неофициальная локализация, которую создают игроки.",
-    "second": "Подробнее о русификаторе можно узнать на сайте проекта.",
-    "primary": "https://angelicaproject.github.io/ProjectPrimaSite/",
-    "action": "Сайт Project Prima"
-  },
-  {
     "tab": "Профессии",
     "title": "Один герой, много ролей",
     "image": "/ffxiv/media/unite-1.webp",

@@ -491,3 +491,21 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 }
 
 .about .clock{font-variant-numeric:tabular-nums}
+
+.screen.projects{justify-content:flex-start;padding-top:max(calc(var(--head) + 96px),23svh)}
+.projects .copy{width:min(650px,52vw)}
+.projectBar{display:flex;align-items:stretch;border-block:1px solid #e8c58850;margin:24px 0 30px;background:linear-gradient(90deg,#06162cbb,#091a2d77)}
+.projectBar button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:17px 5px;color:#dddfe3;font:600 clamp(17px,1.35vw,22px) var(--title)}
+.projectBar svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.projectBar button:hover,.projectBar [aria-selected=true]{color:#ffdc9b;background:linear-gradient(transparent,#efb45a21)}
+.projectBar [aria-selected=true]{box-shadow:inset 0 -2px #efc47e}
+.projectBar [aria-selected=true]:after{content:'';position:absolute;bottom:-3px;width:8px;height:8px;background:#ffe2ae;transform:rotate(45deg);box-shadow:0 0 11px #ffc261}
+.projects h3{margin:0;color:#ffdfaa;font:600 clamp(28px,2.4vw,40px) var(--title)}
+.projects .actions:empty{display:none}
+@media(max-width:1100px){.projectBar button{flex-direction:column;gap:6px;padding:12px 0;font-size:clamp(14px,3.8vw,18px)}}
+@media(max-width:980px),(max-aspect-ratio:6/5){
+.screen.projects{padding-top:max(calc(var(--head) + 110px),36svh)}
+.projects .copy{width:100%;max-width:650px}
+.projectBar{margin:18px 0 24px}
+}
+@media(max-width:980px),(max-aspect-ratio:6/5){.about>.tabs button:first-child:nth-last-child(6),.about>.tabs button:first-child:nth-last-child(6)~button{flex-basis:33%}}
