@@ -41,6 +41,29 @@ content:
       - name: description
         label: Дата и описание события
         type: text
+      - name: announcement
+        label: "Показывать в анонсах и на главной"
+        type: boolean
+      - name: dates
+        label: "Даты проведения"
+        type: string
+      - name: join
+        label: "Ссылка для участия"
+        type: string
+      - name: participants
+        label: "Участники"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Название или ник"
+            type: string
+          - name: href
+            label: "Ссылка https:// или #раздел"
+            type: string
+          - name: image
+            label: "Изображение"
+            type: image
       - name: works
         label: Работы участников
         type: object
@@ -194,3 +217,115 @@ content:
         options:
           min: -50
           max: 50
+
+  - name: community
+    label: О нас, проекты и таймер
+    type: file
+    path: community.json
+    fields:
+      - name: enabled
+        label: "Показывать отсчёт Evercold"
+        type: boolean
+      - name: release
+        label: "Дата с часовым поясом (2027-02-23T00:00:00+03:00)"
+        type: string
+      - name: pages
+        label: "О нас"
+        type: object
+        list: true
+        fields:
+          - name: tab
+            label: "Вкладка"
+            type: string
+          - name: title
+            label: "Название или ник"
+            type: string
+          - name: image
+            label: "Изображение"
+            type: image
+          - name: first
+            label: "Первый абзац"
+            type: text
+          - name: second
+            label: "Второй абзац"
+            type: text
+          - name: href
+            label: "Ссылка https:// или #раздел"
+            type: string
+          - name: label
+            label: "Текст ссылки"
+            type: string
+      - name: creators
+        label: "От создателей"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Название или ник"
+            type: string
+          - name: role
+            label: "Роль"
+            type: string
+          - name: image
+            label: "Изображение"
+            type: image
+          - name: body
+            label: "Текст"
+            type: text
+      - name: projects
+        label: "Проекты"
+        type: object
+        list: true
+        fields:
+          - name: tab
+            label: "Вкладка"
+            type: string
+          - name: title
+            label: "Название или ник"
+            type: string
+          - name: image
+            label: "Изображение"
+            type: image
+          - name: first
+            label: "Первый абзац"
+            type: text
+          - name: second
+            label: "Второй абзац"
+            type: text
+          - name: href
+            label: "Ссылка https:// или #раздел"
+            type: string
+          - name: label
+            label: "Текст ссылки"
+            type: string
+          - name: entries
+            label: "Материалы"
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: "Название или ник"
+                type: string
+              - name: body
+                label: "Текст"
+                type: text
+              - name: href
+                label: "Ссылка https:// или #раздел"
+                type: string
+              - name: video
+                label: "Ссылка на видео YouTube"
+                type: string
+              - name: author
+                label: "Авторы"
+                type: string
+      - name: activities
+        label: "Активности"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Название или ник"
+            type: string
+          - name: body
+            label: "Текст"
+            type: text

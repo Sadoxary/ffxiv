@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), dialog = $('#modal'), content = $('#content');
 const nav = $('#nav'), toggle = $('#toggle');
 const invite = 'https://discord.gg/QdpbY6YZv';
-const routes=['home','about','chronicles','gallery','faq'];
+const routes=['home','community','about','projects','chronicles','gallery'];
 let pictures=[];
 const src=i=>'assets/unite-'+i+'.webp';
 let photo=0,chapter=0;
@@ -26,33 +26,36 @@ function home(){
       <h1 aria-label="FFXIV ✦ Unite"><span>FFXIV</span><small>Unite</small></h1>
       <p class="motto">${escapeText(settings.subtitle)}<br>${escapeText(settings.game)}</p>
       <div class="actions">${join()}<a class="social" href="https://vk.ru/ffxivunite" ${external}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4c.5 4 2.7 7.4 4.5 7.8V5h3.8v4.6C16.2 9.2 18 7 19 5h4c-.7 2.6-2.7 5.3-5.3 7 2.6 1.5 4.6 4.2 5.8 7h-4.4c-1.1-2.4-3-4.7-4.8-5.2V19C6.5 19 3 12.6 2 5Z"/></svg>ВКонтакте</a><a class="social" href="https://www.youtube.com/@FFXIVUnite_RU" ${external}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 12Q1 5 4 5Q12 4 20 5Q23 5 23 12Q23 19 20 19Q12 20 4 19Q1 19 1 12M10 8.5v7l6-3.5Z"/></svg>YouTube</a></div>
-    </div>
+    ${news()}</div>
   </section>`;
 }
 let settings={},sections=[],questions=[];
 function safeLink(value){
  return typeof value==='string' && /^(https:\/\/|#)/i.test(value)?escapeText(value):'';
 }
-function about(){
-  if(!sections.length)return '<section class="screen inner"><h2>Об игре</h2></section>';
-  const row=sections[chapter];
-  const tabs=`<div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
-  if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=25" title="Профессии FFXIV"></iframe></section>`;
+function about(key){
+  const rows=group(key);
+  chapter=Math.max(0,rows.findIndex((_,i)=>routeFor(key,i)===(["#guide","#faq"].includes(location.hash)?"#about/faq":location.hash)));
+  if(!rows.length)return '<section class="screen inner"><h2>Об игре</h2></section>';
+  const row=rows[chapter];
+  const tabs=`<div class="tabs">${rows.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
+  if(row.faq)return faq(tabs);
+  if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=26" title="Профессии FFXIV"></iframe></section>`;
   const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
   const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
   return `<section class="screen inner about">${back(4,row.image)}${tabs}
     <div class="copy">
-      <span class="label">Final Fantasy XIV Online</span>
+      <span class="label">${key==="about"?"Final Fantasy XIV Online":"FFXIV ✦ UNITE"}</span>
       
-      <div aria-live="polite"><h2>${title}</h2><p>${first}</p><p>${second}</p></div>
+      <div aria-live="polite"><h2>${title}</h2>${[first,second].filter(Boolean).map(s=>"<p>"+s+"</p>").join("")}${row.tab==="Evercold"?countdown():""}${entries(row.tab==="Активности"?community.activities:row.entries)}${row.people?.map(author).join("")||""}</div>
       <div class="actions">
-        ${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
+        ${!primary&&!href&&!row.people?join():""}${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
         ${href?`<a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>`:""}
       </div>
     </div>
   </section>`;
 }
-function faq(){
+function faq(tabs){
  const items=questions.map(row=>{
    const url=safeLink(row.link),label=String(row.label||''),answer=String(row.answer||'');
    const parts=answer.split(label);
@@ -63,9 +66,61 @@ function faq(){
    }
    return [escapeText(row.question),body];
  });
- return '<section class="screen inner questions">'+back(5)+'<div><span class="label">FFXIV ✦ UNITE</span><h2>Частые вопросы</h2>'+items.map(([q,r])=>'<details name="faq"><summary>'+q+'</summary><p>'+r+'</p></details>').join('')+'</div></section>';
+ return '<section class="screen inner questions about">' +tabs+back(5)+'<div><span class="label">FFXIV ✦ UNITE</span><h2>Частые вопросы</h2>'+items.map(([q,r])=>'<details name="faq"><summary>'+q+'</summary><p>'+r+'</p></details>').join('')+'</div></section>';
 }
 const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let community={},events=[];
+const esc=escapeText;
+function countdown(){
+ if(!community.enabled||!Number.isFinite(Date.parse(community.release)))return '';
+ return '<span class="clock" data-clock></span>';
+}
+function updateClock(){
+ const clock=$('[data-clock]');
+ if(!clock)return;
+ const left=Math.ceil((Date.parse(community.release)-Date.now())/1000);
+ const d=Math.floor(left/86400);
+ const time=[Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map(v=>String(v).padStart(2,'0')).join(':');
+ const date=new Date(community.release).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'});
+ clock.title='Дата выхода Evercold · '+date+' (МСК)';
+ clock.textContent=left>0?($('.home')?'Evercold':date)+' · '+d+' дн. '+time:'Evercold · '+date;
+}
+setInterval(updateClock,1000);
+function news(){
+ const event=events.find(e=>e.announcement&&validPhoto(e));
+ return '<div class="bulletin">'+(countdown()?'<a href="#about/evercold">'+countdown()+'</a>':'')+
+ (event?'<a href="'+esc(eventPath(event.title))+'">Анонс · '+esc(event.title)+' ↗</a>':'')+'</div>';
+}
+function author(p){
+ const url=safeLink(p.href);
+ return '<div class="person">'+(validPhoto(p)?'<img alt="" src="'+esc(p.image)+'">':'')+'<div><strong>'+(url?'<a href="'+url+'" '+external+'>'+esc(p.title)+' ↗</a>':esc(p.title))+'</strong> '+esc(p.role)+'<div>'+esc(p.body)+'</div></div></div>';
+}
+function eventInfo(e){
+ const url=safeLink(e.join);
+ return '<div class="eventInfo">'+(e.announcement?'<img class="poster" src="'+esc(e.image)+'" alt="">':'')+
+ '<div>'+esc(e.dates)+credit(e)+(e.announcement&&url?'<a class="gold" href="'+url+'" '+external+'>Принять участие</a>':'')+
+ (e.participants?.length?'<h3>Участники</h3>'+e.participants.map(author).join(''):'')+'</div></div>';
+}
+function entries(rows=[]){
+ return rows.map(p=>{
+ const url=safeLink(p.href);
+ const video=String(p.video||'').match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})(?:[?&#]|$)/);
+ return '<details><summary>'+esc(p.title)+'</summary><div class="story">'+esc(p.body)+'</div>'+
+ (video?'<iframe loading="lazy" title="'+esc(p.title)+'" src="https://www.youtube-nocookie.com/embed/'+video[1]+'" allowfullscreen></iframe>':'')+
+ (p.author?'<p>'+esc(p.author)+'</p>':'')+(url?'<a class="more" href="'+url+'" '+external+'>Открыть ↗</a>':'')+'</details>'
+ }).join('');
+}
+function group(key){
+ if(key==='about')return sections;
+ if(key==='projects')return [...(community.projects||[]),sections.find(s=>s.tab==='Русификатор'),community.pages?.find(s=>s.tab==='Творчество')].filter(Boolean);
+ const people=community.creators?.filter(p=>p.body?.trim())||[];
+ return [...(community.pages||[]),...(people.length?[{tab:'От создателей',title:'От создателей',people}]:[])];
+}
+function routeFor(key,i){
+ const row=group(key)[i];
+ return '#'+key+(i?'/'+(row.faq?'faq':row.tab==='Evercold'?'evercold':i):'');
+}
+
 function credit(row){
  return (row.author?'<strong class="credit">'+escapeText(row.author)+'</strong>':'')+
    (row.description?'<p class="description">'+escapeText(row.description)+'</p>':'');
@@ -77,22 +132,24 @@ function eventPath(title){
 }
 function folders(box,events){
  box.classList.add('folders');
- box.innerHTML=events.map(event=>{
+ const cards=list=>list.map(event=>{
    const count=event.works?.filter(validPhoto).length||0;
    return `<a class="folder" href="${escapeText(eventPath(event.title))}">
      <img loading="lazy" src="${escapeText(event.image)}" alt="">
-     <div><small class="label">${count?'Работ · '+count:'Альбом готовится'}</small>
+     <div><small class="label">${event.announcement?esc(event.dates||'Анонс'):count?'Работ · '+count:'Альбом готовится'}</small>
      <h3>${escapeText(event.title)}</h3>${credit(event)}</div></a>`;
- }).join('')||'<p>Событий пока нет.</p>';
+ }).join('');
+ const live=events.filter(e=>e.announcement),past=events.filter(e=>!e.announcement);
+ box.innerHTML=(live.length?'<h3>Анонсы</h3>'+cards(live):'')+(past.length?'<h3>Прошедшие события</h3>'+cards(past):'')||'<p>Событий пока нет.</p>';
 }
 function album(history){
  const key=history?'chronicles':'gallery';
  const token=++request;
  pictures=[];
- fetch(key+'.json',{cache:'no-cache'}).then(response=>{
+ (history&&events.length?Promise.resolve(events):fetch(key+'.json',{cache:'no-cache'}).then(response=>{
    if(!response.ok)throw Error();
    return response.json();
- }).then(rows=>{
+ })).then(rows=>{
    const box=$('.shots');
    if(token!==request||!box)return;
    if(history){
@@ -102,14 +159,14 @@ function album(history){
      const heading=box.previousElementSibling;
      heading.previousElementSibling.innerHTML='<a href="#chronicles">← Все события</a>';
      heading.textContent=event?.title||'Альбом не найден';
-     if(event)heading.insertAdjacentHTML('afterend','<div class="summary">'+credit(event)+'</div>');
+     if(event)heading.insertAdjacentHTML('afterend','<div class="summary">'+eventInfo(event)+'</div>');
      rows=event?.works||[];
    }
    pictures=rows.filter(validPhoto);
    box.innerHTML=pictures.map((row,i)=>{
      const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
      return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
-   }).join('')||'<p>Публикаций пока нет.</p>';
+   }).join('')||(history?'':'<p>Публикаций пока нет.</p>');
  }).catch(()=>{if(token===request&&$('.shots'))$('.shots').textContent='Не удалось загрузить публикации. Обновите страницу.'});
  return '<section class="screen album"><div><span class="label">FFXIV ✦ UNITE</span><h2>'+(history?'Хроники UNITE':'Галерея')+'</h2><div class="shots">Загрузка…</div></div></section>';
 }
@@ -118,8 +175,8 @@ function menu(open){
   nav.classList.toggle('open',open);
 }
 function render(){
-  const labels=['Главная','Об игре','Хроники UNITE','Галерея','Частые вопросы'];
-  const hash=(location.hash==='#guide'?'faq':location.hash.slice(1));
+  const labels=['Главная','О нас','Об игре','Проекты','Хроники UNITE','Галерея'];
+  const hash=(['#guide','#faq'].includes(location.hash)?'about/faq':location.hash.slice(1));
   const page = Math.max(0,routes.indexOf(hash.split('/')[0]));
   $('.brand small').textContent=t('СНГ сообщество','CIS community');
   menu(false);
@@ -129,7 +186,8 @@ function render(){
 
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
-  stage.innerHTML=[home,about,()=>album(true),()=>album(false),faq][page]();
+  stage.innerHTML=[home,about,about,about,()=>album(true),()=>album(false)][page](routes[page]);
+  updateClock();
 }
 function show(type,html){
   dialog.className=type;
@@ -159,9 +217,8 @@ ${credit(pictures[photo])}<span>${photo+1} / ${pictures.length}</span></div>
     <a download href="${escapeText(pictures[photo].image)}">${t('Скачать','Download')}</a></div>`);
 }
 function pick(key,i){
- chapter=i;
- render();
- document.querySelector('[data-do="chapter"][data-i="'+i+'"]').focus({preventScroll:true});
+ const route=nav.querySelector("[aria-current]").hash.slice(1);
+ location.hash=routeFor(route,i);
 }
 const actions={
   photo:viewer,next:()=>viewer(photo+1),prev:()=>viewer(photo-1)
@@ -198,7 +255,7 @@ document.addEventListener('keydown',e=>{
   if(dialog.open){
     if(dialog.classList.contains('viewer'))viewer(photo+dir);
   }
-  else if($('.about')&&sections.length)pick('chapter',(chapter+dir+sections.length)%sections.length);
+  else if($('.about')){const n=document.querySelectorAll('.tabs button').length;if(n)pick('chapter',(chapter+dir+n)%n)}
 });
 async function start(){
  try{
@@ -210,6 +267,11 @@ async function start(){
  }catch{
    settings={subtitle:'СНГ сообщество',game:'Final Fantasy XIV'};
  }
+ if(sections.length)sections.splice(1,0,{tab:'Частые вопросы',faq:true});
+ [community,events]=await Promise.all(['community','chronicles'].map(async name=>{
+   try{const response=await fetch(name+'.json',{cache:'no-cache'});if(response.ok)return await response.json()}catch{}
+   return name==='community'?{}:[];
+ }));
  render();
 }
 start();

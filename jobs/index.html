@@ -57,7 +57,124 @@ main aside{top:calc(168px + 23svh);left:1%;--step:min(12vw,7.5svh);z-index:3}
 </style><main>
 <div class=ring></div><div class=name></div>
 <aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
+<style>
+#unlock{background:linear-gradient(135deg,#102946,#061224);color:#fff6e5;border:1px solid #bc9865;padding:30px;width:min(440px,88vw);box-sizing:border-box;font:16px/1.6 "Segoe UI",sans-serif}
+#unlock::backdrop{background:#010a19bd}
+#unlock h2{margin:0 0 16px;font:30px Georgia;color:#ffdfaa}
+#unlock button{float:right;color:#ffdfaa;padding:8px 0}
+#unlock a,section .place{color:#ffda99}
+#unlock a{text-decoration:underline}
+</style>
+<dialog id="unlock" aria-labelledby="jobTitle"><h2 id="jobTitle"></h2><div></div><form method="dialog"><button>Закрыть</button></form></dialog>
 <script>
+const unlockData={
+  "paladin": [
+    "Гладиатор · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Paladin's Pledge",
+    "Ul'dah - Steps of Thal (X:9.2, Y:11.7) · Lulutsu"
+  ],
+  "warrior": [
+    "Мародёр · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Pride and Duty (Will Take You from the Mountain)",
+    "Limsa Lominsa Upper Decks (X:11.2, Y:6.1) · Wyrnzoen"
+  ],
+  "whitemage": [
+    "Элементалист · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Seer Folly",
+    "Old Gridania (X:6.0, Y:10.6) · E-Sumi-Yan"
+  ],
+  "scholar": [
+    "Арканист · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Forgotten but Not Gone",
+    "Limsa Lominsa Lower Decks (X:4.5, Y:11.2) · Murie"
+  ],
+  "summoner": [
+    "Арканист · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Austerities of Flame",
+    "Limsa Lominsa Lower Decks (X:4.7, Y:11.4) · Thubyrgeim"
+  ],
+  "bard": [
+    "Лучник · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "A Song of Bards and Bowmen",
+    "New Gridania (X:15.4, Y:11.9) · Luciane"
+  ],
+  "monk": [
+    "Кулачный боец · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Brother from Another Mother",
+    "Ul'dah - Steps of Nald (X:9.4, Y:10.2) · Gagaruna"
+  ],
+  "dragoon": [
+    "Копейщик · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Eye of the Dragon",
+    "Old Gridania (X:14.3, Y:5.8) · Ywain"
+  ],
+  "blackmage": [
+    "Тауматург · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Taking the Black",
+    "Ul'dah - Steps of Nald (X:7.3, Y:12.4) · Yayake"
+  ],
+  "ninja": [
+    "Разбойник · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "Peasants by Day, Ninjas by Night",
+    "Limsa Lominsa Lower Decks (X:6.0, Y:6.1) · Jacke"
+  ],
+  "samurai": [
+    "Требуется ур. 50 · старт с ур. 50",
+    "The Way of the Samurai",
+    "Ul'dah - Steps of Nald (X:9.2, Y:9.1)"
+  ],
+  "redmage": [
+    "Требуется ур. 50 · старт с ур. 50",
+    "Taking the Red",
+    "Ul'dah - Steps of Thal (X:14.1, Y:11.7)"
+  ],
+  "darkknight": [
+    "Ур. 50 и доступ в Ишгард · старт с ур. 30",
+    "A Dark Spectacle",
+    "Ишгард · The Pillars (X:13.2, Y:8.8)"
+  ],
+  "astrologian": [
+    "Ур. 50 и доступ в Ишгард · старт с ур. 30",
+    "What's Your Sign",
+    "Ишгард · The Pillars (X:15.2, Y:10.0)"
+  ],
+  "machinist": [
+    "Ур. 50 и доступ в Ишгард · старт с ур. 30",
+    "So You Want to Be a Machinist",
+    "Ишгард · Foundation (X:8.1, Y:10.1)"
+  ],
+  "gunbreaker": [
+    "Требуется ур. 60 · старт с ур. 60",
+    "The Makings of a Gunbreaker",
+    "New Gridania (X:11.5, Y:11.9)"
+  ],
+  "dancer": [
+    "Требуется ур. 60 · старт с ур. 60",
+    "Shall We Dance",
+    "Limsa Lominsa Lower Decks (X:9.8, Y:12.0)"
+  ],
+  "reaper": [
+    "Требуется ур. 70 · старт с ур. 70",
+    "The Killer Instinct",
+    "Ul'dah - Steps of Nald (X:13, Y:9)"
+  ],
+  "sage": [
+    "Требуется ур. 70 · старт с ур. 70",
+    "Sage's Path",
+    "Limsa Lominsa Lower Decks (X:9.4, Y:12.9)"
+  ],
+  "viper": [
+    "Требуется ур. 80 · старт с ур. 80",
+    "Enter the Viper",
+    "Ul'dah - Steps of Nald (X:9.3, Y:9.2)"
+  ],
+  "pictomancer": [
+    "Требуется ур. 80 · старт с ур. 80",
+    "The Joy of Pictomancy",
+    "Old Gridania (X:8.0, Y:10.3)"
+  ]
+}
+
 
 const data=[["viper","Вайпер","VPR",1017,"Парные клинки","Dawntrail","Тулийоллал","tural-art","dawntrail/world","Два клинка в руках вайпера на мгновение становятся одним. За серией быстрых ударов следует мощный взмах сдвоенного меча.","вайпер.jpg",2],["reaper","Жнец","RPR",924,"Коса","Endwalker","Гарлемалд","rpr-art","endwalker/patch_6_0","Жнец сражается косой и призывает на помощь аватара из Бездны. На короткое время они сливаются воедино, и удары жнеца становятся стремительнее.","рипер.png",2],["scholar","Учёный","SCH",458,"Кодекс","Endwalker","Старый Шарлаян","sharlayan","endwalker/patch_6_0","Учёный защищает союзников барьерами и призывает фею. Пока фея лечит раненых, учёный может подготовить группу к следующему удару.","школяр.png",1],["sage","Мудрец","SGE",970,"Нулиты","Endwalker","Старый Шарлаян","sage-art","endwalker/patch_6_0","Мудрец защищает группу барьерами. Связав себя с союзником с помощью «Кардии», он восстанавливает ему здоровье, когда атакует врагов.","сейдж.jpg",1],["pictomancer","Пиктомант","PCT",1064,"Кисть","Dawntrail","Тулийоллал","tural-art","dawntrail/world","Пиктомант рисует на холсте существ, оружие и пейзажи. В бою эти образы оживают, наносят урон врагам и усиливают союзников.","пиктомансер.jpg",4],["darkknight","Тёмный рыцарь","DRK",551,"Двуручный меч","Heavensward","Ишгард","snow","heavensward","Тёмный рыцарь принимает удары на себя и расходует ману, чтобы защитить союзника или себя щитом тьмы.","темный рыцарь.jpg",0],["astrologian","Астролог","AST",645,"Звёздный глобус","Heavensward","Ишгард","snow","heavensward","Астролог читает судьбу по звёздам и картам. Одни карты усиливают атаки союзников, другие помогают пережить удар.","астролог.jpg",1],["summoner","Призыватель","SMN",364,"Гримуар","A Realm Reborn","Лимса Ломинса","sea","a_realm_reborn","Призыватель обращается к силе Ифрита, Титана и Гаруды. С каждым призывом меняются стихия и ритм заклинаний.","самонер.jpg",4],["warrior","Воин","WAR",129,"Секира","A Realm Reborn","Лимса Ломинса","sea","a_realm_reborn","Воин сдерживает врагов и восстанавливает здоровье, нанося удары секирой.","вар.jpg",0],["whitemage","Белый маг","WHM",411,"Посох","A Realm Reborn","Гридания","forest","a_realm_reborn","Белый маг восстанавливает здоровье всей группы. В бою на его шкале распускаются лилии, которые можно потратить на мгновенное исцеление.","белый маг.jpg",1],["bard","Бард","BRD",270,"Лук","A Realm Reborn","Гридания","forest","a_realm_reborn","Бард стреляет на ходу и чередует песни, чтобы усиливать союзников.","бард.jpg",3],["dragoon","Драгун","DRG",176,"Копьё","A Realm Reborn","Гридания","forest","a_realm_reborn","Драгун стремительно сближается с целью в прыжке и обрушивает на неё удары копья.","драгун.jpg",2],["paladin","Паладин","PLD",81,"Меч и щит","A Realm Reborn","Уль’да","sand","a_realm_reborn","Паладин встречает атаки щитом и чередует удары мечом с заклинаниями. Он может прикрыть союзника и принять удар на себя.","паладин.jpg",0],["monk","Монах","MNK",223,"Кастеты","A Realm Reborn","Уль’да","sand","a_realm_reborn","Монах меняет стойки с каждым ударом и открывает чакры, чтобы провести мощную атаку.","монк.jpg",2],["blackmage","Чёрный маг","BLM",317,"Посох","A Realm Reborn","Уль’да","sand","a_realm_reborn","Чёрный маг расходует ману на огненные заклинания и восстанавливает её под действием льда.","-",4],["gunbreaker","Ганбрейкер","GNB",0,"Ганблейд","Shadowbringers","Ишгард","snow","","Заряды ганблейда усиливают удары и позволяют продолжить атаку серией взрывов.","ганбрейкер.jpg",0],["dancer","Танцор","DNC",0,"Чакрамы","Shadowbringers","Лимса Ломинса","sea","","Танцор выбирает партнёра и исполняет танцевальные шаги, чтобы усилить их обоих.","денсер.jpg",3],["machinist","Машинист","MCH",0,"Ружьё","Heavensward","Ишгард","snow","","Машинист сочетает выстрелы с атаками механических помощников и выпускает очередь при перегреве оружия.","машинист.jpg",3],["ninja","Ниндзя","NIN",0,"Парные кинжалы","A Realm Reborn","Лимса Ломинса","sea","","Ниндзя складывает печати руками. От их последовательности зависит, какое ниндзюцу он применит.","ниндзя.jpg",2],["redmage","Красный маг","RDM",0,"Рапира и кристалл","Stormblood","Уль’да","sand","","Красный маг чередует белую и чёрную магию. Накопив ману, он сближается с целью и атакует рапирой.","красный маг.jpg",4],["samurai","Самурай","SAM",0,"Катана","Stormblood","Куганэ","kugane","","Самурай завершает комбинации ударов, собирая печати для приёмов иайдзюцу.","самурай.jpg",2]]
 data.splice(13,0,
@@ -84,10 +201,24 @@ f.src=previews.get(id)||(/^\/ffxiv\/media\/[^?#]+$/i.test(config.image||'')?conf
 f.alt=config.title||title
 if(upcoming(id))rail.children[idx].querySelector('img').src=f.src
 q('.name').textContent=upcoming(id)?'':abbr
-q('.place').innerHTML='<small>'+dlc+'</small>'+city+' ↗';q('.place').href=img+'.jpg'
+const place=q('.place')
+place.onclick=null
+if(!upcoming(id)){
+ const [requirement,quest,where]=unlockData[id]
+ place.textContent='Как открыть профессию ›'
+ place.href='#unlock'
+ place.removeAttribute('target')
+ place.onclick=e=>{
+  e.preventDefault()
+  const modal=q('#unlock')
+  q('#jobTitle').textContent=f.alt
+  modal.querySelector('div').innerHTML='<b>'+dlc+'</b><p>'+requirement+'</p><a target="_blank" rel="noopener" href="https://ffxiv.consolegameswiki.com/wiki/'+encodeURIComponent(quest.replaceAll(' ','_'))+'">'+quest+' ↗</a><p>'+where+'</p>'
+  modal.showModal()
+ }
+}else place.target='_blank'
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
 rail.children[idx].scrollIntoView({block:'nearest'});bounds()
-const locationLink=q('.place');q('section').innerHTML='<label>Профессии<span></span>'+abbr+'</label><div class=title><img alt="" class=job3 src="icons/'+id+'.png"><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([39,['scholar','sage'].includes(id)?263:188,413,487,562][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Дальний бой'][r]+(r===1||r>2?'<span class=branch>'+(['',(['scholar','sage'].includes(id)?'Барьерное':'Чистое'),'','Физический урон','Магический урон'][r])+'</span>':''))+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
+const locationLink=q('.place');q('section').innerHTML='<label>'+abbr+'</label><div class=title><img alt="" class=job3 src="icons/'+id+'.png"><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([39,['scholar','sage'].includes(id)?263:188,413,487,562][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Дальний бой'][r]+(r===1||r>2?'<span class=branch>'+(['',(['scholar','sage'].includes(id)?'Барьерное':'Чистое'),'','Физический урон','Магический урон'][r])+'</span>':''))+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
 if(upcoming(id)){
  q('label').textContent='Evercold  ◆  '+abbr
  q('.job3').replaceWith(q('.role').cloneNode(true))
@@ -140,7 +271,7 @@ window.readyJobs=fetch('layout.json',{cache:'no-store'}).then(r=>r.json()).then(
  data.forEach(([id,title],i)=>{const a=layout.find(o=>o.id===id)?.title||title;rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
  pick(idx)
 })
-pick(12);onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
+pick(12);onkeydown=e=>{if(q('#unlock').open)return;if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
 </script>
 
 

@@ -2,7 +2,9 @@
   {
     "title": "Тайный Санта 2026",
     "image": "/ffxiv/media/unite-3.webp",
-    "description": "Арт-ивент"
+    "description": "Арт-ивент UNITE. Подробности и условия участия — в нашем Discord.",
+    "announcement": true,
+    "join": "https://discord.gg/QdpbY6YZv"
   },
   {
     "title": "Прощай Dawntrail",
