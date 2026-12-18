@@ -67,7 +67,16 @@ section .place{color:#ffda99}
 .learn div{font:15px/1.55 Segoe UI,sans-serif;color:#e3eaf3;padding:0 0 15px}
 .learn a{display:block;color:#ffda99;margin:8px 0 2px}
 .learn b{display:block;font:12px Segoe UI;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:5px;color:#dac193}
-@media(min-width:981px) and (min-aspect-ratio:6/5){section{top:max(156px,26vh)!important}main:has(.learn:not([hidden])){min-height:calc(max(156px,26vh) + 770px)}}
+@media(min-width:981px) and (aspect-ratio > 6/5){
+ section{bottom:10%;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#d6b77c66 transparent;padding-right:10px;box-sizing:content-box}
+ @media(max-height:820px){
+  section .title{margin:8px 0}
+  section .title h1{margin:0}
+  section .info{padding:7px 0}
+  section p{line-height:1.55;margin:10px 0}
+  .learn div{line-height:1.4;padding-bottom:4px}
+ }
+}
 </style><style>
 .guides{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .guides a{padding:9px 0}
