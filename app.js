@@ -208,7 +208,7 @@ function mountReel(box,items){
  box.className='reel';
  box.setAttribute('role','region');
  box.setAttribute('aria-label','Работы участников');
- box.innerHTML=`<div class="railWindow"><div class="film"></div><div class="reelNav sideSteps" ${n<2?'hidden':''}> <button aria-label="Предыдущая работа" data-step="-1">←</button> <button aria-label="Следующая работа" data-step="1">→</button></div></div>
+ box.innerHTML=`<div class="railWindow"><div class="film"></div><div class="reelNav sideSteps" ${n<2?'hidden':''}> <button aria-label="Предыдущая работа" data-step="-1"><svg aria-hidden="true" viewBox="0 0 24 44"><path d="M22 1 5 22l17 21L1 22Z"/></svg></button> <button aria-label="Следующая работа" data-step="1"><svg aria-hidden="true" viewBox="0 0 24 44"><path d="M22 1 5 22l17 21L1 22Z"/></svg></button></div></div>
  <div class="workBar"><div class="workText"></div>
  <div class="reelNav" ${n<2?'hidden':''}>
  <output></output>

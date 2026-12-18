@@ -553,6 +553,8 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 
 .railWindow{position:relative}
 .sideSteps{position:absolute;inset:0 clamp(6px,3vw,64px);justify-content:space-between;pointer-events:none}
-.sideSteps button{pointer-events:auto;background:#051223bf;border-color:#ffe0a990;touch-action:manipulation}
-.sideSteps button:hover{background:#152e48;color:#fff;border-color:var(--gold)}
-@media(max-width:760px){.sideSteps{inset-inline:4px}.sideSteps button{width:40px;height:40px;font-size:21px}}
+.reelNav.sideSteps button{pointer-events:auto;display:grid;place-items:center;width:56px;height:76px;background:none;border:0;border-radius:4px;touch-action:manipulation;color:#ffe1a6}
+.sideSteps svg{width:24px;fill:currentColor;filter:drop-shadow(0 1px 2px #020817) drop-shadow(0 0 4px #02081790);transition:scale .18s}
+.sideSteps [data-step="1"] svg{transform:scaleX(-1)}
+.sideSteps button:is(:hover,:focus-visible) svg{color:#fff3d4;scale:1.12}
+@media(max-width:760px){.sideSteps{inset-inline:0}.reelNav.sideSteps button{width:44px;height:60px}.sideSteps svg{width:17px}}
