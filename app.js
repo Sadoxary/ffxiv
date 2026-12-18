@@ -205,7 +205,6 @@ function mountReel(box,items){
   const item=items[wrap(i)],el=document.createElement('button');
   el.className='work';
   el.innerHTML='<img draggable="false" alt="" src="'+esc(item.image)+'">';
-  el.style.setProperty('--shot','url('+JSON.stringify(el.firstChild.src)+')');
   el.setAttribute('aria-label',item.title);
   return el;
  }
