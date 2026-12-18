@@ -56,17 +56,26 @@ main aside{top:calc(168px + 23svh);left:1%;--step:min(12vw,7.5svh);z-index:3}
 
 </style><main>
 <div class=ring></div><div class=name></div>
-<aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
+<aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><div class="guides"><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><a id="guide"></a></div><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
 <style>
-#unlock{background:linear-gradient(135deg,#102946,#061224);color:#fff6e5;border:1px solid #bc9865;padding:30px;width:min(440px,88vw);box-sizing:border-box;font:16px/1.6 "Segoe UI",sans-serif}
-#unlock::backdrop{background:#010a19bd}
-#unlock h2{margin:0 0 16px;font:30px Georgia;color:#ffdfaa}
-#unlock button{float:right;color:#ffdfaa;padding:8px 0}
-#unlock a,section .place{color:#ffda99}
-#unlock a{text-decoration:underline}
-</style>
-<dialog id="unlock" aria-labelledby="jobTitle"><h2 id="jobTitle"></h2><div></div><form method="dialog"><button>Закрыть</button></form></dialog>
-<script>
+section .place{color:#ffda99}
+.how{font:inherit;white-space:nowrap;color:#ffda99;padding:0 3px}
+.how:after{content:'';display:inline-block;width:6px;height:6px;margin:0 3px 4px 9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.how[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
+.how:hover{color:white}
+.learn{max-width:410px}
+.learn div{font:15px/1.55 Segoe UI,sans-serif;color:#e3eaf3;padding:0 0 15px}
+.learn a{display:block;color:#ffda99;margin:8px 0 2px}
+.learn b{display:block;font:12px Segoe UI;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:5px;color:#dac193}
+@media(min-width:981px) and (min-aspect-ratio:6/5){section{top:max(156px,26vh)!important}main:has(.learn:not([hidden])){min-height:calc(max(156px,26vh) + 770px)}}
+</style><style>
+.guides{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.guides a{padding:9px 0}
+#guide{color:#ffda99}
+#guide:hover{color:white}
+@media(min-width:981px){#guide:before{content:'◆';font-size:8px;margin-right:18px;color:#dfbd82}}
+@media(max-width:980px){.guides{flex-direction:column;align-items:flex-start;gap:0}}
+</style><script>
 const unlockData={
   "paladin": [
     "Гладиатор · ур. 30 · задания класса и сюжетное задание Sylph-management",
@@ -201,21 +210,6 @@ f.src=previews.get(id)||(/^\/ffxiv\/media\/[^?#]+$/i.test(config.image||'')?conf
 f.alt=config.title||title
 if(upcoming(id))rail.children[idx].querySelector('img').src=f.src
 q('.name').textContent=upcoming(id)?'':abbr
-const place=q('.place')
-place.onclick=null
-if(!upcoming(id)){
- const [requirement,quest,where]=unlockData[id]
- place.textContent='Как открыть профессию ›'
- place.href='#unlock'
- place.removeAttribute('target')
- place.onclick=e=>{
-  e.preventDefault()
-  const modal=q('#unlock')
-  q('#jobTitle').textContent=f.alt
-  modal.querySelector('div').innerHTML='<b>'+dlc+'</b><p>'+requirement+'</p><a target="_blank" rel="noopener" href="https://ffxiv.consolegameswiki.com/wiki/'+encodeURIComponent(quest.replaceAll(' ','_'))+'">'+quest+' ↗</a><p>'+where+'</p>'
-  modal.showModal()
- }
-}else place.target='_blank'
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
 rail.children[idx].scrollIntoView({block:'nearest'});bounds()
 const locationLink=q('.place');q('section').innerHTML='<label>'+abbr+'</label><div class=title><img alt="" class=job3 src="icons/'+id+'.png"><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([39,['scholar','sage'].includes(id)?263:188,413,487,562][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Дальний бой'][r]+(r===1||r>2?'<span class=branch>'+(['',(['scholar','sage'].includes(id)?'Барьерное':'Чистое'),'','Физический урон','Магический урон'][r])+'</span>':''))+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
@@ -231,7 +225,31 @@ if(upcoming(id)){
 q('h1').textContent=f.alt
 if(config.description)q('section p').textContent=config.description
 if(config.weapon)q('.info>div:last-child span').lastChild.textContent=config.weapon
-q('section').append(locationLink);q('#dots').textContent=String(idx+1).padStart(2,'0')+' / '+data.length
+q('section').append(locationLink)
+locationLink.style.display=upcoming(id)?'':'none'
+if(!upcoming(id)){
+ const [requirement,quest,where]=unlockData[id]
+ const learn=document.createElement('div')
+ learn.id='unlock-info'
+ learn.hidden=true
+ const how=document.createElement('button')
+ how.className='how'
+ how.textContent='Как открыть профессию'
+ how.setAttribute('aria-controls',learn.id)
+ how.setAttribute('aria-expanded','false')
+ how.onclick=()=>{learn.hidden=!learn.hidden;how.setAttribute('aria-expanded',String(!learn.hidden))}
+ q('section p').append(' ',how)
+ learn.className='learn'
+ learn.innerHTML='<div><b>'+dlc+'</b>'+requirement+'<a target="_blank" rel="noopener" href="https://ffxiv.consolegameswiki.com/wiki/'+encodeURIComponent(quest.replaceAll(' ','_'))+'">'+quest+' ↗</a>'+where+'</div>'
+ q('section p').after(learn)
+}
+const guide=q('section .link')
+guide.removeAttribute('class')
+guide.id='guide'
+guide.rel='noopener'
+guide.textContent=guide.textContent.replace('　',' ')
+q('footer #guide').replaceWith(guide)
+q('#dots').textContent=String(idx+1).padStart(2,'0')+' / '+data.length
 }
 let layout=[],box,cache=new Map()
 const compact=matchMedia('(max-width:980px),(max-aspect-ratio:6/5)')
@@ -271,7 +289,7 @@ window.readyJobs=fetch('layout.json',{cache:'no-store'}).then(r=>r.json()).then(
  data.forEach(([id,title],i)=>{const a=layout.find(o=>o.id===id)?.title||title;rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
  pick(idx)
 })
-pick(12);onkeydown=e=>{if(q('#unlock').open)return;if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
+pick(12);onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
 </script>
 
 
