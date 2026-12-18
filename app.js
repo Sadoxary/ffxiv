@@ -208,12 +208,10 @@ function mountReel(box,items){
  box.className='reel';
  box.setAttribute('role','region');
  box.setAttribute('aria-label','Работы участников');
- box.innerHTML=`<div class="railWindow"><div class="film"></div></div>
+ box.innerHTML=`<div class="railWindow"><div class="film"></div><div class="reelNav sideSteps" ${n<2?'hidden':''}> <button aria-label="Предыдущая работа" data-step="-1">←</button> <button aria-label="Следующая работа" data-step="1">→</button></div></div>
  <div class="workBar"><div class="workText"></div>
  <div class="reelNav" ${n<2?'hidden':''}>
- <button aria-label="Предыдущая работа" data-step="-1">←</button>
  <output></output>
- <button aria-label="Следующая работа" data-step="1">→</button>
  <button class="playReel"></button></div></div>`;
  const film=box.querySelector('.film'),play=box.querySelector('.playReel');
  const wrap=i=>(i%n+n)%n;

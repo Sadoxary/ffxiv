@@ -550,3 +550,9 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .exhibition .reelSky.active{opacity:1}
 .exhibition:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#030c1dd9,#05122599 27%,#06112566 55%,#040e20db 94%);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.exhibition .reelSky{transition:none}}
+
+.railWindow{position:relative}
+.sideSteps{position:absolute;inset:0 clamp(6px,3vw,64px);justify-content:space-between;pointer-events:none}
+.sideSteps button{pointer-events:auto;background:#051223bf;border-color:#ffe0a990;touch-action:manipulation}
+.sideSteps button:hover{background:#152e48;color:#fff;border-color:var(--gold)}
+@media(max-width:760px){.sideSteps{inset-inline:4px}.sideSteps button{width:40px;height:40px;font-size:21px}}
