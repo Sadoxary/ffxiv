@@ -41,7 +41,7 @@ function about(key){
   const activities=row.tab==='Активности'&&community.activities?.length;
   const panels=activities?community.activities.map((item,i)=>({
     ...item,tab:item.tab||item.title,first:item.body,second:i?row.second:row.first,
-    href:row.href,label:row.label,image:item.image||row.image
+    image:item.image||row.image
   })):row.projects;
   const tabs=`<div class="tabs">${rows.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
   if(row.faq)return faq(tabs);
@@ -54,7 +54,7 @@ function about(key){
       
       <div aria-live="polite"><h2>${title}</h2>${(activities?[]:[first,second]).filter(Boolean).map(s=>"<p>"+s+"</p>").join("")}${row.tab==="Evercold"?countdown():""}${entries(row.entries)}${panels?panelList(panels,activities):""}${row.people?.map(author).join("")||""}</div>
       <div class="actions" ${activities?"hidden":""}>
-        ${!primary&&!href&&!row.projects&&!row.people?join():""}${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
+        ${!primary&&!href&&!panels&&!row.people?join():""}${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
         ${href?`<a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>`:""}
       </div>
     </div>
@@ -133,7 +133,7 @@ function panelList(rows,activities){
  });
  const panels=rows.map((row,i)=>{
   const url=safeLink(row.href);
-  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}><h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${entries(row.entries)}<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div></div>`;
+  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}><h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${entries(row.entries)}${activities?"":`<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div>`}</div>`;
  });
  return '<div class="projectBar" role="tablist" aria-label="'+(activities?"Активности":"Проекты UNITE")+'">'+items.join('')+'</div>'+panels.join('');
 }

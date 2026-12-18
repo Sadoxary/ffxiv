@@ -511,11 +511,4 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 @media(max-width:980px),(max-aspect-ratio:6/5){.about>.tabs button:first-child:nth-last-child(6),.about>.tabs button:first-child:nth-last-child(6)~button{flex-basis:33%}}
 
 .activities .actions[hidden]{display:none}
-.activities .projectBar button{flex-direction:column;gap:7px;min-width:0;overflow-wrap:anywhere}
-.activities .projectBar svg{width:26px}
-@media(max-width:600px){
- .activities .projectBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .activities .projectBar button{flex-direction:row;font-size:17px}
- .activities .projectBar svg{width:20px;flex-shrink:0}
- .activities .projectBar button:nth-child(-n+2){border-bottom:1px solid #e8c58836}
-}
+@media(max-width:380px){.projectBar button{font-size:13px;padding-inline:0}}
