@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), dialog = $('#modal'), content = $('#content');
 const nav = $('#nav'), toggle = $('#toggle');
 const invite = 'https://discord.gg/QdpbY6YZv';
-const routes=['home','community','about','projects','chronicles','gallery'];
+const routes=['home','community','about','chronicles','gallery'];
 let pictures=[];
 const src=i=>'assets/unite-'+i+'.webp';
 let photo=0,chapter=0;
@@ -47,7 +47,7 @@ function about(key){
     <div class="copy">
       <span class="label">${key==="about"?"Final Fantasy XIV Online":"FFXIV ✦ UNITE"}</span>
       
-      <div aria-live="polite"><h2>${title}</h2>${[first,second].filter(Boolean).map(s=>"<p>"+s+"</p>").join("")}${row.tab==="Evercold"?countdown():""}${entries(row.tab==="Активности"?community.activities:row.entries)}${row.people?.map(author).join("")||""}</div>
+      <div aria-live="polite"><h2>${title}</h2>${[first,second].filter(Boolean).map(s=>"<p>"+s+"</p>").join("")}${row.tab==="Evercold"?countdown():""}${entries(row.tab==="Активности"?community.activities:row.entries)}${row.projects?projectList(row.projects):""}${row.people?.map(author).join("")||""}</div>
       <div class="actions">
         ${!primary&&!href&&!row.people?join():""}${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
         ${href?`<a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>`:""}
@@ -110,14 +110,24 @@ function entries(rows=[]){
  (p.author?'<p>'+esc(p.author)+'</p>':'')+(url?'<a class="more" href="'+url+'" '+external+'>Открыть ↗</a>':'')+'</details>'
  }).join('');
 }
+function projectList(rows){
+ return rows.map((row,i)=>{
+  const url=safeLink(row.primary||row.href);
+  const title=row.tab==='Лор'?'Лорные статьи':row.title;
+  return '<details name="projects" '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary>'+
+   [row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')+entries(row.entries)+
+   (url?'<a class="more" href="'+url+'" '+external+'>'+esc(row.action||row.label||'Открыть')+' ↗</a>':'')+'</details>';
+ }).join('');
+}
 function group(key){
  if(key==='about')return sections;
- if(key==='projects')return [...(community.projects||[]),sections.find(s=>s.tab==='Русификатор'),community.pages?.find(s=>s.tab==='Творчество')].filter(Boolean);
+ const projects=[...(community.projects||[]),sections.find(s=>s.tab==='Русификатор')].filter(Boolean);
  const people=community.creators?.filter(p=>p.body?.trim())||[];
- return [...(community.pages||[]),...(people.length?[{tab:'От создателей',title:'От создателей',people}]:[])];
+ return [...(community.pages||[]),...(projects.length?[{tab:"Проекты",title:"Проекты UNITE",projects,image:projects[0].image}]:[]),...(people.length?[{tab:'От создателей',title:'От создателей',people}]:[])];
 }
 function routeFor(key,i){
  const row=group(key)[i];
+ if(row.projects)return '#community/projects';
  return '#'+key+(i?'/'+(row.faq?'faq':row.tab==='Evercold'?'evercold':i):'');
 }
 
@@ -175,7 +185,10 @@ function menu(open){
   nav.classList.toggle('open',open);
 }
 function render(){
-  const labels=['Главная','О нас','Об игре','Проекты','Хроники UNITE','Галерея'];
+  const old=location.hash.match(/^#projects(?:\/(\d+))?$/);
+  const selected=Number(old?.[1]||0);
+  if(old)history.replaceState(null,'',selected===(community.projects?.length||0)+1?'#community/2':'#community/projects');
+  const labels=['Главная','О нас','Об игре','Хроники UNITE','Галерея'];
   const hash=(['#guide','#faq'].includes(location.hash)?'about/faq':location.hash.slice(1));
   const page = Math.max(0,routes.indexOf(hash.split('/')[0]));
   $('.brand small').textContent=t('СНГ сообщество','CIS community');
@@ -186,7 +199,8 @@ function render(){
 
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
-  stage.innerHTML=[home,about,about,about,()=>album(true),()=>album(false)][page](routes[page]);
+  stage.innerHTML=[home,about,about,()=>album(true),()=>album(false)][page](routes[page]);
+  if(old&&selected){const item=document.querySelectorAll('details[name="projects"]')[selected];if(item)item.open=true}
   updateClock();
 }
 function show(type,html){
