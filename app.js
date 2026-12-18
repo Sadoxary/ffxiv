@@ -243,7 +243,8 @@ function mountReel(box,items){
   box.querySelector('output').textContent=String(index+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
   play.setAttribute('aria-label',paused?'Включить автопрокрутку':'Приостановить автопрокрутку');
   play.title=play.getAttribute('aria-label');
-  play.textContent=paused?'▶':'Ⅱ';
+  play.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">'+
+   (paused?'<path d="M5 2.5 18 10 5 17.5Z"/>':'<rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/>')+'</svg>';
   schedule();
  }
  async function step(dir){

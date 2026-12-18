@@ -536,7 +536,7 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .reelNav button{border:1px solid var(--edge);width:46px;height:46px;border-radius:50%;font:24px Georgia;color:var(--gold)}
 .reelNav button:hover{background:#ffdfaa20;border-color:var(--gold)}
 .reelNav output{white-space:nowrap;letter-spacing:2px;font:14px monospace}
-.reelNav .playReel{font:16px Arial}
+.reelNav .playReel{display:grid;place-items:center;padding:0}
 @media(max-width:760px){
  .film{width:450%;margin-left:-175%;height:clamp(240px,calc(100svh - var(--head) - 330px),65svh)}
  .workBar{flex-direction:column-reverse;gap:16px}
