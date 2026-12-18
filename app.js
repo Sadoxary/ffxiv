@@ -332,7 +332,41 @@ function menu(open){
   toggle.setAttribute('aria-expanded',open);
   nav.classList.toggle('open',open);
 }
+const bird=$('#bird')
+let birdReady=false,upper=!location.hash.slice(1).includes('/')
+function placeBird(anim){
+ const top=document.querySelector('#nav [aria-current]'),lower=document.querySelector('.about>.tabs button[aria-pressed=true]')
+ const up=(!lower||upper)&&top?.offsetWidth&&!nav.classList.contains("open")
+ const target=up?top:lower
+ document.body.classList.toggle('flyDown',!!lower&&!up)
+ if(!target){bird.style.visibility='hidden';birdReady=false;return}
+ const r=target.getBoundingClientRect(),cur=bird.getBoundingClientRect()
+ bird.style.position=up?'fixed':'absolute'
+ const x=r.left+r.width/2-bird.offsetWidth*.74+scrollX,y=r.bottom-bird.offsetHeight*.68+(up?0:scrollY)
+ const sx=cur.left+scrollX,sy=cur.top+(up?0:scrollY)
+ const dx=x-sx,dy=y-sy
+ bird.getAnimations().forEach(a=>a.cancel())
+ const pos=(u,v)=>'translate('+u+'px,'+v+'px)'
+ bird.style.transform=pos(x,y);bird.style.visibility='visible'
+ const start=birdReady;birdReady=true
+ if(!start||!anim||matchMedia('(prefers-reduced-motion: reduce)').matches||Math.hypot(dx,dy)<1)return
+ bird.querySelector('svg').style.transform='scaleX('+(dx<0?-1:1)+')'
+ const duration=Math.min(980,360+Math.hypot(dx,dy)*.85)
+ const frames=Array.from({length:41},(_,i)=>{
+ const t=i/40,cross=Math.abs(dy)>1
+ const ax=cross?(up?1-(1-t)**2:t*t):t,ay=cross?(up?t*t:1-(1-t)**2):t
+ return {transform:pos(sx+dx*ax,sy+dy*ay)}
+ })
+ bird.animate(frames,{duration,easing:'cubic-bezier(.36,.04,.2,1)'})
+ const beats=Math.round(duration/255)
+ $('#wing').getAnimations().forEach(a=>a.cancel())
+ $('#wing').animate([{transform:'scaleY(1)'},{transform:'scaleY(-.46)'},{transform:'scaleY(1)'}],{duration:duration/beats,iterations:beats,easing:'ease-in-out'})
+}
+window.addEventListener('resize',()=>placeBird(false))
+document.fonts.ready.then(()=>placeBird(false))
+
 function render(){
+  requestAnimationFrame(()=>placeBird(true));
   reel?.stop();reel=null;
   const old=location.hash.match(/^#projects(?:\/(\d+))?$/);
   const selected=location.hash==='#about/3'?2:Number(old?.[1]||location.hash.match(/^#(?:community\/projects|about\/5)\/(\d+)$/)?.[1]||0);
@@ -381,12 +415,20 @@ ${credit(pictures[photo])}<span>${photo+1} / ${pictures.length}</span></div>
 }
 function pick(key,i){
  const route=nav.querySelector("[aria-current]").hash.slice(1);
- location.hash=routeFor(route,i);
+ upper=false;
+ const next=routeFor(route,i);
+ if(location.hash===next)placeBird(true);
+ else location.hash=next;
 }
 const actions={
   project:selectPanel,photo:viewer,next:()=>viewer(photo+1),prev:()=>viewer(photo-1)
 };
 document.addEventListener('click',event=>{
+  const mainLink=event.target.closest('header a[href^="#"]');
+  if(mainLink){
+    upper=true;
+    if(mainLink.hash===location.hash)requestAnimationFrame(()=>placeBird(true));
+  }
   const button=event.target.closest('[data-do]');
   if(button){
     const key=button.dataset.do, i=Number(button.dataset.i);
@@ -408,6 +450,7 @@ $('#close').onclick=()=>dialog.close();
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
 window.addEventListener('hashchange',()=>{
   if(dialog.open)dialog.close();
+  if(location.hash.includes("/"))upper=false;
   render();window.scrollTo(0,0);stage.focus({preventScroll:true});
 });
 document.addEventListener('keydown',e=>{
