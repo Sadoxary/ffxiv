@@ -188,7 +188,23 @@ function mountReel(box,items){
  const n=items.length;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let index=0,timer,paused=reduced.matches,busy=false,start,dragged=false;
- box.closest('.album').classList.add('exhibition');
+ const page=box.closest('.album');
+ page.classList.add('exhibition');
+ const skies=[new Image(),new Image()];
+ let current=-1;
+ for(const sky of skies){
+  sky.alt='';
+  sky.className='reelSky';
+  page.append(sky);
+ }
+ function background(i){
+  if(current>=0&&skies[current].getAttribute('src')===items[i].image)return;
+  current=(current+1)%2;
+  const sky=skies[current];
+  sky.src=items[i].image;
+  skies[1-current].classList.remove('active');
+  sky.classList.add('active');
+ }
  box.className='reel';
  box.setAttribute('role','region');
  box.setAttribute('aria-label','Работы участников');
@@ -218,6 +234,7 @@ function mountReel(box,items){
  }
  function paint(){
   const item=items[index];
+  background(index);
   [...film.children].forEach((el,k)=>{
    const offset=n===1?0:k-2;
    el.dataset.offset=offset;
@@ -236,6 +253,7 @@ function mountReel(box,items){
   clearTimeout(timer);
   busy=true;
   const focused=film.contains(document.activeElement);
+  background(wrap(index+dir));
   const x=dir>0?'-20%':'20%';
   film.children[2].classList.add('leaving');
   film.children[2+dir].classList.add('entering');

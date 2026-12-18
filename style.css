@@ -544,3 +544,9 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
  .exhibition .description{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.work{transition:none}}
+
+.screen.exhibition{isolation:isolate}
+.exhibition .reelSky{position:absolute;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);object-fit:cover;filter:blur(28px);opacity:0;transition:opacity .48s ease;z-index:-2;pointer-events:none}
+.exhibition .reelSky.active{opacity:1}
+.exhibition:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#030c1dd9,#05122599 27%,#06112566 55%,#040e20db 94%);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.exhibition .reelSky{transition:none}}
