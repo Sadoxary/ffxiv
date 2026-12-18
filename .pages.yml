@@ -324,8 +324,14 @@ content:
         list: true
         fields:
           - name: title
-            label: "Название или ник"
+            label: "Заголовок"
             type: string
           - name: body
             label: "Текст"
             type: text
+          - name: tab
+            label: Короткое название вкладки
+            type: string
+          - name: image
+            label: Фон вкладки
+            type: image
