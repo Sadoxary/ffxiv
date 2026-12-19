@@ -30,7 +30,7 @@ main aside{--step:min(9.4vh,6vw);display:flex;flex-direction:column;align-items:
 .rail button:hover img,.rail button.on img{filter:brightness(1.12) saturate(1.14) drop-shadow(0 0 2px #fff8)}
 .rail button.on:before{
  content:"";position:absolute;inset:0;pointer-events:none;
- background:center/contain no-repeat url(prism.png);
+ background:center/contain no-repeat url(prism.webp);
  mix-blend-mode:screen;mask-image:radial-gradient(closest-side,transparent 32%,black 58%,black 78%,transparent);
  filter:contrast(1.8) saturate(1.3);opacity:.78;border-radius:50%;animation:prism-turn 32s linear infinite;
 }
@@ -64,7 +64,7 @@ main aside{top:calc(168px + 23svh);left:1%;--step:min(12vw,7.5svh);z-index:3}
 
 </style><main>
 <div class=ring></div><div class=name></div>
-<aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure><a class=place target=_blank></a><footer><div class="guides"><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><a id="guide"></a></div><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
+<aside><button class=move aria-label="Прокрутить вверх" onclick="shiftList(-1)"></button><div class=rail></div><button class=move aria-label="Прокрутить вниз" onclick="shiftList(1)"></button></aside><section></section><img class=figure fetchpriority=high><a class=place target=_blank></a><footer><div class="guides"><a href="https://eu.finalfantasyxiv.com/jobguide/battle/" target=_blank>Все профессии ↗</a><a id="guide"></a></div><b id=dots></b><span class=right><a href="https://ffxiv.gamerescape.com/wiki/Dictionary_of_Icons" target=_blank>Иконки · Gamer Escape ↗</a>　　 © SQUARE ENIX　 ·　 FINAL FANTASY XIV</span></footer></main>
 <style>
 section .place{color:#ffda99}
 .how{font:inherit;white-space:nowrap;color:#ffda99;padding:0 3px}
@@ -208,8 +208,8 @@ data.splice(13,0,
 ["falconer","Зефир","Zephyr",0,"Арбалет","Evercold","Четвёртый мир","snow","","Зефир ведёт огонь из арбалета, пока его крылатый спутник атакует с воздуха.","",3])
 const upcoming=id=>id==='bastion'||id==='falconer'
 const previews=new Map()
-const gem=id=>upcoming(id)?'characters/'+id+'.png':'stones/'+id.replace(/^(white|black|red|dark)/,'$1-')+'.png'
-let idx=0;const q=s=>document.querySelector(s),rail=q('.rail')
+const gem=id=>upcoming(id)?'stones/'+id+'.webp':'stones/'+id.replace(/^(white|black|red|dark)/,'$1-')+'.png'
+let idx=12;const q=s=>document.querySelector(s),rail=q('.rail')
 rail.innerHTML=data.map(([id,t],k)=>'<button aria-label="'+t+'" title="'+t+(upcoming(id)?' · Evercold':'')+'" class="'+(upcoming(id)?'future':'')+'" onclick="pick('+k+')"><img alt="" src="'+gem(id)+'"></button>').join('')
 function bounds(){q('.move').disabled=rail.scrollTop<1;q('.move:last-child').disabled=rail.scrollTop+rail.clientHeight>=rail.scrollHeight-1}
 rail.onscroll=bounds;window.onresize=bounds
@@ -217,7 +217,7 @@ function shiftList(d){rail.scrollBy({top:d*rail.clientHeight*.8,behavior:'smooth
 function pick(n){
 idx=(n+data.length)%data.length
 const [id,title,abbr,y,weapon,dlc,city,img,url,body,file,r]=data[idx]
-q('main').style.setProperty('--bg','url('+img+'.jpg)')
+q('main').style.setProperty('--bg','url('+img+'.webp)')
 const f=q('.figure'), config=layout.find(o=>o.id===id)||{}
 f.className='figure hero'
 f.style.visibility='hidden'
@@ -229,7 +229,7 @@ if(upcoming(id))rail.children[idx].querySelector('img').src=f.src
 q('.name').textContent=upcoming(id)?'':abbr
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
 rail.children[idx].scrollIntoView({block:'nearest'});bounds()
-const locationLink=q('.place');q('section').innerHTML='<div class=title><img alt="" class=job3 src="icons/'+id+'.png"><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([39,['scholar','sage'].includes(id)?263:188,413,487,562][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Дальний бой'][r]+(r===1||r>2?'<span class=branch>'+(['',(['scholar','sage'].includes(id)?'Барьерное':'Чистое'),'','Физический урон','Магический урон'][r])+'</span>':''))+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
+const locationLink=q('.place');q('section').innerHTML='<div class=title><img alt="" class=job3'+(upcoming(id)?'':' src="icons/'+id+'.png"')+'><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([39,['scholar','sage'].includes(id)?263:188,413,487,562][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Дальний бой'][r]+(r===1||r>2?'<span class=branch>'+(['',(['scholar','sage'].includes(id)?'Барьерное':'Чистое'),'','Физический урон','Магический урон'][r])+'</span>':''))+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
 if(upcoming(id)){
  q('.job3').replaceWith(q('.role').cloneNode(true))
  const link=q('.link')
@@ -305,7 +305,7 @@ window.readyJobs=fetch('layout.json',{cache:'no-store'}).then(r=>r.json()).then(
  data.forEach(([id,title],i)=>{const a=layout.find(o=>o.id===id)?.title||title;rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
  pick(idx)
 })
-pick(12);onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
+onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}
 </script>
 
 

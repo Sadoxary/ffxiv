@@ -2,7 +2,7 @@
   {
     "tab": "Мир",
     "title": "Мир Final Fantasy XIV",
-    "image": "/ffxiv/media/world-sea.png",
+    "image": "/ffxiv/media/world-sea.webp",
     "first": "Final Fantasy XIV — сюжетная онлайн-ролевая игра, которая познакомила нас друг с другом. У каждого в UNITE своя история знакомства с Эорзеей.",
     "second": "В конце года мы собираем вместе то, что запомнилось участникам. Иногда это победа над боссом, а иногда — вечер у костра после похода.",
     "href": "#gallery",
@@ -11,7 +11,7 @@
   {
     "tab": "Evercold",
     "title": "Evercold",
-    "image": "/ffxiv/media/wvw3du7xh1cwoqwwclqszg5umg.jpg",
+    "image": "/ffxiv/media/wvw3du7xh1cwoqwwclqszg5umg.webp",
     "first": "В новом дополнении Воин Света отправится в Четвёртое отражение — мир, где мороз сковывает целые земли.",
     "second": "В полном трейлере есть спойлеры к предыдущим главам истории.",
     "primary": "https://www.youtube.com/watch?v=8mN8N5O5ru0",
@@ -31,14 +31,14 @@
   {
     "tab": "Активности",
     "title": "Чем заняться вместе",
-    "image": "/ffxiv/media/ffxiv-dx11-2026-12-16-22-28-08.png",
+    "image": "/ffxiv/media/ffxiv-dx11-2026-12-16-22-28-08.webp",
     "first": "В подземелье можно отправиться с друзьями или найти попутчиков через Duty Finder. Во многих сюжетных подземельях компанию составляют персонажи игры.",
     "second": "Выберите занятие по настроению и позовите компанию в Discord."
   },
   {
     "tab": "Free Trial",
     "title": "Пробная версия",
-    "image": "/ffxiv/media/ffxiv-dx11-2025-10-02-02-26-36.png",
+    "image": "/ffxiv/media/ffxiv-dx11-2025-10-02-02-26-36.webp",
     "first": "В пробную версию входят A Realm Reborn и три дополнения — Heavensward, Stormblood и Shadowbringers. Максимальный уровень — 80. Ограничения по времени нет.",
     "second": "Можно пользоваться Duty Finder и принимать приглашения в группу. Набор через Party Finder, вступление в Free Company, торговля и PvP недоступны.",
     "href": "#faq",

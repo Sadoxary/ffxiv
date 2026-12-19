@@ -8,7 +8,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/viper.png"
+    "image": "/ffxiv/media/jobs/viper.webp"
   },
   {
     "title": "Жнец",
@@ -19,7 +19,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/reaper.png"
+    "image": "/ffxiv/media/jobs/reaper.webp"
   },
   {
     "title": "Учёный",
@@ -30,7 +30,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/scholar.png"
+    "image": "/ffxiv/media/jobs/scholar.webp"
   },
   {
     "title": "Мудрец",
@@ -41,7 +41,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/sage.png"
+    "image": "/ffxiv/media/jobs/sage.webp"
   },
   {
     "title": "Пиктомант",
@@ -52,7 +52,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/pictomancer.png"
+    "image": "/ffxiv/media/jobs/pictomancer.webp"
   },
   {
     "title": "Тёмный рыцарь",
@@ -63,7 +63,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/darkknight.png"
+    "image": "/ffxiv/media/jobs/darkknight.webp"
   },
   {
     "title": "Астролог",
@@ -74,7 +74,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/astrologian.png"
+    "image": "/ffxiv/media/jobs/astrologian.webp"
   },
   {
     "title": "Призыватель",
@@ -85,7 +85,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/summoner.png"
+    "image": "/ffxiv/media/jobs/summoner.webp"
   },
   {
     "title": "Воин",
@@ -96,7 +96,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/warrior.png"
+    "image": "/ffxiv/media/jobs/warrior.webp"
   },
   {
     "title": "Белый маг",
@@ -107,7 +107,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/whitemage.png"
+    "image": "/ffxiv/media/jobs/whitemage.webp"
   },
   {
     "title": "Бард",
@@ -118,7 +118,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/bard.png"
+    "image": "/ffxiv/media/jobs/bard.webp"
   },
   {
     "title": "Драгун",
@@ -129,7 +129,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/dragoon.png"
+    "image": "/ffxiv/media/jobs/dragoon.webp"
   },
   {
     "title": "Паладин",
@@ -140,7 +140,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/paladin.png"
+    "image": "/ffxiv/media/jobs/paladin.webp"
   },
   {
     "title": "Бастион",
@@ -151,7 +151,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/bastion.png"
+    "image": "/ffxiv/media/jobs/bastion.webp"
   },
   {
     "title": "Зефир",
@@ -162,7 +162,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/falconer.png"
+    "image": "/ffxiv/media/jobs/falconer.webp"
   },
   {
     "title": "Монах",
@@ -173,7 +173,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/monk.png"
+    "image": "/ffxiv/media/jobs/monk.webp"
   },
   {
     "title": "Чёрный маг",
@@ -184,7 +184,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/blackmage.png"
+    "image": "/ffxiv/media/jobs/blackmage.webp"
   },
   {
     "title": "Ганбрейкер",
@@ -195,7 +195,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/gunbreaker.png"
+    "image": "/ffxiv/media/jobs/gunbreaker.webp"
   },
   {
     "title": "Танцор",
@@ -206,7 +206,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/dancer.png"
+    "image": "/ffxiv/media/jobs/dancer.webp"
   },
   {
     "title": "Машинист",
@@ -217,7 +217,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/machinist.png"
+    "image": "/ffxiv/media/jobs/machinist.webp"
   },
   {
     "title": "Ниндзя",
@@ -228,7 +228,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/ninja.png"
+    "image": "/ffxiv/media/jobs/ninja.webp"
   },
   {
     "title": "Красный маг",
@@ -239,7 +239,7 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/redmage.png"
+    "image": "/ffxiv/media/jobs/redmage.webp"
   },
   {
     "title": "Самурай",
@@ -250,6 +250,6 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/samurai.png"
+    "image": "/ffxiv/media/jobs/samurai.webp"
   }
 ]

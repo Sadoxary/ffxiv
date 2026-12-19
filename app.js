@@ -16,7 +16,7 @@ const join = () => `<a class="gold join" href="${invite}" ${external}>${discordI
 const dust = '<div class="dust" aria-hidden="true">' + Array.from({length:42},(_,i)=>
   `<i style="left:${i*71%100}%;width:${i%3+1}px;height:${i%3+1}px;animation-duration:${9+i%13}s;animation-delay:-${i*2.7}s"></i>`).join('') + '</div>';
 
-const back = (i,image) => `<img class="backdrop " alt="" src="${validPhoto({title:true,image})?escapeText(image):src(i)}"><div class="shade"></div>${dust}`;
+const back = (i,image) => `<img fetchpriority="high" class="backdrop " alt="" src="${validPhoto({title:true,image})?escapeText(image):src(i)}"><div class="shade"></div>${dust}`;
 function home(){
   return `<section class="screen home">${back(0,settings.image)}
     <div class="hero">
@@ -42,7 +42,7 @@ function about(key){
   })):row.projects;
   const tabs=`<div class="tabs">${rows.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
   if(row.faq)return faq(tabs);
-  if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=29" title="Профессии FFXIV"></iframe></section>`;
+  if(row.tab==="Профессии")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=30" title="Профессии FFXIV"></iframe></section>`;
   const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
   const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
   return `<section class="screen inner about${activities?" projects activities":row.projects?" projects":""}">${back(4,panels?.[0]?.image||row.image)}${tabs}
@@ -468,20 +468,18 @@ document.addEventListener('keydown',e=>{
   else if($('.about')){const n=document.querySelectorAll('.tabs button').length;if(n)pick('chapter',(chapter+dir+n)%n)}
 });
 async function start(){
- try{
-   [settings,sections,questions]=await Promise.all(['home','about','faq'].map(async name=>{
+ async function load(name,fallback){
+   try{
      const response=await fetch(name+'.json',{cache:'no-cache'});
-     if(!response.ok)throw Error();
-     return response.json();
-   }));
- }catch{
-   settings={subtitle:'СНГ сообщество',game:'Final Fantasy XIV'};
+     if(response.ok)return await response.json();
+   }catch{}
+   return fallback;
  }
+ [settings,sections,questions,community,events]=await Promise.all([
+   load('home',{subtitle:'СНГ сообщество',game:'Final Fantasy XIV'}),
+   load('about',[]),load('faq',[]),load('community',{}),load('chronicles',[])
+ ]);
  if(sections.length)sections.splice(1,0,{tab:'Частые вопросы',faq:true});
- [community,events]=await Promise.all(['community','chronicles'].map(async name=>{
-   try{const response=await fetch(name+'.json',{cache:'no-cache'});if(response.ok)return await response.json()}catch{}
-   return name==='community'?{}:[];
- }));
  render();
 }
 start();
