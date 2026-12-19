@@ -611,12 +611,12 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
 .folders>h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge),transparent)}
 @media(min-width:1051px){.shots.folders{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .shots .featured{
- --corner:clamp(85px,11vw,158px);
+ --corner:clamp(56px,6.5vw,98px);
  --tl:url(assets/rare_frame_tl.png);
  --rb:url(assets/rare_frame_rb.png);
  grid-column:1/-1;align-items:center;padding:clamp(34px,4vw,70px) 7%;min-height:clamp(320px,26vw,450px);
 }
-.featured.folder:after{filter:saturate(.6);opacity:.9}
+.featured.folder:after{filter:saturate(.42);opacity:.66}
 .featured:before{background:linear-gradient(90deg,#030d21fa,#051329cf 32%,#03112622 76%)}
 .featured>div{padding:0;max-width:34rem}
 .featured .label{position:static;background:none;padding:0;border:0;color:var(--gold);letter-spacing:.25em}
