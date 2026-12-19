@@ -214,31 +214,53 @@ rail.innerHTML=data.map(([id,t],k)=>'<button aria-label="'+t+'" title="'+t+(upco
 function bounds(){q('.move').disabled=rail.scrollTop<1;q('.move:last-child').disabled=rail.scrollTop+rail.clientHeight>=rail.scrollHeight-1}
 rail.onscroll=bounds;window.onresize=bounds
 function shiftList(d){rail.scrollBy({top:d*rail.clientHeight*.8,behavior:'smooth'})}
+function mediaPath(value){
+ return typeof value==='string' && /^\/ffxiv\/media\/[^?#]+\.(png|jpe?g|webp|avif)$/i.test(value)&&!value.includes('..')?value:''
+}
+function setArt(el,url){
+ if(mediaPath(url))el.style.background='url("'+encodeURI(url)+'") center/contain no-repeat'
+}
 function pick(n){
 idx=(n+data.length)%data.length
 const [id,title,abbr,y,weapon,dlc,city,img,url,body,file,r]=data[idx]
-q('main').style.setProperty('--bg','url('+img+'.webp)')
 const f=q('.figure'), config=layout.find(o=>o.id===id)||{}
+q('main').style.setProperty('--bg',mediaPath(config.background)?'url("'+encodeURI(config.background)+'")':'url('+img+'.webp)')
 f.className='figure hero'
 f.style.visibility='hidden'
 f.onload=()=>{measure(f);positionHero();f.style.visibility='visible'}
 f.onerror=()=>{f.onerror=null;f.src='characters/'+id+'.png?v=25'}
 f.src=previews.get(id)||(/^\/ffxiv\/media\/[^?#]+$/i.test(config.image||'')?config.image:'characters/'+id+'.png?v=25')
 f.alt=config.title||title
-if(upcoming(id))rail.children[idx].querySelector('img').src=f.src
+if(upcoming(id)&&!mediaPath(config.stone))rail.children[idx].querySelector('img').src=f.src
 q('.name').textContent=upcoming(id)?'':abbr
 Array.from(rail.children).forEach((el,k)=>{el.classList.toggle('on',idx===k);el.setAttribute('aria-pressed',idx===k)})
 rail.children[idx].scrollIntoView({block:'nearest'});bounds()
 const locationLink=q('.place');q('section').innerHTML='<div class=title><img alt="" class=job3'+(upcoming(id)?'':' src="icons/'+id+'.png"')+'><h1>'+title+'</h1></div><div class=info><div><i class=role style="background-position:-'+([39,['scholar','sage'].includes(id)?263:188,413,487,562][r])+'px -281px"></i><span><small>Роль</small>'+(['Танк','Лечение','Ближний бой','Дальний бой','Дальний бой'][r]+(r===1||r>2?'<span class=branch>'+(['',(['scholar','sage'].includes(id)?'Барьерное':'Чистое'),'','Физический урон','Магический урон'][r])+'</span>':''))+'</span></div><div><span><small>Оружие</small>'+weapon+'</span></div></div><p>'+body+'</p><a class=link href="https://eu.finalfantasyxiv.com/jobguide/'+id+'/" target=_blank>Официальный справочник　↗</a>'
+const customIcon=mediaPath(config.icon)
+if(customIcon)q('.job3').src=customIcon
+setArt(q('.role'),config.roleIcon)
 if(upcoming(id)){
- q('.job3').replaceWith(q('.role').cloneNode(true))
+ if(!customIcon)q('.job3').replaceWith(q('.role').cloneNode(true))
  const link=q('.link')
  link.href='https://eu.finalfantasyxiv.com/evercold/'
  link.textContent='Подробнее об Evercold　↗'
  locationLink.innerHTML='<small>Evercold</small>23 февраля 2027'
  locationLink.href=link.href
+ locationLink.querySelector('small').textContent=config.expansion||'Evercold'
+ locationLink.lastChild.textContent=config.release||'23 февраля 2027'
 }
 q('h1').textContent=f.alt
+const roleText=q('.info span')
+roleText.querySelector('small').textContent=labels.roleLabel||'Роль'
+q('.info>div:last-child small').textContent=labels.weaponLabel||'Оружие'
+if(config.role)roleText.querySelector('small').nextSibling.textContent=config.role
+if(config.branch!==undefined){
+ const detail=roleText.querySelector('.branch')||document.createElement('span')
+ detail.className='branch'
+ detail.textContent=config.branch
+ if(config.branch)roleText.append(detail)
+ else detail.remove()
+}
 if(config.description)q('section p').textContent=config.description
 if(config.weapon)q('.info>div:last-child span').lastChild.textContent=config.weapon
 q('section').append(locationLink)
@@ -250,24 +272,32 @@ if(!upcoming(id)){
  learn.hidden=true
  const how=document.createElement('button')
  how.className='how'
- how.textContent='Как открыть профессию'
+ how.textContent=labels.how||'Как открыть профессию'
  how.setAttribute('aria-controls',learn.id)
  how.setAttribute('aria-expanded','false')
  how.onclick=()=>{learn.hidden=!learn.hidden;how.setAttribute('aria-expanded',String(!learn.hidden))}
  q('section p').append(' ',how)
  learn.className='learn'
- learn.innerHTML='<div><b>'+dlc+'</b>'+requirement+'<a target="_blank" rel="noopener" href="https://ffxiv.consolegameswiki.com/wiki/'+encodeURIComponent(quest.replaceAll(' ','_'))+'">'+quest+' ↗</a>'+where+'</div>'
+ const details=document.createElement('div'), expansion=document.createElement('b'), task=document.createElement('a')
+ expansion.textContent=config.expansion||dlc
+ task.target='_blank'
+ task.rel='noopener'
+ task.href=/^https:\/\//i.test(config.questLink)?config.questLink:'https://ffxiv.consolegameswiki.com/wiki/'+encodeURIComponent(quest.replaceAll(' ','_'))
+ task.textContent=(config.quest||quest)+' ↗'
+ details.append(expansion,config.requirement||requirement,task,config.where||where)
+ learn.append(details)
  q('section p').after(learn)
 }
 const guide=q('section .link')
 guide.removeAttribute('class')
 guide.id='guide'
 guide.rel='noopener'
-guide.textContent=guide.textContent.replace('　',' ')
+if(/^https:\/\//i.test(config.guide))guide.href=config.guide
+guide.textContent=(upcoming(id)?labels.futureGuide||'Подробнее об Evercold':labels.jobGuide||'Официальный справочник')+' ↗'
 q('footer #guide').replaceWith(guide)
 q('#dots').textContent=String(idx+1).padStart(2,'0')+' / '+data.length
 }
-let layout=[],box,cache=new Map()
+let labels={},layout=[],box,cache=new Map()
 const compact=matchMedia('(max-width:980px),(max-aspect-ratio:6/5)')
 function measure(f){
  if(cache.has(f.src)){box=cache.get(f.src);return}
@@ -300,9 +330,18 @@ function preview(id,url){
  if(data[idx][0]===id)pick(idx)
 }
 window.editorAPI={preview,data,layout:null,positionHero,pick,compact,index:()=>idx}
-window.readyJobs=fetch('layout.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(Array.isArray(v))layout=v.filter(o=>o&&o.id)}).catch(()=>{}).then(()=>{
+async function readSettings(path,fallback){
+ try{const response=await fetch(path,{cache:'no-cache'});if(response.ok)return await response.json()}catch{}
+ return fallback
+}
+window.readyJobs=Promise.all([readSettings('layout.json',[]),readSettings('../labels.json',{})]).then(([rows,text])=>{
+ if(Array.isArray(rows))layout=rows.filter(o=>o&&o.id)
+ labels=text||{}
+ q('.guides a').textContent=(labels.allJobs||'Все профессии')+' ↗'
  window.editorAPI.layout=layout
- data.forEach(([id,title],i)=>{const a=layout.find(o=>o.id===id)?.title||title;rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
+ data.forEach(([id,title],i)=>{const config=layout.find(o=>o.id===id)||{},a=config.title||title;
+ if(mediaPath(config.stone))rail.children[i].querySelector('img').src=config.stone;
+ rail.children[i].title=a;rail.children[i].setAttribute('aria-label',a)})
  pick(idx)
 })
 onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='ArrowDown'||e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')pick(idx-1);if(e.key.startsWith('Arrow') && rail.contains(document.activeElement))rail.children[idx].focus({preventScroll:true})}

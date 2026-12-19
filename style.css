@@ -626,3 +626,7 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
 .evidence button:first-child img{height:clamp(235px,26vw,420px)}
 .evidence button:hover img{border-color:var(--gold);cursor:zoom-in}
 @media(max-width:900px){.moment{grid-template-columns:1fr;gap:28px}.evidence{grid-template-columns:repeat(2,1fr)}}
+
+.projectBar .tabIcon{width:24px;height:24px;object-fit:contain}
+.entryArt{display:block;max-width:100%;max-height:42vh;margin:12px auto;object-fit:contain}
+.brand img{object-fit:contain;aspect-ratio:1}

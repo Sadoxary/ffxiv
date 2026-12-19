@@ -1,119 +1,314 @@
 media:
   input: media
   output: /ffxiv/media
-  extensions: [jpg, jpeg, webp, png, avif]
+  extensions:
+  - jpg
+  - jpeg
+  - webp
+  - png
+  - avif
   rename: safe
 content:
+- name: home
+  label: Главная
+  type: file
+  path: home.json
+  fields:
+  - name: image
+    label: Фон главной
+    type: image
+    required: true
+  - name: subtitle
+    label: Подпись
+    type: string
+    required: true
+  - name: game
+    label: Вторая строка
+    type: string
+    required: true
+  - name: top
+    label: Название · верхняя строка
+    type: string
+  - name: bottom
+    label: Название · нижняя строка
+    type: string
+  - name: discord
+    label: Discord · приглашение для всего сайта
+    type: string
+  - name: discordLabel
+    label: Текст кнопки Discord
+    type: string
+  - name: vk
+    label: ВКонтакте · ссылка
+    type: string
+  - name: vkLabel
+    label: Подпись ВКонтакте
+    type: string
+  - name: youtube
+    label: YouTube · ссылка
+    type: string
+  - name: youtubeLabel
+    label: Подпись YouTube
+    type: string
+- name: site
+  label: Шапка и меню
+  type: file
+  path: site.json
+  fields:
+  - name: logo
+    label: Эмблема в шапке
+    type: image
+  - name: brand
+    label: Название
+    type: string
+  - name: subtitle
+    label: Подпись
+    type: string
+  - name: home
+    label: Меню · главная
+    type: string
+  - name: community
+    label: Меню · о нас
+    type: string
+  - name: about
+    label: Меню · об игре
+    type: string
+  - name: chronicles
+    label: Меню · хроники
+    type: string
   - name: gallery
-    label: Галерея
+    label: Меню · галерея
+    type: string
+  - name: label
+    label: Надпись над заголовками
+    type: string
+  - name: gameLabel
+    label: Надпись в разделе об игре
+    type: string
+- name: unite
+  label: О нас
+  type: group
+  items:
+  - name: community
+    label: Знакомство, жизнь и творчество
     type: file
-    path: gallery.json
-    list: true
+    path: community.json
     fields:
-      - name: title
-        label: Название
+    - name: pages
+      label: О нас
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{tab}'
+      fields:
+      - name: tab
+        label: Вкладка
         type: string
-        required: true
+      - name: title
+        label: Название или ник
+        type: string
       - name: image
         label: Изображение
         type: image
-        required: true
-      - name: author
-        label: Автор или соавторы через запятую
-        type: string
-      - name: description
-        label: Описание
+      - name: first
+        label: Первый абзац
         type: text
-  - name: chronicles
-    label: Хроники UNITE
+      - name: second
+        label: Второй абзац
+        type: text
+      - name: href
+        label: 'Ссылка https:// или #раздел'
+        type: string
+      - name: label
+        label: Текст ссылки
+        type: string
+      - name: primary
+        label: Кнопка · ссылка
+        type: string
+      - name: action
+        label: Кнопка · текст
+        type: string
+  - name: projects
+    label: Проекты
     type: file
-    path: chronicles.json
-    list: true
+    path: projects.json
     fields:
+    - name: tab
+      label: Название вкладки
+      type: string
+    - name: title
+      label: Заголовок раздела
+      type: string
+    - name: items
+      label: Проекты
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{tab}'
+      fields:
+      - name: tab
+        label: Вкладка
+        type: string
+        required: true
       - name: title
-        label: Название события
+        label: Название или ник
         type: string
         required: true
-      - name: image
-        label: Обложка альбома
+      - name: icon
+        label: Своя иконка вкладки
         type: image
-        required: true
-      - name: description
-        label: Дата и описание события
+      - name: image
+        label: Изображение
+        type: image
+      - name: first
+        label: Первый абзац
         type: text
-      - name: announcement
-        label: "Показывать в анонсах и на главной"
-        type: boolean
-      - name: dates
-        label: "Даты проведения"
-        type: string
-      - name: join
-        label: "Ссылка для участия"
-        type: string
-      - name: participants
-        label: "Участники"
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: "Название или ник"
-            type: string
-          - name: href
-            label: "Ссылка https:// или #раздел"
-            type: string
-          - name: image
-            label: "Изображение"
-            type: image
-      - name: story
-        label: Текст истории
+      - name: second
+        label: Второй абзац
         type: text
-      - name: achievement
-        label: Название достижения
+      - name: href
+        label: 'Ссылка https:// или #раздел'
         type: string
-      - name: works
-        label: Работы участников
+      - name: label
+        label: Текст ссылки
+        type: string
+      - name: entries
+        label: Материалы
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
         fields:
-            - name: title
-              label: Название
-              type: string
-              required: true
-            - name: image
-              label: Изображение
-              type: image
-              required: true
-            - name: author
-              label: Автор или соавторы через запятую
-              type: string
-            - name: description
-              label: Описание
-              type: text
-  - name: home
-    label: Главная
+        - name: title
+          label: Название или ник
+          type: string
+        - name: body
+          label: Текст
+          type: text
+        - name: href
+          label: 'Ссылка https:// или #раздел'
+          type: string
+        - name: video
+          label: Ссылка на видео YouTube
+          type: string
+        - name: author
+          label: Авторы
+          type: string
+        - name: image
+          label: Иллюстрация
+          type: image
+        - name: label
+          label: Текст ссылки
+          type: string
+      description: Раскройте вкладку, чтобы поменять её фон, значок и текст.
+  - name: creators
+    label: Создатели
     type: file
-    path: home.json
+    path: creators.json
     fields:
+    - name: tab
+      label: Название вкладки
+      type: string
+    - name: title
+      label: Заголовок раздела
+      type: string
+    - name: image
+      label: Фон раздела
+      type: image
+    - name: items
+      label: От создателей
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Название или ник
+        type: string
+      - name: role
+        label: Роль
+        type: string
       - name: image
-        label: Фон главной
+        label: Изображение
         type: image
-        required: true
-      - name: subtitle
-        label: Подпись
+      - name: body
+        label: Текст
+        type: text
+      - name: href
+        label: Ссылка автора
         type: string
-        required: true
-      - name: game
-        label: Вторая строка
-        type: string
-        required: true
+      description: Карточка появится на сайте после заполнения текста.
+- name: game
+  label: Об игре
+  type: group
+  items:
   - name: about
-    label: Об игре
+    label: Мир, Evercold и Free Trial
     type: file
     path: about.json
     list: true
     fields:
+    - name: tab
+      label: Название вкладки
+      type: string
+      required: true
+    - name: title
+      label: Заголовок
+      type: string
+      required: true
+    - name: image
+      label: Фон
+      type: image
+      required: true
+    - name: first
+      label: Первый абзац
+      type: text
+      required: true
+    - name: second
+      label: Второй абзац
+      type: text
+    - name: primary
+      label: Адрес основной кнопки
+      type: string
+    - name: action
+      label: Текст основной кнопки
+      type: string
+    - name: href
+      label: Адрес дополнительной ссылки
+      type: string
+    - name: label
+      label: Текст дополнительной ссылки
+      type: string
+    - name: key
+      label: Код страницы
+      type: string
+      hidden: true
+  - name: activities
+    label: Активности
+    type: file
+    path: activities.json
+    fields:
+    - name: tab
+      label: Название вкладки
+      type: string
+    - name: title
+      label: Заголовок раздела
+      type: string
+    - name: items
+      label: Вкладки
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{tab}'
+        min: 1
+      fields:
       - name: tab
-        label: Название вкладки
+        label: Вкладка
         type: string
         required: true
       - name: title
@@ -121,223 +316,348 @@ content:
         type: string
         required: true
       - name: image
-        label: Фон
+        label: Фон вкладки
         type: image
-        required: true
-      - name: first
+      - name: icon
+        label: Своя иконка вкладки
+        type: image
+      - name: body
         label: Первый абзац
         type: text
-        required: true
       - name: second
         label: Второй абзац
         type: text
-      - name: primary
-        label: Адрес основной кнопки
-        type: string
-      - name: action
-        label: Текст основной кнопки
-        type: string
       - name: href
-        label: Адрес дополнительной ссылки
+        label: Ссылка кнопки
         type: string
       - name: label
-        label: Текст дополнительной ссылки
+        label: Текст кнопки
         type: string
-  - name: faq
-    label: Частые вопросы
-    type: file
-    path: faq.json
-    list: true
-    fields:
-      - name: question
-        label: Вопрос
-        type: string
-        required: true
-      - name: answer
-        label: Ответ
-        type: text
-        required: true
-      - name: link
-        label: Ссылка (https)
-        type: string
-      - name: label
-        label: Текст ссылки в ответе
-        type: string
+      description: Раскройте вкладку, чтобы поменять её фон, значок и текст.
   - name: jobs
     label: Профессии
     type: file
     path: jobs/layout.json
     list: true
     fields:
-      - name: title
-        label: "Название"
-        description: "[Открыть визуальный редактор профессий ↗](https://sadoxary.github.io/ffxiv/jobs/editor.html)"
-        type: string
-        required: true
-      - name: id
-        label: "Код профессии (не менять)"
-        type: string
-        required: true
-      - name: image
-        label: "Текущее изображение персонажа"
-        type: image
-      - name: description
-        label: "Новое описание (необязательно)"
-        type: text
-      - name: weapon
-        label: "Новое название оружия (необязательно)"
-        type: string
-      - name: scale
-        label: "ПК · Масштаб (%)"
-        type: number
-        options:
-          min: 25
-          max: 200
-      - name: x
-        label: "ПК · X (вправо +, влево −)"
-        type: number
-        options:
-          min: -50
-          max: 50
-      - name: y
-        label: "ПК · Y (вниз +, вверх −)"
-        type: number
-        options:
-          min: -50
-          max: 50
-      - name: mScale
-        label: "Телефон · Масштаб (%)"
-        type: number
-        options:
-          min: 25
-          max: 200
-      - name: mX
-        label: "Телефон · X (вправо +, влево −)"
-        type: number
-        options:
-          min: -50
-          max: 50
-      - name: mY
-        label: "Телефон · Y (вниз +, вверх −)"
-        type: number
-        options:
-          min: -50
-          max: 50
-
-  - name: community
-    label: О нас, проекты и таймер
+    - name: title
+      label: Название
+      description: '[Открыть визуальный редактор профессий ↗](https://sadoxary.github.io/ffxiv/jobs/editor.html)'
+      type: string
+      required: true
+    - name: id
+      label: Код профессии (не менять)
+      type: string
+      required: true
+      readonly: true
+    - name: image
+      label: Текущее изображение персонажа
+      type: image
+    - name: background
+      label: Фон локации
+      type: image
+      description: Если оставить пустым, будет показано исходное изображение.
+    - name: stone
+      label: Кристалл в списке
+      type: image
+      description: Если оставить пустым, будет показано исходное изображение.
+    - name: icon
+      label: Значок у названия
+      type: image
+      description: Если оставить пустым, будет показано исходное изображение.
+    - name: role
+      label: Роль
+      type: string
+    - name: branch
+      label: Уточнение роли
+      type: string
+    - name: roleIcon
+      label: Значок роли
+      type: image
+      description: Если оставить пустым, будет показано исходное изображение.
+    - name: description
+      label: Описание
+      type: text
+    - name: weapon
+      label: Оружие
+      type: string
+    - name: expansion
+      label: Дополнение
+      type: string
+    - name: requirement
+      label: Условия открытия
+      type: text
+    - name: quest
+      label: Название задания
+      type: string
+    - name: where
+      label: Место, координаты и персонаж
+      type: string
+      description: Для уже доступных профессий. Например, город, координаты и имя персонажа.
+    - name: questLink
+      label: Своя ссылка на задание
+      type: string
+    - name: guide
+      label: Ссылка на справочник
+      type: string
+    - name: release
+      label: Дата выхода новой профессии
+      type: string
+      description: Только для будущих профессий.
+    - name: scale
+      label: ПК · Масштаб (%)
+      type: number
+      options:
+        min: 25
+        max: 200
+    - name: x
+      label: ПК · X (вправо +, влево −)
+      type: number
+      options:
+        min: -50
+        max: 50
+    - name: y
+      label: ПК · Y (вниз +, вверх −)
+      type: number
+      options:
+        min: -50
+        max: 50
+    - name: mScale
+      label: Телефон · Масштаб (%)
+      type: number
+      options:
+        min: 25
+        max: 200
+    - name: mX
+      label: Телефон · X (вправо +, влево −)
+      type: number
+      options:
+        min: -50
+        max: 50
+    - name: mY
+      label: Телефон · Y (вниз +, вверх −)
+      type: number
+      options:
+        min: -50
+        max: 50
+  - name: faq
+    label: Частые вопросы
     type: file
-    path: community.json
+    path: faq.json
+    list: true
     fields:
-      - name: enabled
-        label: "Показывать отсчёт Evercold"
-        type: boolean
-      - name: release
-        label: "Дата с часовым поясом (2027-02-23T00:00:00+03:00)"
-        type: string
-      - name: pages
-        label: "О нас"
-        type: object
-        list: true
-        fields:
-          - name: tab
-            label: "Вкладка"
-            type: string
-          - name: title
-            label: "Название или ник"
-            type: string
-          - name: image
-            label: "Изображение"
-            type: image
-          - name: first
-            label: "Первый абзац"
-            type: text
-          - name: second
-            label: "Второй абзац"
-            type: text
-          - name: href
-            label: "Ссылка https:// или #раздел"
-            type: string
-          - name: label
-            label: "Текст ссылки"
-            type: string
-      - name: creators
-        label: "От создателей"
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: "Название или ник"
-            type: string
-          - name: role
-            label: "Роль"
-            type: string
-          - name: image
-            label: "Изображение"
-            type: image
-          - name: body
-            label: "Текст"
-            type: text
-      - name: projects
-        label: "Проекты"
-        type: object
-        list: true
-        fields:
-          - name: tab
-            label: "Вкладка"
-            type: string
-          - name: title
-            label: "Название или ник"
-            type: string
-          - name: image
-            label: "Изображение"
-            type: image
-          - name: first
-            label: "Первый абзац"
-            type: text
-          - name: second
-            label: "Второй абзац"
-            type: text
-          - name: href
-            label: "Ссылка https:// или #раздел"
-            type: string
-          - name: label
-            label: "Текст ссылки"
-            type: string
-          - name: entries
-            label: "Материалы"
-            type: object
-            list: true
-            fields:
-              - name: title
-                label: "Название или ник"
-                type: string
-              - name: body
-                label: "Текст"
-                type: text
-              - name: href
-                label: "Ссылка https:// или #раздел"
-                type: string
-              - name: video
-                label: "Ссылка на видео YouTube"
-                type: string
-              - name: author
-                label: "Авторы"
-                type: string
-      - name: activities
-        label: "Активности"
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: "Заголовок"
-            type: string
-          - name: body
-            label: "Текст"
-            type: text
-          - name: tab
-            label: Короткое название вкладки
-            type: string
-          - name: image
-            label: Фон вкладки
-            type: image
+    - name: question
+      label: Вопрос
+      type: string
+      required: true
+    - name: answer
+      label: Ответ
+      type: text
+      required: true
+    - name: link
+      label: Ссылка (https)
+      type: string
+    - name: label
+      label: Текст ссылки в ответе
+      type: string
+  - name: timer
+    label: Обратный отсчёт
+    type: file
+    path: timer.json
+    fields:
+    - name: enabled
+      label: Показывать таймер
+      type: boolean
+    - name: name
+      label: Название
+      type: string
+    - name: release
+      label: Дата с часовым поясом
+      type: string
+      description: Пример 2027-02-23T00:00:00+03:00
+- name: chronicles
+  label: Хроники UNITE
+  type: file
+  path: chronicles.json
+  list: true
+  fields:
+  - name: title
+    label: Название события
+    type: string
+    required: true
+  - name: image
+    label: Обложка альбома
+    type: image
+    required: true
+  - name: author
+    label: Автор события
+    type: string
+  - name: description
+    label: Дата и описание события
+    type: text
+  - name: announcement
+    label: Показывать в анонсах и на главной
+    type: boolean
+  - name: dates
+    label: Даты проведения
+    type: string
+  - name: join
+    label: Ссылка для участия
+    type: string
+  - name: participants
+    label: Участники
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Название или ник
+      type: string
+    - name: href
+      label: 'Ссылка https:// или #раздел'
+      type: string
+    - name: image
+      label: Изображение
+      type: image
+    - name: role
+      label: Роль
+      type: string
+    - name: body
+      label: Подпись
+      type: text
+  - name: story
+    label: Текст истории
+    type: text
+  - name: achievement
+    label: Название достижения
+    type: string
+  - name: works
+    label: Работы участников
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Название
+      type: string
+      required: true
+    - name: image
+      label: Изображение
+      type: image
+      required: true
+    - name: author
+      label: Автор или соавторы через запятую
+      type: string
+    - name: description
+      label: Описание
+      type: text
+  - name: joinLabel
+    label: Свой текст кнопки участия
+    type: string
+- name: gallery
+  label: Галерея
+  type: file
+  path: gallery.json
+  list: true
+  fields:
+  - name: title
+    label: Название
+    type: string
+    required: true
+  - name: image
+    label: Изображение
+    type: image
+    required: true
+  - name: author
+    label: Автор или соавторы через запятую
+    type: string
+  - name: description
+    label: Описание
+    type: text
+- name: labels
+  label: Заголовки и кнопки
+  type: file
+  path: labels.json
+  fields:
+  - name: faq
+    label: Вкладка вопросов
+    type: string
+  - name: faqTitle
+    label: Заголовок вопросов
+    type: string
+  - name: faqImage
+    label: Фон вопросов
+    type: image
+  - name: jobs
+    label: Вкладка профессий
+    type: string
+  - name: galleryTitle
+    label: Заголовок галереи
+    type: string
+  - name: galleryImage
+    label: Фон галереи
+    type: image
+  - name: chroniclesTitle
+    label: Заголовок хроник
+    type: string
+  - name: chroniclesImage
+    label: Фон хроник
+    type: image
+  - name: announcement
+    label: Анонс на главной
+    type: string
+  - name: upcoming
+    label: Метка анонса
+    type: string
+  - name: past
+    label: Архив событий
+    type: string
+  - name: details
+    label: Ссылка на анонс
+    type: string
+  - name: participants
+    label: Заголовок участников
+    type: string
+  - name: join
+    label: Кнопка участия
+    type: string
+  - name: back
+    label: Назад к событиям
+    type: string
+  - name: achievement
+    label: Метка достижения
+    type: string
+  - name: download
+    label: Кнопка скачивания
+    type: string
+  - name: story
+    label: Метка истории
+    type: string
+  - name: works
+    label: Счётчик работ
+    type: string
+  - name: soon
+    label: Пустой альбом
+    type: string
+  - name: allJobs
+    label: Ссылка на список профессий
+    type: string
+  - name: jobGuide
+    label: Справочник профессии
+    type: string
+  - name: how
+    label: Кнопка открытия профессии
+    type: string
+  - name: roleLabel
+    label: Подпись роли
+    type: string
+  - name: weaponLabel
+    label: Подпись оружия
+    type: string
+  - name: futureGuide
+    label: Ссылка для будущих профессий
+    type: string

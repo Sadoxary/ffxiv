@@ -1,0 +1,28 @@
+{
+  "tab": "Проекты",
+  "title": "Проекты UNITE",
+  "items": [
+    {
+      "tab": "Лор",
+      "title": "Истории Эорзеи",
+      "image": "/ffxiv/media/unite-4.webp",
+      "first": "В лорных статьях участники UNITE разбирают историю мира Final Fantasy XIV, его героев и события.",
+      "second": "Статьи сообщества можно найти в нашем Discord."
+    },
+    {
+      "tab": "Озвучка",
+      "title": "Трейлеры на русском",
+      "image": "/ffxiv/media/voiceover-20260619.webp",
+      "first": "Команда UNITE озвучила трейлер Endwalker на русском языке.",
+      "second": "Следующий проект — трейлер Evercold. Русскую озвучку планируем выпустить в январе 2027 года."
+    },
+    {
+      "tab": "Русификатор",
+      "title": "Project Prima",
+      "image": "/ffxiv/media/unite-9.webp",
+      "first": "Участники FFXIV UNITE помогают переводить Final Fantasy XIV на русский язык в рамках Project Prima. Это неофициальная локализация, которую создают игроки.",
+      "href": "https://angelicaproject.github.io/ProjectPrimaSite/",
+      "label": "Сайт Project Prima"
+    }
+  ]
+}

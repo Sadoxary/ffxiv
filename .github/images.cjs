@@ -3,7 +3,7 @@ const path = require('node:path')
 const { createHash } = require('node:crypto')
 const sharp = require('sharp')
 
-const files = ['home.json', 'about.json', 'community.json', 'chronicles.json', 'gallery.json', 'jobs/layout.json']
+const files = ['site.json','labels.json','activities.json','projects.json','creators.json','timer.json','home.json', 'about.json', 'community.json', 'chronicles.json', 'gallery.json', 'jobs/layout.json']
 const cache = new Map()
 
 async function optimize(url) {
@@ -34,7 +34,7 @@ async function optimize(url) {
 async function visit(value) {
   if (!value || typeof value !== 'object') return
   for (const [key, child] of Object.entries(value)) {
-    if (key === 'image' && typeof child === 'string') value[key] = await optimize(child)
+    if (['image','icon','logo','background','roleIcon','stone','faqImage','galleryImage','chroniclesImage'].includes(key) && typeof child === 'string') value[key] = await optimize(child)
     else await visit(child)
   }
 }

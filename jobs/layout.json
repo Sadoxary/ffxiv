@@ -8,7 +8,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/viper.webp"
+    "image": "/ffxiv/media/jobs/viper.webp",
+    "description": "Два клинка в руках вайпера на мгновение становятся одним. За серией быстрых ударов следует мощный взмах сдвоенного меча.",
+    "weapon": "Парные клинки",
+    "role": "Ближний бой",
+    "expansion": "Dawntrail",
+    "requirement": "Требуется ур. 80 · старт с ур. 80",
+    "quest": "Enter the Viper",
+    "where": "Ul'dah - Steps of Nald (X:9.3, Y:9.2)"
   },
   {
     "title": "Жнец",
@@ -19,7 +26,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/reaper.webp"
+    "image": "/ffxiv/media/jobs/reaper.webp",
+    "description": "Жнец сражается косой и призывает на помощь аватара из Бездны. На короткое время они сливаются воедино, и удары жнеца становятся стремительнее.",
+    "weapon": "Коса",
+    "role": "Ближний бой",
+    "expansion": "Endwalker",
+    "requirement": "Требуется ур. 70 · старт с ур. 70",
+    "quest": "The Killer Instinct",
+    "where": "Ul'dah - Steps of Nald (X:13, Y:9)"
   },
   {
     "title": "Учёный",
@@ -30,7 +44,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/scholar.webp"
+    "image": "/ffxiv/media/jobs/scholar.webp",
+    "description": "Учёный защищает союзников барьерами и призывает фею. Пока фея лечит раненых, учёный может подготовить группу к следующему удару.",
+    "weapon": "Кодекс",
+    "role": "Лечение",
+    "expansion": "Endwalker",
+    "branch": "Барьерное",
+    "requirement": "Арканист · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Forgotten but Not Gone",
+    "where": "Limsa Lominsa Lower Decks (X:4.5, Y:11.2) · Murie"
   },
   {
     "title": "Мудрец",
@@ -41,7 +63,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/sage.webp"
+    "image": "/ffxiv/media/jobs/sage.webp",
+    "description": "Мудрец защищает группу барьерами. Связав себя с союзником с помощью «Кардии», он восстанавливает ему здоровье, когда атакует врагов.",
+    "weapon": "Нулиты",
+    "role": "Лечение",
+    "expansion": "Endwalker",
+    "branch": "Барьерное",
+    "requirement": "Требуется ур. 70 · старт с ур. 70",
+    "quest": "Sage's Path",
+    "where": "Limsa Lominsa Lower Decks (X:9.4, Y:12.9)"
   },
   {
     "title": "Пиктомант",
@@ -52,7 +82,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/pictomancer.webp"
+    "image": "/ffxiv/media/jobs/pictomancer.webp",
+    "description": "Пиктомант рисует на холсте существ, оружие и пейзажи. В бою эти образы оживают, наносят урон врагам и усиливают союзников.",
+    "weapon": "Кисть",
+    "role": "Дальний бой",
+    "expansion": "Dawntrail",
+    "branch": "Магический урон",
+    "requirement": "Требуется ур. 80 · старт с ур. 80",
+    "quest": "The Joy of Pictomancy",
+    "where": "Old Gridania (X:8.0, Y:10.3)"
   },
   {
     "title": "Тёмный рыцарь",
@@ -63,7 +101,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/darkknight.webp"
+    "image": "/ffxiv/media/jobs/darkknight.webp",
+    "description": "Тёмный рыцарь принимает удары на себя и расходует ману, чтобы защитить союзника или себя щитом тьмы.",
+    "weapon": "Двуручный меч",
+    "role": "Танк",
+    "expansion": "Heavensward",
+    "requirement": "Ур. 50 и доступ в Ишгард · старт с ур. 30",
+    "quest": "A Dark Spectacle",
+    "where": "Ишгард · The Pillars (X:13.2, Y:8.8)"
   },
   {
     "title": "Астролог",
@@ -74,7 +119,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/astrologian.webp"
+    "image": "/ffxiv/media/jobs/astrologian.webp",
+    "description": "Астролог читает судьбу по звёздам и картам. Одни карты усиливают атаки союзников, другие помогают пережить удар.",
+    "weapon": "Астролябия",
+    "role": "Лечение",
+    "expansion": "Heavensward",
+    "branch": "Чистое",
+    "requirement": "Ур. 50 и доступ в Ишгард · старт с ур. 30",
+    "quest": "What's Your Sign",
+    "where": "Ишгард · The Pillars (X:15.2, Y:10.0)"
   },
   {
     "title": "Призыватель",
@@ -85,7 +138,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/summoner.webp"
+    "image": "/ffxiv/media/jobs/summoner.webp",
+    "description": "Призыватель обращается к силе Ифрита, Титана и Гаруды. С каждым призывом меняются стихия и ритм заклинаний.",
+    "weapon": "Гримуар",
+    "role": "Дальний бой",
+    "expansion": "A Realm Reborn",
+    "branch": "Магический урон",
+    "requirement": "Арканист · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Austerities of Flame",
+    "where": "Limsa Lominsa Lower Decks (X:4.7, Y:11.4) · Thubyrgeim"
   },
   {
     "title": "Воин",
@@ -96,7 +157,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/warrior.webp"
+    "image": "/ffxiv/media/jobs/warrior.webp",
+    "description": "Воин сдерживает врагов и восстанавливает здоровье, нанося удары секирой.",
+    "weapon": "Секира",
+    "role": "Танк",
+    "expansion": "A Realm Reborn",
+    "requirement": "Мародёр · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Pride and Duty (Will Take You from the Mountain)",
+    "where": "Limsa Lominsa Upper Decks (X:11.2, Y:6.1) · Wyrnzoen"
   },
   {
     "title": "Белый маг",
@@ -107,7 +175,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/whitemage.webp"
+    "image": "/ffxiv/media/jobs/whitemage.webp",
+    "description": "Белый маг восстанавливает здоровье всей группы. В бою на его шкале распускаются лилии, которые можно потратить на мгновенное исцеление.",
+    "weapon": "Посох",
+    "role": "Лечение",
+    "expansion": "A Realm Reborn",
+    "branch": "Чистое",
+    "requirement": "Элементалист · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Seer Folly",
+    "where": "Old Gridania (X:6.0, Y:10.6) · E-Sumi-Yan"
   },
   {
     "title": "Бард",
@@ -118,7 +194,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/bard.webp"
+    "image": "/ffxiv/media/jobs/bard.webp",
+    "description": "Бард стреляет на ходу и чередует песни, чтобы усиливать союзников.",
+    "weapon": "Лук",
+    "role": "Дальний бой",
+    "expansion": "A Realm Reborn",
+    "branch": "Физический урон",
+    "requirement": "Лучник · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "A Song of Bards and Bowmen",
+    "where": "New Gridania (X:15.4, Y:11.9) · Luciane"
   },
   {
     "title": "Драгун",
@@ -129,7 +213,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/dragoon.webp"
+    "image": "/ffxiv/media/jobs/dragoon.webp",
+    "description": "Драгун стремительно сближается с целью в прыжке и обрушивает на неё удары копья.",
+    "weapon": "Копьё",
+    "role": "Ближний бой",
+    "expansion": "A Realm Reborn",
+    "requirement": "Копейщик · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Eye of the Dragon",
+    "where": "Old Gridania (X:14.3, Y:5.8) · Ywain"
   },
   {
     "title": "Паладин",
@@ -140,7 +231,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/paladin.webp"
+    "image": "/ffxiv/media/jobs/paladin.webp",
+    "description": "Паладин встречает атаки щитом и чередует удары мечом с заклинаниями. Он может прикрыть союзника и принять удар на себя.",
+    "weapon": "Меч и щит",
+    "role": "Танк",
+    "expansion": "A Realm Reborn",
+    "requirement": "Гладиатор · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Paladin's Pledge",
+    "where": "Ul'dah - Steps of Thal (X:9.2, Y:11.7) · Lulutsu"
   },
   {
     "title": "Бастион",
@@ -151,7 +249,12 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/bastion.webp"
+    "image": "/ffxiv/media/jobs/bastion.webp",
+    "description": "Бастион принимает на себя главный удар. В бою он использует два массивных щита с выдвижными клинками.",
+    "weapon": "Skyltborg",
+    "role": "Танк",
+    "expansion": "Evercold",
+    "release": "23 февраля 2027"
   },
   {
     "title": "Зефир",
@@ -162,7 +265,13 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/falconer.webp"
+    "image": "/ffxiv/media/jobs/falconer.webp",
+    "description": "Зефир ведёт огонь из арбалета, пока его крылатый спутник атакует с воздуха.",
+    "weapon": "Арбалет",
+    "role": "Дальний бой",
+    "expansion": "Evercold",
+    "branch": "Физический урон",
+    "release": "23 февраля 2027"
   },
   {
     "title": "Монах",
@@ -173,7 +282,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/monk.webp"
+    "image": "/ffxiv/media/jobs/monk.webp",
+    "description": "Монах меняет стойки с каждым ударом и открывает чакры, чтобы провести мощную атаку.",
+    "weapon": "Кастеты",
+    "role": "Ближний бой",
+    "expansion": "A Realm Reborn",
+    "requirement": "Кулачный боец · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Brother from Another Mother",
+    "where": "Ul'dah - Steps of Nald (X:9.4, Y:10.2) · Gagaruna"
   },
   {
     "title": "Чёрный маг",
@@ -184,7 +300,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/blackmage.webp"
+    "image": "/ffxiv/media/jobs/blackmage.webp",
+    "description": "Чёрный маг расходует ману на огненные заклинания и восстанавливает её под действием льда.",
+    "weapon": "Посох",
+    "role": "Дальний бой",
+    "expansion": "A Realm Reborn",
+    "branch": "Магический урон",
+    "requirement": "Тауматург · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Taking the Black",
+    "where": "Ul'dah - Steps of Nald (X:7.3, Y:12.4) · Yayake"
   },
   {
     "title": "Ганбрейкер",
@@ -195,7 +319,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/gunbreaker.webp"
+    "image": "/ffxiv/media/jobs/gunbreaker.webp",
+    "description": "Заряды ганблейда усиливают удары и позволяют продолжить атаку серией взрывов.",
+    "weapon": "Ганблейд",
+    "role": "Танк",
+    "expansion": "Shadowbringers",
+    "requirement": "Требуется ур. 60 · старт с ур. 60",
+    "quest": "The Makings of a Gunbreaker",
+    "where": "New Gridania (X:11.5, Y:11.9)"
   },
   {
     "title": "Танцор",
@@ -206,7 +337,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/dancer.webp"
+    "image": "/ffxiv/media/jobs/dancer.webp",
+    "description": "Танцор выбирает партнёра и исполняет танцевальные шаги, чтобы усилить их обоих.",
+    "weapon": "Чакрамы",
+    "role": "Дальний бой",
+    "expansion": "Shadowbringers",
+    "branch": "Физический урон",
+    "requirement": "Требуется ур. 60 · старт с ур. 60",
+    "quest": "Shall We Dance",
+    "where": "Limsa Lominsa Lower Decks (X:9.8, Y:12.0)"
   },
   {
     "title": "Машинист",
@@ -217,7 +356,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/machinist.webp"
+    "image": "/ffxiv/media/jobs/machinist.webp",
+    "description": "Машинист сочетает выстрелы с атаками механических помощников и выпускает очередь при перегреве оружия.",
+    "weapon": "Ружьё",
+    "role": "Дальний бой",
+    "expansion": "Heavensward",
+    "branch": "Физический урон",
+    "requirement": "Ур. 50 и доступ в Ишгард · старт с ур. 30",
+    "quest": "So You Want to Be a Machinist",
+    "where": "Ишгард · Foundation (X:8.1, Y:10.1)"
   },
   {
     "title": "Ниндзя",
@@ -228,7 +375,14 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/ninja.webp"
+    "image": "/ffxiv/media/jobs/ninja.webp",
+    "description": "Ниндзя складывает печати руками. От их последовательности зависит, какое ниндзюцу он применит.",
+    "weapon": "Парные кинжалы",
+    "role": "Ближний бой",
+    "expansion": "A Realm Reborn",
+    "requirement": "Разбойник · ур. 30 · задания класса и сюжетное задание Sylph-management",
+    "quest": "Peasants by Day, Ninjas by Night",
+    "where": "Limsa Lominsa Lower Decks (X:6.0, Y:6.1) · Jacke"
   },
   {
     "title": "Красный маг",
@@ -239,7 +393,15 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/redmage.webp"
+    "image": "/ffxiv/media/jobs/redmage.webp",
+    "description": "Красный маг чередует белую и чёрную магию. Накопив ману, он сближается с целью и атакует рапирой.",
+    "weapon": "Рапира и кристалл",
+    "role": "Дальний бой",
+    "expansion": "Stormblood",
+    "branch": "Магический урон",
+    "requirement": "Требуется ур. 50 · старт с ур. 50",
+    "quest": "Taking the Red",
+    "where": "Ul'dah - Steps of Thal (X:14.1, Y:11.7)"
   },
   {
     "title": "Самурай",
@@ -250,6 +412,13 @@
     "mScale": 100,
     "mX": 0,
     "mY": 0,
-    "image": "/ffxiv/media/jobs/samurai.webp"
+    "image": "/ffxiv/media/jobs/samurai.webp",
+    "description": "Самурай завершает комбинации ударов, собирая печати для приёмов иайдзюцу.",
+    "weapon": "Катана",
+    "role": "Ближний бой",
+    "expansion": "Stormblood",
+    "requirement": "Требуется ур. 50 · старт с ур. 50",
+    "quest": "The Way of the Samurai",
+    "where": "Ul'dah - Steps of Nald (X:9.2, Y:9.1)"
   }
 ]
