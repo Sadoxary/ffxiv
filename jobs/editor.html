@@ -19,15 +19,18 @@ body{overflow:hidden}iframe{transform-origin:top left;margin:0;inset:auto}
 <button id="publish">Опубликовать на сайте</button>
 <button id="logout" hidden></button><dialog><form id="publication" method="dialog" autocomplete="on">
 <h1>Публикация · UNITE</h1>
-<p>Только для администратора Sadoxary. Настройки всех изменённых профессий попадут на сайт.</p>
-<article id="auth"><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен GitHub ↗</a><br>Выберите только Sadoxary/ffxiv, короткий срок и Contents → Read and write. Токен даёт запись во весь репозиторий. Редактор отправит его только в GitHub.</p>
+<p>Публикация для Sadoxary и ImYunoPleaseHelp. Настройки всех изменённых профессий попадут на сайт.</p>
+<article id="auth"><details><summary>Как получить свой токен GitHub</summary>
+<p><b>ImYunoPleaseHelp</b> · <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener noreferrer">Создать classic-токен ↗</a>. Укажите UNITE Editor и короткий срок. Отметьте только public_repo. Это разрешение распространяется на все публичные репозитории, к которым у вас есть доступ.</p>
+<p><b>Sadoxary</b> · <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать fine-grained токен ↗</a>. Выберите только Sadoxary/ffxiv и Contents → Read and write.</p>
+<p>Скопируйте токен сразу после создания. Используйте только свой токен и никому его не отправляйте.</p></details>
 <div id="credentials" style="display:block"></div>
 <template id="login-fields">
 <label for="username">Логин GitHub</label>
-<input id="username" name="username" type="text" autocomplete="username" value="Sadoxary" spellcheck="false" autocapitalize="none">
+<input id="username" name="username" type="text" autocomplete="username" placeholder="Логин GitHub" spellcheck="false" autocapitalize="none">
 <label for="secret">Токен GitHub</label>
-<input type="password" id="secret" name="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_…">
-<small>Для автозаполнения выберите Sadoxary в менеджере паролей браузера.</small>
+<input type="password" id="secret" name="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_… или ghp_…">
+<small>Для автозаполнения выберите свой аккаунт в менеджере паролей браузера.</small>
 </template>
 <div><input id="remember" type="checkbox" aria-labelledby="keep"><small id="keep">Запомнить на 30 минут в этой вкладке. Только на личном устройстве.</small></div></article>
 <p id="status" role="status"></p><div><button type="button" id="cancel">Отмена</button><button type="submit" id="submit">Опубликовать</button></div>
@@ -168,8 +171,14 @@ restore.onclick=async()=>{
 const props=['scale','x','y','mScale','mX','mY']
 const baseline=structuredClone(layout)
 const dialog=$('dialog'),credentials=$('#credentials'),status=$('#status'),submit=$('#submit')
+const publishers=[
+ {login:'Sadoxary',id:57218571,permission:'admin',prefix:'github_pat_'},
+ {login:'ImYunoPleaseHelp',id:209439513,permission:'push',prefix:'ghp_'}
+]
+let selected=publishers[location.hash==='#yuno'?1:0]
 function showLogin(){
  credentials.replaceChildren($('#login-fields').content.cloneNode(true))
+ $('#username').value=selected.login
  $('#secret').focus()
 }
 let session='',expires=0,timer
@@ -187,7 +196,7 @@ function active(){
 function keep(token){
  session=token;expires=Date.now()+1800000
  timer=setTimeout(forget,1800000)
- logout.textContent='Sadoxary · До '+new Date(expires).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · Выйти'
+ logout.textContent=selected.login+' · До '+new Date(expires).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · Выйти'
  logout.hidden=false
 }
 const changes=()=>layout.flatMap(o=>{
@@ -210,23 +219,26 @@ $('#publication').onsubmit=async event=>{
  if(submit.disabled)return
  const reuse=active(),saveLogin=!reuse&&remember.checked
  const secret=$('#secret')
- if(!reuse&&$('#username')?.value.trim().toLowerCase()!=='sadoxary'){status.textContent='Выберите учётную запись Sadoxary';return}
+ const account=reuse?selected:publishers.find(p=>p.login.toLowerCase()===$('#username')?.value.trim().toLowerCase())
+ if(!account){status.textContent='Введите Sadoxary или ImYunoPleaseHelp';return}
  let token=reuse?session:secret.value.trim()
  if(secret)secret.value=''
- if(!token.startsWith('github_pat_')){status.textContent='Нужен fine-grained токен GitHub';return}
+ if(!token.startsWith(account.prefix)){status.textContent=account.permission==='push'?'Для Юно нужен свой classic-токен с public_repo':'Для Sadoxary нужен свой fine-grained токен';return}
  submit.disabled=$('#cancel').disabled=true
  const patch=changes()
  async function api(path,body,method){
  const res=await fetch('https://api.github.com'+path,{method:method||(body?'PUT':'GET'),headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000),body:body?JSON.stringify(body):undefined})
  if([401,403].includes(res.status))forget()
- if(!res.ok)throw Error(({401:'Проверьте токен и срок действия.',403:'Нет доступа. Проверьте права Contents на запись.',409:'Настройки уже изменились. Обновите редактор.',422:'GitHub отклонил изменение. Проверьте правила ветки main.'})[res.status]||'GitHub вернул ошибку '+res.status)
+ if(!res.ok)throw Error(({401:'Проверьте токен и срок действия.',403:'Нет доступа. Проверьте право записи в репозиторий и разрешения токена.',409:'Настройки уже изменились. Обновите редактор.',422:'GitHub отклонил изменение. Проверьте правила ветки main.'})[res.status]||'GitHub вернул ошибку '+res.status)
  return res.json()
  }
  try{
  status.textContent='Проверяем права…'
  const repo='/repos/Sadoxary/ffxiv',path=repo+'/contents/jobs/layout.json'
  const user=await api('/user')
- if(user.login!=='Sadoxary'||!(await api(repo)).permissions?.admin){forget();throw Error('Публикация доступна только администратору Sadoxary.')}
+ if(user.id!==account.id||user.login!==account.login){forget();throw Error('Токен не принадлежит выбранному аккаунту GitHub.')}
+ if(!(await api(repo)).permissions?.[account.permission]){forget();throw Error('У аккаунта нет необходимых прав в Sadoxary/ffxiv.')}
+ selected=account
  const head=pending.size?await api(repo+'/commits/main'):null
  const file=await api(path+'?ref='+(head?.sha||'main'))
  const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
@@ -245,7 +257,7 @@ $('#publication').onsubmit=async event=>{
  if(pending.size){
  const tree=[{path:'jobs/layout.json',mode:'100644',type:'blob',content:json}]
  for(const [id,entry] of pending){
- status.textContent='Загружаем PNG · '+id
+ status.textContent='Загружаем изображение · '+id
  const content=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(entry.file)})
  const blob=await api(repo+'/git/blobs',{content,encoding:'base64'},'POST')
  tree.push({path:entry.path.slice('/ffxiv/'.length),mode:'100644',type:'blob',sha:blob.sha})
