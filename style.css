@@ -496,7 +496,7 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .projectBar svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .projectBar button:hover,.projectBar [aria-selected=true]{color:#ffdc9b;background:linear-gradient(transparent,#efb45a21)}
 .projectBar [aria-selected=true]{box-shadow:inset 0 -2px #efc47e}
-.projectBar [aria-selected=true]:after{content:'';position:absolute;bottom:-3px;width:8px;height:8px;background:#ffe2ae;transform:rotate(45deg);box-shadow:0 0 11px #ffc261}
+
 .projects h3{margin:0;color:#ffdfaa;font:600 clamp(28px,2.4vw,40px) var(--title)}
 .projects .actions:empty{display:none}
 @media(max-width:1100px){.projectBar button{flex-direction:column;gap:6px;padding:12px 0;font-size:clamp(14px,3.8vw,18px)}}
@@ -557,7 +557,8 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 @media(max-width:760px){.sideSteps{inset-inline:0}.reelNav.sideSteps button{width:44px;height:60px}.sideSteps svg{width:17px}}
 
 .about>.tabs button[aria-pressed=true]:after,nav a[aria-current]:after{display:none}
-body.flyDown nav a[aria-current]:after{content:"✦";display:grid!important;place-items:center;transform:none;width:20px;height:20px;bottom:-10px;left:calc(50% - 10px);background:none;box-shadow:none;font:20px/1 Georgia,serif;color:#ffe1a3;text-shadow:0 0 5px #f4ba61,0 0 12px #80a8ff,0 0 19px #577fff}
+.projectBar [aria-selected=true]:after,
+body.flyDown nav a[aria-current]:after{position:absolute;content:"✦";display:grid!important;place-items:center;transform:none;width:20px;height:20px;bottom:-10px;left:calc(50% - 10px);background:none;box-shadow:none;font:20px/1 Georgia,serif;color:#ffe1a3;text-shadow:0 0 5px #f4ba61,0 0 12px #80a8ff,0 0 19px #577fff}
 body.flyDown .about>.tabs button[aria-pressed=true]{background:linear-gradient(transparent,#759bff24);box-shadow:none}
 body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,#98b9ff, #98b9ff calc(50% - 38px),transparent calc(50% - 10px),transparent calc(50% + 10px),#98b9ff calc(50% + 38px),#98b9ff);filter:drop-shadow(0 0 3px #91b6ff);pointer-events:none}
 #bird{position:absolute;top:0;left:0;pointer-events:none;z-index:20;width:56px;height:20px;visibility:hidden;filter:drop-shadow(0 1px 2px #02061b) drop-shadow(0 0 4px #799bff88)}
