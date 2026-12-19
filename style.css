@@ -35,8 +35,13 @@ main:focus{outline:none}
 .home{padding-bottom:calc(105px + 6vh)}
 .hero{width:min(44vw,820px);margin-left:0;text-align:center;animation:rise .75s both}
 h1{font:clamp(4.5rem,min(9.2vw,16vh),11.5rem)/1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.025em;filter:drop-shadow(0 4px 10px #030e26aa)}
-h1 span{display:block;background:linear-gradient(170deg,#fffcf4 37%,#ecd5b2 78%);background-clip:text;color:transparent}
-h1 small{display:flex;align-items:center;justify-content:center;gap:.32em;font-size:.395em;letter-spacing:.37em;padding-left:.37em;color:var(--gold)}
+h1{position:relative;isolation:isolate;width:max-content;max-width:100%;margin:auto;text-shadow:0 .02em .08em #020b1a}
+h1 img{position:absolute;z-index:-1;pointer-events:none;left:44%;top:32%;transform:translateY(-50%);width:2.52em;height:2.2em;object-fit:contain;opacity:.23;mask-image:linear-gradient(black 15%,#0003 38% 77%,black 97%)}
+h1 span{display:block;color:#fff7e8;overflow-wrap:anywhere}
+@supports (background-clip:text){.home h1 span{background:linear-gradient(178deg,#fff1ce 12%,#ffd294 24%,#f2b77f 42%,#c88c72 61%,#e0a381 75%,#ffe4b2 88%);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 -0.75px 0 #ffe6bf) drop-shadow(.6px .4px 0 #ffd19f) drop-shadow(0 1px 0 #673a28) drop-shadow(0 2px 2px #030919cc)}}
+.home .shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 70% at 24% 43%,#051126ed,transparent)}
+@media(max-aspect-ratio:1/1),(max-width:680px){.home .shade:after{background:linear-gradient(transparent 35%,#041026ce 51%,#041026 65%)}}
+h1 small{display:flex;align-items:center;justify-content:center;gap:.32em;font-size:.265em;margin-bottom:.1em;letter-spacing:.37em;padding-left:.37em;--gold:white;color:white}
 h1 small:before,h1 small:after{content:"";width:1.45em;height:7px;background:linear-gradient(90deg,transparent,var(--gold));clip-path:polygon(0 44%,86% 37%,93% 0,100% 50%,93% 100%,86% 63%,0 56%)}
 h1 small:after{transform:scaleX(-1);margin-left:-.37em}
 .motto{font:clamp(1.33rem,1.94vw,2.4rem)/1.2 var(--title);letter-spacing:.034em;margin:clamp(20px,3.7vh,46px) auto;text-shadow:0 2px 6px #000}
@@ -208,7 +213,7 @@ dialog.viewer{width:min(94vw,1500px);background:#030915}
 .brand img{width:53px}
 .join{min-width:190px}
 .motto{font-size:clamp(1.38rem,2.06vw,2.52rem);text-shadow:0 2px 6px #000,0 0 22px #041226}
-h1 span{letter-spacing:.045em;padding-left:.045em}
+
 .home .actions,.inner .actions{flex-wrap:wrap}
 .inner .actions{margin-top:35px;justify-content:flex-start}
 .inner .shade{background:linear-gradient(90deg,#061327fd,#051327ce 40%,transparent 73%),linear-gradient(0deg,#020a19bb,transparent 46%)}

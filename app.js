@@ -20,7 +20,7 @@ const back = (i,image) => `<img fetchpriority="high" class="backdrop " alt="" sr
 function home(){
   return `<section class="screen home">${back(0,settings.image)}
     <div class="hero">
-      <h1><span>${esc(settings.top||"FFXIV")}</span><small>${esc(settings.bottom||"Unite")}</small></h1>
+      <h1><img alt="" src="${esc(mediaURL(site.logo)||"assets/unite-evercold.png")}"><small>${esc(settings.top||"FFXIV")}</small><span>${esc(settings.bottom||"Unite")}</span></h1>
       <p class="motto">${escapeText(settings.subtitle)}<br>${escapeText(settings.game)}</p>
       <div class="actions">${join()}<a class="social" href="${safeLink(settings.vk)||'https://vk.ru/ffxivunite'}" ${external}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4c.5 4 2.7 7.4 4.5 7.8V5h3.8v4.6C16.2 9.2 18 7 19 5h4c-.7 2.6-2.7 5.3-5.3 7 2.6 1.5 4.6 4.2 5.8 7h-4.4c-1.1-2.4-3-4.7-4.8-5.2V19C6.5 19 3 12.6 2 5Z"/></svg>${esc(settings.vkLabel||'ВКонтакте')}</a><a class="social" href="${safeLink(settings.youtube)||'https://www.youtube.com/@FFXIVUnite_RU'}" ${external}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 12Q1 5 4 5Q12 4 20 5Q23 5 23 12Q23 19 20 19Q12 20 4 19Q1 19 1 12M10 8.5v7l6-3.5Z"/></svg>${esc(settings.youtubeLabel||'YouTube')}</a></div>
     ${news()}</div>
