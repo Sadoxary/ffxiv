@@ -176,7 +176,7 @@ function folders(box,events){
    const count=event.works?.filter(validPhoto).length||0;
    return `<a class="folder${event.announcement?' featured':''}" href="${escapeText(eventPath(event.title))}">
      <img loading="lazy" src="${escapeText(event.image)}" alt="">
-     <div><small class="label">${event.announcement?esc(event.dates||ui.upcoming):event.story?esc(event.dates||ui.story):count?esc(ui.works)+' · '+count:esc(ui.soon)}</small>
+     <div><small class="label">${event.announcement?esc(event.dates||ui.upcoming):event.stories?.length?esc(ui.story):count?esc(ui.works)+' · '+count:esc(ui.soon)}</small>
      <h3>${escapeText(event.title)}</h3>${credit(event)}${event.announcement?'<span class="more">'+esc(ui.details)+'</span>':''}</div></a>`;
  }).join('');
  const live=events.filter(e=>e.announcement),past=events.filter(e=>!e.announcement);
@@ -298,6 +298,35 @@ function mountReel(box,items){
  reel={step,stop:()=>clearTimeout(timer),sync:i=>{if(index===i)return;index=i;film.replaceChildren();for(let j=-2;j<=2;j++)film.append(card(i+j));paint()}};
  paint();
 }
+function renderMoments(box,stories){
+ box.className='moments';
+ box.replaceChildren();
+ const sorted=[...stories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ for(const entry of sorted){
+   const date=new Date(entry.date+'T00:00:00Z');
+   const label=isNaN(date)?entry.date:date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/ г\.$/,' года');
+   const icon=validPhoto({title:true,image:entry.achievementIcon})
+     ?'<img loading="lazy" alt="" src="'+esc(entry.achievementIcon)+'">':'<span aria-hidden="true">🏆</span>';
+   const photos=(entry.works||[]).map(p=>({...p,title:p.title||entry.title})).filter(validPhoto);
+   const item=document.createElement('section');
+   item.className='moment';
+   item.innerHTML='<article><small class="label">'+esc(label)+'</small><h3>'+esc(entry.title)+'</h3>'+
+     '<p>'+esc(entry.body)+'</p>'+(entry.achievement?'<div class="earned">'+icon+'<div><small class="label">'+esc(ui.achievement)+'</small><strong>'+esc(entry.achievement)+'</strong></div></div>':'')+'</article>';
+   if(photos.length){
+     const images=document.createElement('div');
+     images.className='evidence';
+     photos.forEach((p,i)=>{
+       const button=document.createElement('button');
+       button.innerHTML='<img loading="lazy" src="'+esc(p.image)+'" alt=""><span>'+esc(p.title)+'</span>';
+       button.onclick=()=>{pictures=photos;viewer(i)};
+       images.append(button);
+     });
+     item.append(images);
+   }
+   box.append(item);
+ }
+}
+
 function album(history){
  const key=history?'chronicles':'gallery';
  const token=++request;
@@ -315,14 +344,7 @@ function album(history){
      const heading=box.previousElementSibling;
      heading.previousElementSibling.innerHTML='<a href="#chronicles">← '+esc(ui.back)+'</a>';
      heading.textContent=event?.title||'Альбом не найден';
-     if(event?.story){
-       pictures=(event.works||[]).filter(validPhoto);
-       box.className='moment';
-       box.innerHTML='<article><small class="label">'+esc(event.dates)+'</small><h3>'+esc(event.description)+'</h3>'+
-         '<p>'+esc(event.story)+'</p>'+(event.achievement?'<div class="earned"><span aria-hidden="true">🏆</span><div><small class="label">'+esc(ui.achievement)+'</small><strong>'+esc(event.achievement)+'</strong></div></div>':'')+
-         '</article><div class="evidence">'+pictures.map((p,i)=>'<button data-do="photo" data-i="'+i+'"><img src="'+esc(p.image)+'" alt=""><span>'+esc(p.title)+'</span></button>').join('')+'</div>';
-       return;
-     }
+     if(event?.stories?.length)return renderMoments(box,event.stories);
      if(event)heading.insertAdjacentHTML('afterend','<div class="summary">'+eventInfo(event)+'</div>');
      rows=event?.works||[];
    }

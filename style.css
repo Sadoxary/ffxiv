@@ -630,3 +630,8 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
 .projectBar .tabIcon{width:24px;height:24px;object-fit:contain}
 .entryArt{display:block;max-width:100%;max-height:42vh;margin:12px auto;object-fit:contain}
 .brand img{object-fit:contain;aspect-ratio:1}
+
+.moment+.moment{margin-top:clamp(36px,5vw,76px);padding-top:clamp(36px,5vw,76px);border-top:1px solid var(--edge)}
+.moment>*{min-width:0;overflow-wrap:anywhere}
+.moment article:only-child{grid-column:1/-1;max-width:72ch}
+.earned img{width:44px;height:44px;object-fit:contain}

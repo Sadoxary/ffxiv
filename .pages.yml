@@ -527,12 +527,48 @@ content:
     - name: body
       label: Подпись
       type: text
-  - name: story
-    label: Текст истории
-    type: text
-  - name: achievement
-    label: Название достижения
-    type: string
+  - name: stories
+    label: Истории
+    description: Добавляйте записи внутри «Моментов UNITE». На сайте свежие даты идут первыми.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Название истории
+      type: string
+      required: true
+    - name: date
+      label: Дата события
+      type: date
+      required: true
+      options:
+        format: yyyy-MM-dd
+    - name: body
+      label: Текст истории
+      type: text
+      required: true
+    - name: achievement
+      label: Название достижения
+      type: string
+    - name: achievementIcon
+      label: Иконка достижения
+      description: Если указано название без иконки, появится кубок.
+      type: image
+    - name: works
+      label: Скриншоты истории
+      type: object
+      list: true
+      fields:
+      - name: image
+        label: Скриншот
+        type: image
+        required: true
+      - name: title
+        label: Подпись
+        type: string
   - name: works
     label: Работы участников
     type: object
