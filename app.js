@@ -301,8 +301,7 @@ function mountReel(box,items){
 function renderMoments(box,stories){
  box.className='moments';
  box.replaceChildren();
- const sorted=[...stories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
- for(const entry of sorted){
+ for(const entry of stories){
    const date=new Date(entry.date+'T00:00:00Z');
    const label=isNaN(date)?entry.date:date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/ г\.$/,' года');
    const icon=validPhoto({title:true,image:entry.achievementIcon})

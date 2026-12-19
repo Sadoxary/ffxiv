@@ -529,7 +529,7 @@ content:
       type: text
   - name: stories
     label: Истории
-    description: Добавляйте записи внутри «Моментов UNITE». На сайте свежие даты идут первыми.
+    description: Перетаскивайте истории в нужном порядке. После сохранения сайт покажет их сверху вниз в том же порядке.
     type: object
     list:
       collapsible:
