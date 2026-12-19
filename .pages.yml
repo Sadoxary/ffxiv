@@ -64,6 +64,12 @@ content:
           - name: image
             label: "Изображение"
             type: image
+      - name: story
+        label: Текст истории
+        type: text
+      - name: achievement
+        label: Название достижения
+        type: string
       - name: works
         label: Работы участников
         type: object

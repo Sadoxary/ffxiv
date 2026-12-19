@@ -174,7 +174,7 @@ function folders(box,events){
    const count=event.works?.filter(validPhoto).length||0;
    return `<a class="folder${event.announcement?' featured':''}" href="${escapeText(eventPath(event.title))}">
      <img loading="lazy" src="${escapeText(event.image)}" alt="">
-     <div><small class="label">${event.announcement?esc(event.dates||'Анонс UNITE'):count?'Работ · '+count:'Альбом готовится'}</small>
+     <div><small class="label">${event.announcement?esc(event.dates||'Анонс UNITE'):event.story?esc(event.dates||'История'):count?'Работ · '+count:'Альбом готовится'}</small>
      <h3>${escapeText(event.title)}</h3>${credit(event)}${event.announcement?'<span class="more">Подробнее</span>':''}</div></a>`;
  }).join('');
  const live=events.filter(e=>e.announcement),past=events.filter(e=>!e.announcement);
@@ -313,6 +313,14 @@ function album(history){
      const heading=box.previousElementSibling;
      heading.previousElementSibling.innerHTML='<a href="#chronicles">← Все события</a>';
      heading.textContent=event?.title||'Альбом не найден';
+     if(event?.story){
+       pictures=(event.works||[]).filter(validPhoto);
+       box.className='moment';
+       box.innerHTML='<article><small class="label">'+esc(event.dates)+'</small><h3>'+esc(event.description)+'</h3>'+
+         '<p>'+esc(event.story)+'</p>'+(event.achievement?'<div class="earned"><span aria-hidden="true">🏆</span><div><small class="label">Достижение получено</small><strong>'+esc(event.achievement)+'</strong></div></div>':'')+
+         '</article><div class="evidence">'+pictures.map((p,i)=>'<button data-do="photo" data-i="'+i+'"><img src="'+esc(p.image)+'" alt=""><span>'+esc(p.title)+'</span></button>').join('')+'</div>';
+       return;
+     }
      if(event)heading.insertAdjacentHTML('afterend','<div class="summary">'+eventInfo(event)+'</div>');
      rows=event?.works||[];
    }

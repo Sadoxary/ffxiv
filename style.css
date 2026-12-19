@@ -612,3 +612,17 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
  .shots .featured{align-items:end;padding:85px 28px 32px}
 }
 @media(max-width:740px){.featured img{object-position:82% center}}
+
+.moment{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;align-items:start}
+.moment h3{font:600 clamp(30px,3vw,48px)/1.08 var(--title);margin:14px 0 22px;text-wrap:balance}
+.moment p{white-space:pre-line;line-height:1.65;color:#e3eaf5}
+.earned{display:flex;align-items:center;gap:18px;margin-top:26px;padding:14px 20px;border-block:1px solid var(--edge);background:linear-gradient(90deg,#d9aa5521,transparent);color:var(--gold)}
+.earned span{font-size:30px}
+.earned strong{display:block;font:600 30px var(--title)}
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.evidence button{min-width:0;padding:0;text-align:left;align-self:start;color:#e3eaf5;font:600 17px var(--title)}
+.evidence button:first-child{grid-column:1/-1}
+.evidence img{display:block;width:100%;height:clamp(90px,9vw,150px);object-fit:contain;background:#081121;border:1px solid var(--edge);margin-bottom:6px}
+.evidence button:first-child img{height:clamp(235px,26vw,420px)}
+.evidence button:hover img{border-color:var(--gold);cursor:zoom-in}
+@media(max-width:900px){.moment{grid-template-columns:1fr;gap:28px}.evidence{grid-template-columns:repeat(2,1fr)}}
