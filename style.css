@@ -41,9 +41,32 @@ h1 small:before,h1 small:after{content:"";width:1.45em;height:7px;background:lin
 h1 small:after{transform:scaleX(-1);margin-left:-.37em}
 .motto{font:clamp(1.33rem,1.94vw,2.4rem)/1.2 var(--title);letter-spacing:.034em;margin:clamp(20px,3.7vh,46px) auto;text-shadow:0 2px 6px #000}
 .actions{gap:clamp(20px,2.25vw,48px);justify-content:center;font:1.24rem var(--title)}
-.gold{display:inline-grid;place-items:center;min-height:56px;padding:12px 30px;position:relative;font:600 1.24rem var(--title);color:#131d33;letter-spacing:.017em;background:linear-gradient(110deg,#c59d62,#ffebc1 45%,#deb579);clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px))}
-.gold:before{content:"";border:1px solid #59451c90;position:absolute;inset:4px}
-.gold:hover{filter:brightness(1.13);color:#000}
+.gold,.gold:before,.gold:after{
+ --shape:polygon(0 50%,var(--tip) 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,var(--tip) 100%);
+ clip-path:var(--shape);
+}
+.gold{
+ --tip:28px;
+ display:inline-grid;place-items:center;min-height:56px;padding:12px 34px;position:relative;isolation:isolate;
+ font:600 1.24rem var(--title);letter-spacing:.017em;text-align:center;text-shadow:0 2px 3px #020916;color:#fff4da;
+ background:linear-gradient(180deg,#fff8d8,#d6aa66 35%,#fff0bd 48%,#ac783b 55%,#80552d 75%,#f2cd88);
+}
+.gold:before,.gold:after{content:"";position:absolute;pointer-events:none}
+.gold:before{
+ inset:2px 2.828px;--tip:26px;z-index:-2;
+ background:linear-gradient(#533922,#aa844c 46%,#ffedbb 90%,#fff6d6);
+}
+.gold:after{
+ inset:3.5px 4.95px;--tip:24.5px;z-index:-1;
+ --facet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 18 18'%3E%3Cpath fill='%23f8db97' d='M0 9 7 3 14 9 7 15Z'/%3E%3Cpath fill='%23794824' d='M0 9H14L7 15Z'/%3E%3Cpath fill='%23fff2cc' d='M0 9 7 3 7 9Z'/%3E%3Cpath fill='%23c5914e' d='M7 9H14L7 15Z'/%3E%3Cpath fill='%23102238' stroke='%23ffe2a1' stroke-width='.7' d='M3 9 7 6 11 9 7 12Z'/%3E%3C/svg%3E");
+ background:var(--facet) left center/15px 15px no-repeat,var(--facet) right center/15px 15px no-repeat,
+ linear-gradient(#fff3 0,transparent 11%,transparent 90%,#020817bb),
+ radial-gradient(ellipse at 50% 115%,#326172,transparent 70%),linear-gradient(#182e47,#091728 60%);
+}
+a.gold{padding-inline:max(30px,1.7em)}
+.gold:hover,.gold:focus-visible{filter:brightness(1.2);color:white}
+.gold:focus-visible{background:white}
+.gold:active:after{filter:brightness(.8)}
 .play{gap:14px;text-shadow:0 1px 5px #000}
 .play b,.round{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:#0712255c;color:var(--gold);position:relative}
 
@@ -138,7 +161,9 @@ dialog.viewer{width:min(94vw,1500px);background:#030915}
   h1{font-size:clamp(3.5rem,min(18.5vw,11vh),7rem)}
   .motto{margin:18px 0 24px;font-size:clamp(1.25rem,4.7vw,1.8rem)}
   .actions{gap:22px;flex-wrap:wrap}
-  .gold{min-height:48px;font-size:1.13rem}
+  .gold{min-height:48px;font-size:1.13rem;--tip:24px}
+  .gold:before{--tip:22px}
+  .gold:after{--tip:20.5px}
   .play b{width:36px;height:36px}
   .bar{position:static;width:100%;flex-direction:column-reverse;gap:8px;margin:2.4svh 0 3.5svh}
   .tease{font-size:1.12rem;gap:14px}
@@ -399,9 +424,7 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .folder .label{position:absolute;top:17px;left:18px;background:#041126dc;font-size:.69rem;padding:5px 12px;border-left:2px solid var(--gold)}
 .folder h3{margin:0 0 4px;text-shadow:0 2px 6px #000}
 .folder .description{font-size:.94rem;color:#d4deed}
-.folder>div{padding-right:44px;padding-top:45px}
-.folder:after{content:"→";position:absolute;right:5%;bottom:12%;border:1px solid var(--edge);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--gold);font:24px Georgia;background:#05132a88}
-.folder:hover:after{color:#071124;background:var(--gold)}
+.folder>div{padding-top:45px}
 .shots button{border-color:#d6be8d55}
 .shots button:hover{border-color:var(--gold)}
 .shots span{font-size:clamp(1.25rem,1.65vw,1.7rem)}
