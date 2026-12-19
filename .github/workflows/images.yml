@@ -1,0 +1,44 @@
+name: Optimize CMS images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.json'
+      - 'jobs/layout.json'
+      - 'media/**'
+      - '.github/workflows/images.yml'
+      - '.github/images.cjs'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: cms-webp-main
+  cancel-in-progress: false
+jobs:
+  webp:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Optimize referenced images
+        run: |
+          npm install --prefix "$RUNNER_TEMP/webp" --no-audit --no-fund --ignore-scripts sharp@0.34.5
+          NODE_PATH="$RUNNER_TEMP/webp/node_modules" node .github/images.cjs
+      - name: Save optimized copies and refresh Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- media home.json about.json community.json chronicles.json gallery.json jobs/layout.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Optimize uploaded images for UNITE"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

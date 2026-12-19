@@ -94,32 +94,51 @@ function refreshImage(){
  const entry=pending.get(record.id)
  sample.src=entry?.url||sent.get(record.id)||record.image||'characters/'+record.id+'.png'
  $('#undoImage').hidden=!entry
- $('#fileName').textContent=entry?'Новый PNG': 'Текущее изображение'
+ $('#fileName').textContent=entry?(entry.file.type==='image/webp'?'WebP':'PNG')+' · '+Math.ceil(entry.file.size/1024)+' КБ': 'Текущее изображение'
 }
 function replaceFile(id,file){
  const old=pending.get(id)
  if(old)URL.revokeObjectURL(old.url)
  pending.delete(id)
- if(file)pending.set(id,{file,url:URL.createObjectURL(file),path:'/ffxiv/media/jobs/'+id+'-'+crypto.randomUUID()+'.png'})
+ if(file)pending.set(id,{file,url:URL.createObjectURL(file),path:'/ffxiv/media/jobs/'+id+'-'+crypto.randomUUID()+(file.type==='image/webp'?'.webp':'.png')})
  w.editorAPI.preview(id,pending.get(id)?.url||sent.get(id))
  refreshImage()
 }
 $('#chooseImage').onclick=()=>upload.click()
 $('#undoImage').onclick=()=>{replaceFile(record.id,null);sync()}
+async function compressPNG(file){
+ const bitmap=await createImageBitmap(file).catch(()=>{throw Error('Не удалось открыть PNG.')})
+ try{
+  const scale=Math.min(1,1800/bitmap.width,2000/bitmap.height)
+  const canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return file
+  ctx.imageSmoothingQuality='high'
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.9))
+  return blob?.type==='image/webp'&&blob.size<file.size?blob:file
+ }finally{bitmap.close()}
+}
 upload.onchange=async()=>{
  const file=upload.files[0],id=record.id
  upload.value=''
  if(!file)return
+ const busy=['#chooseImage','#publish','#save','#restore','#undoImage'].map(s=>$(s))
+ busy.forEach(el=>el.disabled=true)
+ $('output').textContent='Подготовка изображения…'
  try{
  if(file.size>10*1024*1024)throw Error('Максимальный размер PNG — 10 МБ.')
  const head=new DataView(await file.slice(0,24).arrayBuffer())
  if(head.byteLength<24||head.getUint32(0)!==0x89504e47||head.getUint32(4)!==0x0d0a1a0a)throw Error('Выберите файл PNG.')
  const width=head.getUint32(16),height=head.getUint32(20)
  if(!width||!height||width*height>26000000||height>width*10||width>height*10)throw Error('Проверьте размер и пропорции PNG.')
- const bitmap=await createImageBitmap(file).catch(()=>{throw Error('Не удалось открыть PNG.')})
- bitmap.close()
- replaceFile(id,file);sync()
+ const result=await compressPNG(file)
+ replaceFile(id,result);sync()
+ $('output').textContent=result===file?'Сохранён исходный PNG':'WebP · '+Math.ceil(file.size/1024)+' → '+Math.ceil(result.size/1024)+' КБ'
  }catch(err){$('output').textContent=err.message}
+ finally{busy.forEach(el=>el.disabled=false)}
 }
 function draft(save){
  return new Promise((resolve,reject)=>{
