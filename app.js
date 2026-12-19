@@ -172,13 +172,13 @@ function folders(box,events){
  box.classList.add('folders');
  const cards=list=>list.map(event=>{
    const count=event.works?.filter(validPhoto).length||0;
-   return `<a class="folder" href="${escapeText(eventPath(event.title))}">
+   return `<a class="folder${event.announcement?' featured':''}" href="${escapeText(eventPath(event.title))}">
      <img loading="lazy" src="${escapeText(event.image)}" alt="">
-     <div><small class="label">${event.announcement?esc(event.dates||'Анонс'):count?'Работ · '+count:'Альбом готовится'}</small>
-     <h3>${escapeText(event.title)}</h3>${credit(event)}</div></a>`;
+     <div><small class="label">${event.announcement?esc(event.dates||'Анонс UNITE'):count?'Работ · '+count:'Альбом готовится'}</small>
+     <h3>${escapeText(event.title)}</h3>${credit(event)}${event.announcement?'<span class="more">Подробнее</span>':''}</div></a>`;
  }).join('');
  const live=events.filter(e=>e.announcement),past=events.filter(e=>!e.announcement);
- box.innerHTML=(live.length?'<h3>Анонсы</h3>'+cards(live):'')+(past.length?'<h3>Прошедшие события</h3>'+cards(past):'')||'<p>Событий пока нет.</p>';
+ box.innerHTML=(live.length?cards(live):'')+(past.length?'<h3>Прошедшие события</h3>'+cards(past):'')||'<p>Событий пока нет.</p>';
 }
 let reel=null;
 function mountReel(box,items){
