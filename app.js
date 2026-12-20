@@ -348,11 +348,8 @@ function album(history){
      rows=event?.works||[];
    }
    pictures=rows.filter(validPhoto);
-   if(history&&pictures.length)return mountReel(box,pictures);
-   box.innerHTML=pictures.map((row,i)=>{
-     const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
-     return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
-   }).join('')||(history?'':'<p>Публикаций пока нет.</p>');
+   if(pictures.length)return mountReel(box,pictures);
+   box.innerHTML=history?'':'<p>Публикаций пока нет.</p>';
  }).catch(()=>{if(token===request&&$('.shots'))$('.shots').textContent='Не удалось загрузить публикации. Обновите страницу.'});
  return '<section class="screen album"><div><span class="label">'+esc(site.label)+'</span><h2>'+esc(history?ui.chroniclesTitle:ui.galleryTitle)+'</h2><div class="shots">Загрузка…</div></div></section>';
 }
