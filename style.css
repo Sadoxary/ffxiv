@@ -542,6 +542,7 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .screen.album.exhibition{padding:calc(var(--head) + 18px) 0 22px;justify-content:flex-start;background:radial-gradient(ellipse at 30% 0,#1b3857,transparent 65%),#050e1d}
 .exhibition>div{width:100%;margin:0;--frame:max(300px,calc(100svh - var(--head) - clamp(258px,29vh,316px)));--inset:max(8vw,calc(50% - var(--frame)*.92))}
 .exhibition>div>:is(.label,h2,.summary),.workBar{margin-inline:var(--inset)}
+@media(min-width:761px){.workBar{margin-inline:var(--photoInset,var(--inset))}}
 .exhibition h2{font-size:clamp(32px,3vw,54px);line-height:1.04;margin-block:8px}
 .exhibition .summary{margin-bottom:18px}
 .exhibition .description{margin:0;line-height:1.45;color:#d9e3ef}
@@ -582,11 +583,11 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 
 .railWindow{position:relative}
 .sideSteps{position:absolute;inset:0 max(0px,calc(var(--inset) - 78px));justify-content:space-between;pointer-events:none}
-.reelNav.sideSteps button{pointer-events:auto;display:grid;place-items:center;width:56px;height:76px;background:none;border:0;border-radius:4px;touch-action:manipulation;color:#ffe1a6}
-.sideSteps svg{width:24px;fill:currentColor;filter:drop-shadow(0 1px 2px #020817) drop-shadow(0 0 4px #02081790);transition:scale .18s}
+.reelNav.sideSteps button{pointer-events:auto;display:grid;place-items:center;width:88px;height:120px;background:none;border:0;border-radius:4px;touch-action:manipulation;color:#ffe1a6}
+.sideSteps svg{width:30px;fill:currentColor;filter:drop-shadow(0 1px 2px #020817) drop-shadow(0 0 4px #02081790);transition:scale .18s}
 .sideSteps [data-step="1"] svg{transform:scaleX(-1)}
 .sideSteps button:is(:hover,:focus-visible) svg{color:#fff3d4;scale:1.12}
-@media(max-width:760px){.sideSteps{inset-inline:0}.reelNav.sideSteps button{width:44px;height:60px}.sideSteps svg{width:17px}}
+@media(max-width:760px){.sideSteps{inset-inline:0}.reelNav.sideSteps button{width:56px;height:94px}.sideSteps svg{width:21px}}
 
 .about>.tabs button[aria-pressed=true]:after,nav a[aria-current]:after{display:none}
 .projectBar [aria-selected=true]:after,
@@ -660,11 +661,11 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
 .exhibition h2{grid-column:2;font-size:clamp(25px,2.2vw,40px);text-align:center}
 .exhibition>div>.summary{margin-right:4vw;text-align:right}
 .exhibition .reel{grid-column:1/-1;min-width:0}
-.exhibition .workBar{margin:17px var(--inset) 16px}
+.exhibition .workBar{margin:17px var(--photoInset,var(--inset)) 16px}
 .exhibition .work{padding:0 1.2%}
 .exhibition .workText h3{margin-bottom:3px}
 .exhibition .workText{max-width:none}
-.exhibition .sideSteps{inset-inline:max(0px,calc(var(--inset) - 72px))}
+.exhibition .sideSteps{inset-inline:max(0px,calc(var(--inset) - 92px))}
 }
 @media(max-width:900px){.exhibition>div{text-align:center}.exhibition>div>.label{justify-content:center}.exhibition .workBar{align-items:center}.exhibition h2{margin-block:20px 10px}.exhibition .summary{margin-bottom:24px}}
 
@@ -672,18 +673,12 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
 .galleryModes a{display:flex;align-items:center;gap:7px;min-height:44px;font:600 18px var(--title);color:#d8e2f1;border-bottom:1px solid transparent}
 .galleryModes svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.4}
 .galleryModes a:hover,.galleryModes a[aria-current=true]{color:var(--gold);border-color:currentColor}
-.album:not(.exhibition)>div:has(.galleryModes){display:grid;grid-template-columns:1fr auto;align-items:center}
-.album:has(.galleryModes) .shots{grid-column:1/-1}
+html:has(.galleryModes){scrollbar-gutter:stable}
+.album:has(.galleryModes) .shots{grid-column:1/-1;width:min(92%,1500px);margin:0 auto 32px;text-align:left}
 @media(min-width:901px){
- .album:has(.galleryModes) .label{grid-column:1}
- .galleryModes{justify-self:end}
- .exhibition .galleryModes{margin-right:4vw}
- .album:not(.exhibition) .galleryModes{grid-column:2;grid-row:1/3}
+ .galleryModes{justify-self:end;margin-right:4vw}
 }
 @media(max-width:900px){
- .album:not(.exhibition)>div:has(.galleryModes){display:block;text-align:center}
- .album:has(.galleryModes) .label{justify-content:center}
- .album:has(.galleryModes) .label:after{display:none}
  .album:has(.galleryModes) h2{margin:16px 0 4px;font-size:30px}
  .galleryModes{margin-bottom:16px}
 }
