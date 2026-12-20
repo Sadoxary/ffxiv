@@ -5,7 +5,7 @@ const invite = 'https://discord.gg/QdpbY6YZv';
 const routes=['home','community','about','chronicles','gallery'];
 let pictures=[];
 const src=i=>'assets/unite-'+i+'.webp';
-let photo=0,chapter=0;
+let chapter=0;
 const t=ru=>ru;
 const external = 'target="_blank" rel="noopener noreferrer"';
 const discordIcon = `<svg viewBox="0 0 32 26" width="25" height="22" aria-hidden="true" fill="currentColor">
@@ -295,7 +295,7 @@ function mountReel(box,items){
   e.preventDefault();
   if(performance.now()-last>550){step(Math.sign(delta));last=performance.now()}
  };
- reel={step,stop:()=>clearTimeout(timer),sync:i=>{if(index===i)return;index=i;film.replaceChildren();for(let j=-2;j<=2;j++)film.append(card(i+j));paint()}};
+ reel={step,stop:()=>clearTimeout(timer)};
  paint();
 }
 function renderMoments(box,stories){
@@ -427,26 +427,43 @@ function show(type,html){
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;
 }
-let swipeStart;
-dialog.addEventListener('touchstart',event=>{
- swipeStart=event.touches.length===1 && event.target.closest('.full') ? event.touches[0] : null;
-},{passive:true});
-dialog.addEventListener('touchend',event=>{
- const from=swipeStart, to=event.changedTouches[0];
- swipeStart=null;
- if(!from || !to || !dialog.open)return;
- const dx=to.clientX-from.clientX;
- if(Math.abs(dx)>48 && Math.abs(dx)>1.6*Math.abs(to.clientY-from.clientY)) viewer(photo+(dx<0?1:-1));
-});
 function viewer(i){
-  photo=(i+pictures.length)%pictures.length;
-  show('viewer',`<div class="frame"><img class="full" src="${escapeText(pictures[photo].image)}" alt="${escapeText(pictures[photo].title)}">
-    <button class="arrow" data-do="prev" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-    <button class="arrow" data-do="next" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-    </div><div class="pager">
-    <div class="caption"><h2 id="modal-heading">${escapeText(pictures[photo].title)}</h2>
-${credit(pictures[photo])}<span>${photo+1} / ${pictures.length}</span></div>
-    <a download href="${escapeText(pictures[photo].image)}">${esc(ui.download)}</a></div>`);
+  const item=pictures[i];
+  show('viewer',`<div class="zoomStage"><img draggable="false" id="modal-heading" src="${escapeText(item.image)}" alt="${escapeText(item.title)}"></div>
+    <div class="zoomTools"><button aria-label="Уменьшить" data-zoom="-1"></button><button aria-label="Увеличить" data-zoom="1"></button></div>`);
+  const area=content.querySelector('.zoomStage'),img=area.firstChild;
+  const [minus,plus]=content.querySelectorAll('[data-zoom]');
+  let level=0,x=0,y=0,drag=null;
+  function paint(){
+    if(!img.naturalWidth)return;
+    const w=area.clientWidth,h=area.clientHeight;
+    const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight)*1.5**level;
+    const bound=(v,max)=>Math.max(-max,Math.min(max,v));
+    x=bound(x,Math.max(0,(img.naturalWidth*scale-w)/2));
+    y=bound(y,Math.max(0,(img.naturalHeight*scale-h)/2));
+    img.style.transform='translate('+x+'px,'+y+'px) scale('+1.5**level+')';
+    area.classList.toggle('magnified',level>0);
+    minus.disabled=level===0;
+    plus.disabled=level===4;
+  }
+  minus.onclick=()=>{level--;x/=1.5;y/=1.5;paint()};
+  plus.onclick=()=>{level++;x*=1.5;y*=1.5;paint()};
+  area.onpointerdown=e=>{
+    if(!level||!e.isPrimary||e.button!==0)return;
+    area.setPointerCapture(e.pointerId);
+    drag=[e.clientX-x,e.clientY-y];
+  };
+  area.onpointermove=e=>{
+    if(!drag||!area.hasPointerCapture(e.pointerId))return;
+    x=e.clientX-drag[0];y=e.clientY-drag[1];paint();
+  };
+  area.onlostpointercapture=()=>drag=null;
+  img.onload=paint;
+  minus.disabled=true;
+  const observer=new ResizeObserver(paint);
+  observer.observe(area);
+  dialog.addEventListener('close',()=>observer.disconnect(),{once:true});
+  paint();
 }
 function pick(key,i){
  const route=nav.querySelector("[aria-current]").hash.slice(1);
@@ -456,7 +473,7 @@ function pick(key,i){
  else location.hash=next;
 }
 const actions={
-  project:selectPanel,photo:viewer,next:()=>viewer(photo+1),prev:()=>viewer(photo-1)
+  project:selectPanel,photo:viewer
 };
 document.addEventListener('click',event=>{
   const mainLink=event.target.closest('header a[href^="#"]');
@@ -479,7 +496,7 @@ document.addEventListener('click',event=>{
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
   }
 });
-dialog.addEventListener('close',()=>{content.innerHTML='';if(!dialog.open&&photo<pictures.length)reel?.sync(photo)});
+dialog.addEventListener('close',()=>{content.innerHTML=''});
 $('#close').onclick=()=>dialog.close();
 
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
@@ -497,12 +514,16 @@ document.addEventListener('keydown',e=>{
     const i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(Number(e.target.dataset.i)+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
     selectPanel(i);tabs[i].focus();return;
   }
+  if(dialog.open){
+    if(dialog.classList.contains('viewer')&&!e.ctrlKey&&!e.metaKey&&['+','=','-'].includes(e.key)){
+      e.preventDefault();
+      content.querySelector(e.key==='-'?'[data-zoom="-1"]':'[data-zoom="1"]').click();
+    }
+    return;
+  }
   const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
   if(!dir)return;
-  if(dialog.open){
-    if(dialog.classList.contains('viewer'))viewer(photo+dir);
-  }
-  else if(reel){e.preventDefault();reel.step(dir)}
+  if(reel){e.preventDefault();reel.step(dir)}
   else if($('.about')){const n=document.querySelectorAll('.tabs button').length;if(n)pick('chapter',(chapter+dir+n)%n)}
 });
 async function start(){

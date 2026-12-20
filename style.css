@@ -687,3 +687,18 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
  .album:has(.galleryModes) h2{margin:16px 0 4px;font-size:30px}
  .galleryModes{margin-bottom:16px}
 }
+
+dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;margin:0;overflow:hidden;background:#02050a;animation:none}
+.zoomStage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none}
+.zoomStage img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.zoomStage.magnified{cursor:grab}
+.zoomStage.magnified:active{cursor:grabbing}
+.viewer #close,.zoomTools{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));margin:0;display:flex;background:#050e20cc;backdrop-filter:blur(12px);border:1px solid #ffdfa84d;border-radius:6px;color:#fff4db;box-shadow:0 2px 12px #0004}
+.viewer #close{font-size:0;width:46px;height:46px}
+.zoomTools{right:calc(max(16px,env(safe-area-inset-right)) + 54px)}
+.zoomTools button{position:relative;width:44px;height:44px;color:inherit}
+.zoomTools button+button{border-left:1px solid #ffdfa83d}
+.zoomTools button:disabled{opacity:.42;cursor:default}
+.viewer #close:hover,.zoomTools button:enabled:hover{color:var(--gold);background:#152238}
+.viewer #close:before,.viewer #close:after,.zoomTools button:before,.zoomTools button:last-child:after{content:'';position:absolute;top:50%;left:50%;width:18px;height:2px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%) rotate(var(--angle,0deg))}
+.viewer #close:before{--angle:45deg}.viewer #close:after{--angle:-45deg}.zoomTools button:last-child:after{--angle:90deg}
