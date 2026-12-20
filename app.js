@@ -327,6 +327,8 @@ function renderMoments(box,stories){
 }
 
 function album(history){
+ const grid=!history&&location.hash==='#gallery/grid';
+ const modes=history?'':'<div class="galleryModes" role="group" aria-label="Вид галереи"><a href="#gallery" aria-current="'+(!grid)+'"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 1h12v14H4zM1 4v8M19 4v8"/></svg>Карусель</a><a href="#gallery/grid" aria-current="'+grid+'"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 1h6v5H2zM12 1h6v5h-6zM2 10h6v5H2zM12 10h6v5h-6z"/></svg>Сетка</a></div>';
  const key=history?'chronicles':'gallery';
  const token=++request;
  pictures=[];
@@ -348,10 +350,13 @@ function album(history){
      rows=event?.works||[];
    }
    pictures=rows.filter(validPhoto);
-   if(pictures.length)return mountReel(box,pictures);
-   box.innerHTML=history?'':'<p>Публикаций пока нет.</p>';
+   if(!grid&&pictures.length)return mountReel(box,pictures);
+   box.innerHTML=pictures.map((row,i)=>{
+     const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
+     return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
+   }).join('')||(history?'':'<p>Публикаций пока нет.</p>');
  }).catch(()=>{if(token===request&&$('.shots'))$('.shots').textContent='Не удалось загрузить публикации. Обновите страницу.'});
- return '<section class="screen album"><div><span class="label">'+esc(site.label)+'</span><h2>'+esc(history?ui.chroniclesTitle:ui.galleryTitle)+'</h2><div class="shots">Загрузка…</div></div></section>';
+ return '<section class="screen album"><div><span class="label">'+esc(site.label)+'</span><h2>'+esc(history?ui.chroniclesTitle:ui.galleryTitle)+'</h2>'+modes+'<div class="shots">Загрузка…</div></div></section>';
 }
 function menu(open){
   toggle.setAttribute('aria-expanded',open);
