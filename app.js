@@ -238,7 +238,7 @@ function mountReel(box,items){
    el.tabIndex=offset? -1:0;
    el.setAttribute('aria-hidden',!!offset);
   });
-  alignCaption();
+
   box.querySelector('.workText').innerHTML='<h3>'+esc(item.title)+'</h3>'+credit(item);
   box.querySelector('output').textContent=String(index+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
   play.setAttribute('aria-label',paused?'Включить автопрокрутку':'Приостановить автопрокрутку');
@@ -296,16 +296,7 @@ function mountReel(box,items){
   e.preventDefault();
   if(performance.now()-last>550){step(Math.sign(delta));last=performance.now()}
  };
- function alignCaption(){
-   const img=film.querySelector('[data-offset="0"] img');
-   if(!img?.naturalWidth)return;
-   const width=Math.min(img.clientWidth,img.clientHeight*img.naturalWidth/img.naturalHeight);
-   box.style.setProperty('--photoInset',Math.max(0,(box.clientWidth-width)/2)+'px');
- }
- const sizeObserver=new ResizeObserver(alignCaption);
- sizeObserver.observe(film);
- film.addEventListener('load',alignCaption,true);
- reel={step,stop:()=>{clearTimeout(timer);sizeObserver.disconnect()}};
+ reel={step,stop:()=>clearTimeout(timer)};
 
  paint();
 }
@@ -338,8 +329,9 @@ function renderMoments(box,stories){
 }
 
 function album(history){
- const grid=!history&&location.hash!=='#gallery/carousel';
- const modes=history?'':'<div class="galleryModes" role="group" aria-label="Вид галереи"><a href="#gallery/carousel" aria-current="'+(!grid)+'"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 1h12v14H4zM1 4v8M19 4v8"/></svg>Карусель</a><a href="#gallery" aria-current="'+grid+'"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 1h6v5H2zM12 1h6v5h-6zM2 10h6v5H2zM12 10h6v5h-6z"/></svg>Сетка</a></div>';
+ const base=location.hash.replace(/\/grid$/,'');
+ const grid=history?location.hash!==base:location.hash!=='#gallery/carousel';
+ const modes='<div class="galleryModes" role="group" aria-label="Вид галереи"><a href="'+(history?esc(base):'#gallery/carousel')+'" aria-current="'+(!grid)+'"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 1h12v14H4zM1 4v8M19 4v8"/></svg>Карусель</a><a href="'+(history?esc(base)+'/grid':'#gallery')+'" aria-current="'+grid+'"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 1h6v5H2zM12 1h6v5h-6zM2 10h6v5H2zM12 10h6v5h-6z"/></svg>Сетка</a></div>';
  const key=history?'chronicles':'gallery';
  const token=++request;
  pictures=[];
@@ -352,7 +344,7 @@ function album(history){
    if(history){
      const events=rows.filter(validPhoto);
      if(!location.hash.startsWith('#chronicles/'))return folders(box,events);
-     const event=events.find(e=>eventPath(e.title)===location.hash);
+     const event=events.find(e=>eventPath(e.title)===base);
      const heading=box.previousElementSibling;
      heading.previousElementSibling.innerHTML='<a href="#chronicles">← '+esc(ui.back)+'</a>';
      heading.textContent=event?.title||'Альбом не найден';
@@ -361,13 +353,21 @@ function album(history){
      rows=event?.works||[];
    }
    pictures=rows.filter(validPhoto);
+   if(history&&pictures.length){
+     box.closest('.album').classList.add('exhibition');
+     const title=document.createElement('div');
+     title.className='albumTitle';
+     box.before(title);
+     title.append(box.parentElement.querySelector('h2'),box.parentElement.querySelector('.summary'));
+     box.insertAdjacentHTML('beforebegin',modes);
+   }
    if(!grid&&pictures.length)return mountReel(box,pictures);
    box.innerHTML=pictures.map((row,i)=>{
      const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
      return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
    }).join('')||(history?'':'<p>Публикаций пока нет.</p>');
  }).catch(()=>{if(token===request&&$('.shots'))$('.shots').textContent='Не удалось загрузить публикации. Обновите страницу.'});
- return '<section class="screen album'+(history?'':' exhibition')+'"><div><span class="label">'+esc(site.label)+'</span><h2>'+esc(history?ui.chroniclesTitle:ui.galleryTitle)+'</h2>'+modes+'<div class="shots">Загрузка…</div></div></section>';
+ return '<section class="screen album'+(history?'':' exhibition')+'"><div><span class="label">'+esc(site.label)+'</span><h2>'+esc(history?ui.chroniclesTitle:ui.galleryTitle)+'</h2>'+(history?'':modes)+'<div class="shots">Загрузка…</div></div></section>';
 }
 function menu(open){
   toggle.setAttribute('aria-expanded',open);
