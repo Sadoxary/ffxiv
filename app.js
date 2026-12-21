@@ -474,14 +474,19 @@ function viewer(i){
     zoomBy(Math.exp(-e.deltaY*unit*.0025),e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2);
   },{passive:false});
   const pointers=new Map();
+  let press=null,lastTap=null;
+  const distanceBetween=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
   area.onpointerdown=e=>{
     if(e.button!==0||pointers.size>=2)return;
+    press=pointers.size===0?e:null;
+    if(!press)lastTap=null;
     area.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
   };
   area.onpointermove=e=>{
     const prev=pointers.get(e.pointerId);
     if(!prev)return;
+    if(press&&distanceBetween(press,e)>10)press=lastTap=null;
     const dx=e.clientX-prev.clientX,dy=e.clientY-prev.clientY;
     pointers.set(e.pointerId,e);
     if(pointers.size===1){
@@ -496,7 +501,21 @@ function viewer(i){
       (prev.clientX+other.clientX-rect.width)/2-rect.left,
       (prev.clientY+other.clientY-rect.height)/2-rect.top,dx/2,dy/2);
   };
-  area.onpointerup=area.onpointercancel=area.onlostpointercapture=e=>pointers.delete(e.pointerId);
+  area.onpointerup=e=>{
+    if(!pointers.delete(e.pointerId))return;
+    if(press&&e.timeStamp-press.timeStamp<350&&distanceBetween(press,e)<=10){
+      if(lastTap&&lastTap.pointerType===e.pointerType&&e.timeStamp-lastTap.timeStamp<400&&distanceBetween(lastTap,e)<28){
+        zoom=1;
+        x=y=0;
+        paint();
+        lastTap=null;
+      }else lastTap=e;
+    }else lastTap=null;
+    press=null;
+  };
+  area.onpointercancel=area.onlostpointercapture=e=>{
+    if(pointers.delete(e.pointerId))press=lastTap=null;
+  };
   img.onload=paint;
   minus.disabled=true;
   const observer=new ResizeObserver(paint);
