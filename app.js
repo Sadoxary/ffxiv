@@ -444,31 +444,59 @@ function viewer(i){
     <div class="zoomTools"><button aria-label="Уменьшить" data-zoom="-1"></button><button aria-label="Увеличить" data-zoom="1"></button></div>`);
   const area=content.querySelector('.zoomStage'),img=area.firstChild;
   const [minus,plus]=content.querySelectorAll('[data-zoom]');
-  let level=0,x=0,y=0,drag=null;
+  let zoom=1,x=0,y=0;
   function paint(){
     if(!img.naturalWidth)return;
     const w=area.clientWidth,h=area.clientHeight;
-    const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight)*1.5**level;
+    const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight)*zoom;
     const bound=(v,max)=>Math.max(-max,Math.min(max,v));
     x=bound(x,Math.max(0,(img.naturalWidth*scale-w)/2));
     y=bound(y,Math.max(0,(img.naturalHeight*scale-h)/2));
-    img.style.transform='translate('+x+'px,'+y+'px) scale('+1.5**level+')';
-    area.classList.toggle('magnified',level>0);
-    minus.disabled=level===0;
-    plus.disabled=level===4;
+    img.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+    area.classList.toggle('magnified',zoom>1);
+    minus.disabled=zoom===1;
+    plus.disabled=zoom===1.5**4;
   }
-  minus.onclick=()=>{level--;x/=1.5;y/=1.5;paint()};
-  plus.onclick=()=>{level++;x*=1.5;y*=1.5;paint()};
+  function zoomBy(factor,cx=0,cy=0,dx=0,dy=0){
+    const next=Math.max(1,Math.min(1.5**4,zoom*factor));
+    const ratio=next/zoom;
+    x=cx+(x-cx)*ratio+dx;
+    y=cy+(y-cy)*ratio+dy;
+    zoom=next;
+    paint();
+  }
+  minus.onclick=()=>zoomBy(1/1.5);
+  plus.onclick=()=>zoomBy(1.5);
+  area.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const rect=area.getBoundingClientRect();
+    const unit=e.deltaMode===1?16:e.deltaMode===2?rect.height:1;
+    zoomBy(Math.exp(-e.deltaY*unit*.0025),e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2);
+  },{passive:false});
+  const pointers=new Map();
   area.onpointerdown=e=>{
-    if(!level||!e.isPrimary||e.button!==0)return;
+    if(e.button!==0||pointers.size>=2)return;
     area.setPointerCapture(e.pointerId);
-    drag=[e.clientX-x,e.clientY-y];
+    pointers.set(e.pointerId,e);
   };
   area.onpointermove=e=>{
-    if(!drag||!area.hasPointerCapture(e.pointerId))return;
-    x=e.clientX-drag[0];y=e.clientY-drag[1];paint();
+    const prev=pointers.get(e.pointerId);
+    if(!prev)return;
+    const dx=e.clientX-prev.clientX,dy=e.clientY-prev.clientY;
+    pointers.set(e.pointerId,e);
+    if(pointers.size===1){
+      if(zoom>1){x+=dx;y+=dy;paint()}
+      return;
+    }
+    const other=[...pointers.values()].find(p=>p.pointerId!==e.pointerId);
+    const distance=p=>Math.max(1,Math.hypot(p.clientX-other.clientX,p.clientY-other.clientY));
+    const rect=area.getBoundingClientRect();
+    // Keep the image point under the midpoint as both fingers move.
+    zoomBy(distance(e)/distance(prev),
+      (prev.clientX+other.clientX-rect.width)/2-rect.left,
+      (prev.clientY+other.clientY-rect.height)/2-rect.top,dx/2,dy/2);
   };
-  area.onlostpointercapture=()=>drag=null;
+  area.onpointerup=area.onpointercancel=area.onlostpointercapture=e=>pointers.delete(e.pointerId);
   img.onload=paint;
   minus.disabled=true;
   const observer=new ResizeObserver(paint);
