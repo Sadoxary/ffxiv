@@ -219,6 +219,10 @@ function mountReel(box,items){
   el.className='work';
   el.innerHTML='<img draggable="false" alt="" src="'+esc(item.image)+'">';
   el.setAttribute('aria-label',item.title);
+  const img=el.firstElementChild;
+  const fit=()=>img.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight);
+  if(img.naturalWidth)fit();
+  else img.onload=fit;
   return el;
  }
  for(let i=n>1?-2:0;i<=(n>1?2:0);i++)film.append(card(i));
@@ -284,7 +288,12 @@ function mountReel(box,items){
   const button=e.target.closest('.work');
   if(!button||busy||dragged&&e.detail)return;
   const offset=+button.dataset.offset;
-  if(offset)step(Math.sign(offset));else viewer(index);
+  if(offset)return step(Math.sign(offset));
+  if(e.detail){
+    const r=button.firstElementChild.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom)return;
+  }
+  viewer(index);
  };
  let last=-Infinity;
  box.onwheel=e=>{

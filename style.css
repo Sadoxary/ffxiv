@@ -548,10 +548,10 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .exhibition .description{margin:0;line-height:1.45;color:#d9e3ef}
 .railWindow{overflow:hidden;touch-action:pan-y pinch-zoom}
 .film{display:flex;width:500%;margin-left:-200%;height:var(--frame)}
-.work{border:0;background:transparent;position:relative;flex:0 0 20%;padding:0 1.5%;height:100%;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s;user-select:none;overflow:hidden}
-.work img{display:block;width:100%;height:100%;object-fit:contain;position:relative;pointer-events:none}
+.work{container-type:size;cursor:default;border:0;background:transparent;position:relative;flex:0 0 20%;padding:0 1.5%;height:100%;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s;user-select:none;overflow:hidden}
+.work img{display:block;margin:auto;width:min(100%,calc(100cqh * var(--ratio,1)));height:auto;max-height:100%;object-fit:contain;cursor:zoom-in}
 
-.work[data-offset="0"]:not(.leaving),.work.entering{opacity:1;transform:none;cursor:zoom-in}
+.work[data-offset="0"]:not(.leaving),.work.entering{opacity:1;transform:none}
 .work:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 .work:only-child{margin:auto;opacity:1}
 .workBar,.reelNav{display:flex;align-items:center;gap:14px}
