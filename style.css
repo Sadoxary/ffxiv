@@ -474,8 +474,8 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 
 .about>.tabs{position:absolute;z-index:3;top:var(--head);left:0;width:100%;margin:0;display:flex;justify-content:center;gap:0;padding:0;background:linear-gradient(90deg,transparent,#061327eb 30%,#061327eb 70%,transparent);border-bottom:1px solid #dfbf8430}
 .about>.tabs button{position:relative;font:600 19px var(--title);color:#ede8df;padding:14px clamp(14px,1.7vw,34px);border:0;transition:color .2s}
-.about>.tabs button:is(:hover,[aria-pressed=true]){color:var(--gold);background:linear-gradient(transparent,#f4c67918)}
-.about>.tabs button:is(:hover,[aria-pressed=true]):before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#e6bc76 22% 78%,transparent);pointer-events:none}
+.about>.tabs button:is(:hover,[aria-pressed=true]){color:var(--gold);background:transparent}
+.about>.tabs button:is(:hover,[aria-pressed=true]):before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#e6bc76 22% 78%,transparent);filter:drop-shadow(0 0 3px #f4bf7180);pointer-events:none}
 .about>.tabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:-3px;left:calc(50% - 3px);width:6px;height:6px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 10px #ffc572}
 @media(min-width:981px) and (min-aspect-ratio:6/5){.screen.about{padding-top:calc(var(--head) + 82px)}}
 @media(max-width:980px),(max-aspect-ratio:6/5){
@@ -593,10 +593,10 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .about>.tabs button[aria-pressed=true]:after,nav a[aria-current]:after{display:none}
 .projectBar [aria-selected=true]:after,
 body.flyDown nav a[aria-current]:after{position:absolute;content:"✦";display:grid!important;place-items:center;transform:none;width:20px;height:20px;bottom:-10px;left:calc(50% - 10px);background:none;box-shadow:none;font:20px/1 Georgia,serif;color:#ffe1a3;text-shadow:0 0 5px #f4ba61,0 0 12px #80a8ff,0 0 19px #577fff}
-body.flyDown .about>.tabs button[aria-pressed=true]{background:linear-gradient(transparent,#759bff24);box-shadow:none}
+body.flyDown .about>.tabs button[aria-pressed=true]{box-shadow:none}
 body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#98b9ff 22% 78%,transparent);filter:drop-shadow(0 0 3px #91b6ff);pointer-events:none}
 #bird{position:absolute;top:0;left:0;pointer-events:none;z-index:20;width:56px;height:20px;visibility:hidden;filter:drop-shadow(0 1px 2px #02061b) drop-shadow(0 0 4px #799bff88)}
-#bird svg{width:100%;height:100%;overflow:visible;transform-origin:74% 50%}#wing{transform-origin:150px 36px}
+#bird svg{mask-image:linear-gradient(90deg,transparent,#000 36%);width:100%;height:100%;overflow:visible;transform-origin:74% 50%}#wing{transform-origin:150px 36px}
 @media(max-width:980px){#bird{width:44px;height:16px}}
 @media(max-width:800px){body:has(nav.open) #bird{display:none}}
 
