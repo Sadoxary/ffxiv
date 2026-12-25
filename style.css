@@ -593,7 +593,7 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .projectBar [aria-selected=true]:after,
 body.flyDown nav a[aria-current]:after{position:absolute;content:"✦";display:grid!important;place-items:center;transform:none;width:20px;height:20px;bottom:-10px;left:calc(50% - 10px);background:none;box-shadow:none;font:20px/1 Georgia,serif;color:#ffe1a3;text-shadow:0 0 5px #f4ba61,0 0 12px #80a8ff,0 0 19px #577fff}
 body.flyDown .about>.tabs button[aria-pressed=true]{background:linear-gradient(transparent,#759bff24);box-shadow:none}
-body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:absolute;inset:auto 0 0;height:1px;background:#98b9ff;filter:drop-shadow(0 0 3px #91b6ff);pointer-events:none}
+body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#98b9ff 22% 78%,transparent);filter:drop-shadow(0 0 3px #91b6ff);pointer-events:none}
 #bird{position:absolute;top:0;left:0;pointer-events:none;z-index:20;width:56px;height:20px;visibility:hidden;filter:drop-shadow(0 1px 2px #02061b) drop-shadow(0 0 4px #799bff88)}
 #bird svg{width:100%;height:100%;overflow:visible;transform-origin:74% 50%}#wing{transform-origin:150px 36px}
 @media(max-width:980px){#bird{width:44px;height:16px}}
