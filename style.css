@@ -474,7 +474,8 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 
 .about>.tabs{position:absolute;z-index:3;top:var(--head);left:0;width:100%;margin:0;display:flex;justify-content:center;gap:0;padding:0;background:linear-gradient(90deg,transparent,#061327eb 30%,#061327eb 70%,transparent);border-bottom:1px solid #dfbf8430}
 .about>.tabs button{position:relative;font:600 19px var(--title);color:#ede8df;padding:14px clamp(14px,1.7vw,34px);border:0;transition:color .2s}
-.about>.tabs button:is(:hover,[aria-pressed=true]){color:var(--gold);background:linear-gradient(transparent,#f4c67918);box-shadow:inset 0 -1px #e6bc76}
+.about>.tabs button:is(:hover,[aria-pressed=true]){color:var(--gold);background:linear-gradient(transparent,#f4c67918)}
+.about>.tabs button:is(:hover,[aria-pressed=true]):before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#e6bc76 22% 78%,transparent);pointer-events:none}
 .about>.tabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:-3px;left:calc(50% - 3px);width:6px;height:6px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 10px #ffc572}
 @media(min-width:981px) and (min-aspect-ratio:6/5){.screen.about{padding-top:calc(var(--head) + 82px)}}
 @media(max-width:980px),(max-aspect-ratio:6/5){
