@@ -45,7 +45,7 @@ function about(key){
   if(row.kind==="jobs")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=cms2" title="Профессии FFXIV"></iframe></section>`;
   const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
   const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
-  return `<section class="screen inner about${activities?" projects activities":row.projects?" projects":""}">${back(4,panels?.[0]?.image||row.image)}${tabs}
+  return `<section class="screen inner about${key==="about"?" gamePage":""}${activities?" projects activities":row.projects?" projects":""}">${back(4,panels?.[0]?.image||row.image)}${tabs}
     <div class="copy">
       <span class="label">${esc(key==="about"?site.gameLabel:site.label)}</span>
       
@@ -68,7 +68,7 @@ function faq(tabs){
    }
    return [escapeText(row.question),body];
  });
- return '<section class="screen inner questions about">' +tabs+back(5,ui.faqImage)+'<div><span class="label">'+esc(site.label)+'</span><h2>'+esc(ui.faqTitle)+'</h2>'+items.map(([q,r])=>'<details name="faq"><summary>'+q+'</summary><p>'+r+'</p></details>').join('')+'</div></section>';
+ return '<section class="screen inner questions about gamePage">' +tabs+back(5,ui.faqImage)+'<div><span class="label">'+esc(site.label)+'</span><h2>'+esc(ui.faqTitle)+'</h2>'+items.map(([q,r])=>'<details name="faq"><summary>'+q+'</summary><p>'+r+'</p></details>').join('')+'</div></section>';
 }
 const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let community={},events=[],site={},ui={},projectsPage={},creatorPage={};

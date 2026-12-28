@@ -717,11 +717,11 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 }
 
 /* Community projects */
-.screen.projects:not(.activities){padding-top:calc(var(--head) + 82px);padding-bottom:30px}
-.projects:not(.activities) .copy :is(.label,h2){display:none}
-.projects:not(.activities) .projectBar{margin:0 0 24px;gap:clamp(16px,3vw,48px);background:none;border:0}
-.projects:not(.activities) .projectBar button{font-size:clamp(18px,2.4vw,36px);padding:10px 0 14px;flex:none;flex-direction:row;background:none;box-shadow:none}
-.projects:not(.activities) .projectBar button[aria-selected=true]{background:linear-gradient(90deg,transparent,#ffe0a2,transparent) center bottom/100% 2px no-repeat}
+.screen.projects{padding-top:calc(var(--head) + 82px);padding-bottom:30px}
+.projects .copy :is(.label,h2){display:none}
+.projects .projectBar{margin:0 0 24px;gap:clamp(16px,3vw,48px);background:none;border:0}
+.projects .projectBar button{font-size:clamp(18px,2.4vw,36px);padding:10px 0 14px;flex:none;flex-direction:row;background:none;box-shadow:none}
+.projects .projectBar button[aria-selected=true]{background:linear-gradient(90deg,transparent,#ffe0a2,transparent) center bottom/100% 2px no-repeat}
 .projects:has(.lore):has([role=tabpanel]:not([hidden]) .lore) .shade{background:linear-gradient(90deg,#04112752,transparent 58%)}
 .trailer{display:block;position:relative;max-width:560px;aspect-ratio:16/9}
 .trailer img{width:100%;height:100%;object-fit:cover}
@@ -741,7 +741,7 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 .loreCover img{display:block;width:100%;height:clamp(215px,33svh,410px);object-fit:cover}
 .about .copy .lore p{color:#f5eee2;text-shadow:0 1px 4px #041128;max-width:85ch;line-height:1.55;margin:20px 0 0;font-size:clamp(16px,1.22vw,20px)}
 @media(max-width:850px){
- .screen.projects:not(.activities){padding-top:calc(var(--head) + 126px)}
+ .screen.projects{padding-top:calc(var(--head) + 126px)}
  .projects:not(.activities) .projectBar{justify-content:space-between;gap:4px;padding-inline:9px;background:#07162bd9}
  .projects:not(.activities) .projectBar svg,.loreList{display:none}
  .lore{display:block;width:100%}
@@ -752,3 +752,20 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 }
 
 .projects:has([role=tabpanel]:not([hidden]) .lore) .backdrop{height:100%;object-position:55% top}
+
+/* Об игре */
+.gamePage .label,.activities .copy h2{display:none}
+.gamePage:not(.activities) h2{font-size:clamp(35px,3.8vw,66px);text-wrap:balance}
+.questions details{background:linear-gradient(90deg,#08182ca6,#08182c52)}
+.projects.activities [role=tabpanel] h3{font-size:clamp(32px,3.45vw,60px);line-height:1.08;text-wrap:balance;margin:0 0 24px;color:#fff4db}
+.projects.activities [role=tabpanel] p{max-width:52ch;font-size:clamp(16px,1.18vw,20px)}
+@media(min-width:960px){
+ .projects.activities .copy{width:89vw;max-width:none}
+ .projects.activities .projectBar button{font-size:clamp(21px,2vw,32px)}
+ .activities [role=tabpanel]{margin-top:clamp(45px,9vh,115px)}
+}
+@media(max-width:959px){
+ .projects.activities .projectBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#06132988}
+ .projects.activities .projectBar button{justify-content:center;min-height:48px;font-size:clamp(15px,4.4vw,20px);gap:5px}
+ .screen.projects.activities{padding-top:calc(var(--head) + 126px)}
+}
