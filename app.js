@@ -125,6 +125,59 @@ const activityIcons=[
  'M5 18C7 8 9 3 21 3c-1 9-5 14-16 15Zm-3 4L16 8m-6 6 6-1',
  'M2 11l10-9 10 9M5 9v12h14V9M12 17l-3-3a2 2 0 0 1 3-3 2 2 0 0 1 3 3Z'
 ];
+function mountArticles(panel,rows){
+ const list=panel.querySelector('.loreList'),select=panel.querySelector('select');
+ const card=panel.querySelector('article');
+ const title=card.querySelector('h3'),body=card.querySelector('p'),cover=card.querySelector('button');
+ function choose(n){
+  const row=rows[n],url=safeLink(row.href);
+  select.selectedIndex=n;
+  Array.from(list.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(n===k)));
+  title.innerHTML=url?'<a href="'+url+'" '+external+'>'+esc(row.title)+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14"/></svg></a>':esc(row.title);
+  body.textContent=row.body||'';
+  cover.hidden=!mediaURL(row.image);
+  if(!cover.hidden){
+   cover.setAttribute('aria-label','Открыть на весь экран · '+row.title);
+   const img=cover.querySelector('img');
+   img.style.objectPosition=row.portrait?'center top':'center';
+   img.src=row.image;
+   cover.onclick=()=>{pictures=[row];viewer(0)};
+  }
+ }
+ rows.forEach((row,n)=>{
+  const button=document.createElement('button');
+  button.textContent=row.label||row.title;
+  button.onclick=()=>choose(n);
+  list.append(button);
+  select.add(new Option(button.textContent));
+ });
+ select.onchange=()=>choose(select.selectedIndex);
+ choose(0);
+ // Reserve the tallest title and description at the current column width.
+ function measure(){
+  if(!card.offsetWidth)return;
+  for(const [el,key] of [[title,'title'],[body,'body']]){
+   const probe=el.cloneNode(false);
+   probe.style.cssText='position:absolute;visibility:hidden;min-height:0;top:0;left:0;width:'+el.offsetWidth+'px';
+   const samples=rows.map(row=>{
+    const sample=probe.cloneNode(false);
+    sample.textContent=row[key]||'';
+    card.append(sample);
+    return sample;
+   });
+   el.style.minHeight=Math.max(...samples.map(s=>s.offsetHeight))+'px';
+   samples.forEach(s=>s.remove());
+  }
+ }
+ const observer=new ResizeObserver(measure);
+ observer.observe(card);
+ document.fonts.ready.then(measure);
+}
+
+function trailer(row){
+ const id=String(row.video||'').match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})(?:[?&#]|$)/);
+ return id?'<a class="trailer" href="'+safeLink(row.video)+'" '+external+'><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id[1]+'/hqdefault.jpg"><span>▶ '+esc(row.label||'YouTube')+'</span></a>':'';
+}
 function panelList(rows,activities){
  const items=rows.map((row,i)=>{
   const icon=activities?activityIcons[i%4]:motifs[['Лор','Озвучка','Русификатор'].indexOf(row.tab)]||motifs[0];
@@ -132,7 +185,9 @@ function panelList(rows,activities){
  });
  const panels=rows.map((row,i)=>{
   const url=safeLink(row.href);
-  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}><h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${entries(row.entries)}${activities&&!url?"":`<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div>`}</div>`;
+  const articles=!activities&&row.articles?.length;
+  const video=!activities&&trailer(row);
+  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}>${articles?'<div class="lore"><div class="loreList"></div><select aria-label="Статья"></select><article aria-live="polite"><h3></h3><button class="loreCover"><img alt=""></button><p></p></article></div>':`<h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${video||""}${entries(row.entries)}${(activities||video)&&!url?"":`<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div>`}`}</div>`;
  });
  return '<div class="projectBar" role="tablist" aria-label="'+(activities?"Активности":"Проекты UNITE")+'">'+items.join('')+'</div>'+panels.join('');
 }
@@ -436,6 +491,10 @@ function render(){
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
   stage.innerHTML=[home,about,about,()=>album(true),()=>album(false)][page](routes[page]);
+  stage.querySelectorAll('.projectBar button').forEach((button,i)=>{
+    const panel=$('#panel-'+i+' .lore');
+    if(panel)mountArticles(panel,community.projects[i].articles);
+  });
   const bg=mediaURL(page===3?ui.chroniclesImage:ui.galleryImage);
   if(bg&&$('.album'))$('.album').style.background='linear-gradient(#061126bc,#061126ee),'+cssImage(bg)+' center/cover fixed';
   if(selected)selectPanel(selected);

@@ -5,16 +5,138 @@
     {
       "tab": "Лор",
       "title": "Истории Эорзеи",
-      "image": "/ffxiv/media/unite-4.webp",
-      "first": "В лорных статьях участники UNITE разбирают историю мира Final Fantasy XIV, его героев и события.",
-      "second": "Статьи сообщества можно найти в нашем Discord."
+      "image": "/ffxiv/media/lore-night.webp",
+      "articles": [
+        {
+          "title": "География Final Fantasy XIV",
+          "label": "География мира",
+          "body": "Где заканчивается Эорзея и начинается Ильсабард? Проследим путь от Альденарда до дальних берегов Турала и разберёмся, почему Хайделин называют звездой.",
+          "image": "/ffxiv/media/lore-0.webp",
+          "href": "https://vk.ru/@ffxivunite-geografiya-final-fantasy-xiv",
+          "portrait": false
+        },
+        {
+          "title": "Эфир как основа жизни и мироустройства Final Fantasy XIV",
+          "label": "Основы эфирологии",
+          "body": "Что общего у кристалла телепортации и заклинания мага? Разбираемся, как связаны материальный и эфирный миры и какую роль играют шесть элементов.",
+          "image": "/ffxiv/media/lore-1.webp",
+          "href": "https://vk.ru/@ffxivunite-basic-aetherology",
+          "portrait": false
+        },
+        {
+          "title": "Хьюры – самая многочисленная раса Эорзеи",
+          "label": "Хьюры",
+          "body": "Как хьюры расселились по Эорзее? Проследим их историю в Гир Абании, портовой Лимсе Ломинсе и городах за пределами Альденарда.",
+          "image": "/ffxiv/media/lore-2.webp",
+          "href": "https://vk.ru/@ffxivunite-hury-samaya-mnogochislennaya-rasa-eorzei",
+          "portrait": true
+        },
+        {
+          "title": "Элезен — серые кардиналы Эорзеи",
+          "label": "Элезен",
+          "body": "Лесные и Сумеречные элезен выбрали разные места для жизни. Что объединяет два клана и как их традиции отражаются в культуре Эорзеи?",
+          "image": "/ffxiv/media/lore-3.webp",
+          "href": "https://vk.ru/@ffxivunite-elezen-serye-kardinaly-eorzei",
+          "portrait": true
+        },
+        {
+          "title": "Мико’те. Семья и традиции прежде всего",
+          "label": "Мико’те",
+          "body": "Что имя Мико’те может рассказать о семье? Разбираемся в охотничьих традициях и правилах выбора имён у Искателей Солнца и Хранителей Луны.",
+          "image": "/ffxiv/media/lore-4.webp",
+          "href": "https://vk.ru/@ffxivunite-mikote-semya-i-tradicii-prezhde-vsego",
+          "portrait": true
+        },
+        {
+          "title": "Лалафелли. Маленькие детки – большие бедки?",
+          "label": "Лалафелли",
+          "body": "Чем Жители Равнин отличаются от Жителей Дюн? Знакомимся с историей двух кланов и вспоминаем знаменитых лалафеллей, среди которых султанша Нанамо Уль Намо.",
+          "image": "/ffxiv/media/lore-5.webp",
+          "href": "https://vk.ru/@ffxivunite-lalafelli-malenkie-detki-bolshie-bedki",
+          "portrait": true
+        },
+        {
+          "title": "Рогадины. Могучие снаружи, сложные внутри",
+          "label": "Рогадины",
+          "body": "Откуда пришли Морские Волки и Адские Стражи? Начнём путешествие в Северной Пустоши, а затем заглянем в словарь рогадинов.",
+          "image": "/ffxiv/media/lore-6.webp",
+          "href": "https://vk.ru/@ffxivunite-rogadiny-moguchie-snaruzhi-glubokie-vnutri",
+          "portrait": true
+        },
+        {
+          "title": "За Бозжу, за хротгаров… За Сопротивление!",
+          "label": "Бозжа и хротгары",
+          "body": "Как возникло королевство Бозжа и какую роль в его истории сыграли Клинки Гуннхильд? Проследим путь хротгаров от основания королевства до борьбы за свободу.",
+          "image": "/ffxiv/media/lore-7.webp",
+          "href": "https://vk.ru/@ffxivunite-za-bozzhu-za-hrotgarov-za-soprotivlenie",
+          "portrait": false
+        },
+        {
+          "title": "Ау Ра — дети Солнца и Луны",
+          "label": "Ау Ра",
+          "body": "Путешествие в Азимскую степь начинается с мифа о сотворении мира. Узнаем, как живут Ксела и Раен и по каким правилам в каждом клане выбирают имена.",
+          "image": "/ffxiv/media/lore-8.webp",
+          "href": "https://vk.ru/@ffxivunite-au-ra",
+          "portrait": true
+        },
+        {
+          "title": "История Уль’ды",
+          "label": "История Уль’ды",
+          "body": "От падения Белах’дии до возвышения Синдиката. Как торговцы обрели власть в городе султанов?",
+          "image": "/ffxiv/media/lore-9.webp",
+          "href": "https://vk.ru/@ffxivunite-istoriya-uldy",
+          "portrait": false
+        },
+        {
+          "title": "«За Прибыль и Процветание Нации»!",
+          "label": "«За Прибыль и Процветание Нации»!",
+          "body": "Чем живёт Уль’да сегодня? От гильдий и уличной еды до политики при дворе Нанамо.",
+          "image": "/ffxiv/media/lore-10.webp",
+          "href": "https://vk.ru/@ffxivunite-za-pribyl-i-procvetanie-nacii",
+          "portrait": false
+        },
+        {
+          "title": "История Гридании",
+          "label": "История Гридании",
+          "body": "Как хьюры и элезен вышли из подземной Гельморры и основали город в лесу.",
+          "image": "/ffxiv/media/lore-11.webp",
+          "href": "https://vk.ru/@ffxivunite-istoriya-gridanii",
+          "portrait": false
+        },
+        {
+          "title": "«Воля Древа будет исполнена»",
+          "label": "«Воля Древа будет исполнена»",
+          "body": "Чей голос важнее в Гридании — людей или элементалей? О Слышащих и Кан-Э-Сенне.",
+          "image": "/ffxiv/media/lore-12.webp",
+          "href": "https://vk.ru/@ffxivunite-volya-dreva-budet-ispolnena",
+          "portrait": false
+        },
+        {
+          "title": "История Лимсы Ломинсы",
+          "label": "История Лимсы Ломинсы",
+          "body": "Как пиратская гавань стала городом, где морской разбой оказался вне закона.",
+          "image": "/ffxiv/media/lore-13.webp",
+          "href": "https://vk.ru/@ffxivunite-istoriya-limsy-lominsy",
+          "portrait": false
+        },
+        {
+          "title": "«Покуда море не поглотит нас»",
+          "label": "«Покуда море не поглотит нас»",
+          "body": "Кто охраняет порт и как адмирал Мерлвиб ладит с пиратскими фракциями?",
+          "image": "/ffxiv/media/lore-14.webp",
+          "href": "https://vk.ru/@ffxivunite-pokuda-more-ne-poglotit-nas",
+          "portrait": false
+        }
+      ]
     },
     {
       "tab": "Озвучка",
       "title": "Трейлеры на русском",
       "image": "/ffxiv/media/voiceover-20260619.webp",
-      "first": "Команда UNITE озвучила трейлер Endwalker на русском языке.",
-      "second": "Следующий проект — трейлер Evercold. Русскую озвучку планируем выпустить в январе 2027 года."
+      "first": "По заказу UNITE студия DOBROVOICE выпустила русскую озвучку трейлера Final Fantasy XIV Endwalker.",
+      "second": "Следующий проект — трейлер Evercold. Русскую озвучку планируем выпустить в январе 2027 года.",
+      "video": "https://www.youtube.com/watch?v=UdM87ZnI26w",
+      "label": "Смотреть на YouTube"
     },
     {
       "tab": "Русификатор",

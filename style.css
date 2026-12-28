@@ -715,3 +715,40 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 @media(max-width:760px){
  .exhibition .workBar{flex-direction:column-reverse;gap:8px;align-items:center}
 }
+
+/* Community projects */
+.screen.projects:not(.activities){padding-top:calc(var(--head) + 82px);padding-bottom:30px}
+.projects:not(.activities) .copy :is(.label,h2){display:none}
+.projects:not(.activities) .projectBar{margin:0 0 24px;gap:clamp(16px,3vw,48px);background:none;border:0}
+.projects:not(.activities) .projectBar button{font-size:clamp(18px,2.4vw,36px);padding:10px 0 14px;flex:none;flex-direction:row;background:none;box-shadow:none}
+.projects:not(.activities) .projectBar button[aria-selected=true]{background:linear-gradient(90deg,transparent,#ffe0a2,transparent) center bottom/100% 2px no-repeat}
+.projects:has(.lore):has([role=tabpanel]:not([hidden]) .lore) .shade{background:linear-gradient(90deg,#04112752,transparent 58%)}
+.trailer{display:block;position:relative;max-width:560px;aspect-ratio:16/9}
+.trailer img{width:100%;height:100%;object-fit:cover}
+.trailer span{position:absolute;inset:auto 0 0;padding:16px;background:#051226dc;color:var(--gold)}
+.lore{display:grid;width:89vw;grid-template-columns:clamp(250px,23vw,370px) minmax(0,1fr);--tip:clamp(12px,1.35vw,22px)}
+.lore select{display:none}
+.loreList{position:relative;z-index:2;container-type:size;width:calc(100% + var(--tip));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7bd85aa transparent;direction:rtl;scroll-snap-type:y mandatory}
+.loreList button{display:flex;align-items:center;text-align:left;direction:ltr;width:85%;margin:0 auto 7px 0;padding:5px 18px;min-height:50px;min-height:calc((100cqh + 7px)/max(1,round(down,100cqh / 56px,1)) - 7px);font:600 clamp(16px,1.3vw,20px)/1.08 var(--title);color:#fff8ec;background:linear-gradient(105deg,#07172c99,#10273e70);backdrop-filter:blur(5px);border:1px solid #cddff333;border-radius:6px;scroll-snap-align:start;text-shadow:0 1px 4px #010817;transition:border-color .15s}
+.loreList button:last-child{margin-bottom:0}
+.loreList button:hover{background:linear-gradient(105deg,#18334cac,#19344e85);border-color:#efd19ab0}
+.loreList button[aria-pressed=true]{width:100%;padding-right:calc(18px + var(--tip));background:linear-gradient(115deg,#c59d62,#f6dfac 27%,#e0b978 93%,#ffdfa1);color:#132138;text-shadow:none;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:6px 0 0 6px}
+.lore article{position:relative;min-width:0;min-height:clamp(460px,100svh - 340px,690px);padding:clamp(16px,2vw,32px);border-radius:5px;background:linear-gradient(#2c475fd1,#162c42ad 50%,#08182c70);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #98b3ca55,0 12px 30px #0005}
+.lore h3{display:flex;align-items:center;margin:0 0 16px;padding:9px 48px 9px 16px;font-size:clamp(24px,2.1vw,36px);line-height:1.13;color:#f7e5c7;background:linear-gradient(105deg,#08192bd9,#14263a8f);box-shadow:inset 0 -1px #dbb575aa;position:relative;border-radius:3px}
+.lore h3 a:after{content:"";position:absolute;inset:0}
+.lore h3 svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:21px;fill:none;stroke:#ffdc9b;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.loreCover:not([hidden]){display:block;width:100%;cursor:zoom-in}
+.loreCover img{display:block;width:100%;height:clamp(215px,33svh,410px);object-fit:cover}
+.about .copy .lore p{color:#f5eee2;text-shadow:0 1px 4px #041128;max-width:85ch;line-height:1.55;margin:20px 0 0;font-size:clamp(16px,1.22vw,20px)}
+@media(max-width:850px){
+ .screen.projects:not(.activities){padding-top:calc(var(--head) + 126px)}
+ .projects:not(.activities) .projectBar{justify-content:space-between;gap:4px;padding-inline:9px;background:#07162bd9}
+ .projects:not(.activities) .projectBar svg,.loreList{display:none}
+ .lore{display:block;width:100%}
+ .lore select{display:block;width:100%;min-height:48px;color:#ffdfa9;font:16px "Segoe UI",sans-serif;border:1px solid #d5e1ed88;border-radius:5px;padding:0 42px 0 12px;margin-bottom:12px;appearance:none;background:#10233a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M2 3L9 10L16 3' fill='none' stroke='%23ffda96' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center}
+ .lore article{min-height:0}
+ .lore h3{padding-left:10px;font-size:23px}
+ .loreCover img{height:clamp(160px,54vw,290px)}
+}
+
+.projects:has([role=tabpanel]:not([hidden]) .lore) .backdrop{height:100%;object-position:55% top}

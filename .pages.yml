@@ -162,6 +162,39 @@ content:
       - name: image
         label: Изображение
         type: image
+      - name: articles
+        label: Статьи
+        description: Первая статья открывается по умолчанию. Если список заполнен, он заменяет обычное описание проекта.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Заголовок статьи
+          type: string
+          required: true
+        - name: label
+          label: Короткое название в списке
+          type: string
+        - name: href
+          label: Ссылка на полную статью (https://)
+          type: string
+          required: true
+        - name: image
+          label: Обложка и полноэкранное изображение
+          type: image
+          required: true
+        - name: portrait
+          label: Показывать верх изображения (для портретов)
+          type: boolean
+        - name: body
+          label: Краткое описание
+          type: text
+      - name: video
+        label: Ссылка на трейлер YouTube
+        type: string
       - name: first
         label: Первый абзац
         type: text
