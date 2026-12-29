@@ -283,80 +283,68 @@ function mountMovies(box,row){
  strip.firstChild.click();
 }
 
-function projectHelp(row){
- const sections=row.help.map(group=>{
-  const questions=(group.questions||[]).map(q=>{
-   const url=safeLink(q.href);
-   return '<h4>'+esc(q.title)+'</h4>'+ (q.body?'<p>'+esc(q.body)+'</p>':'')+
-    (url?'<a href="'+url+'" '+external+'>'+esc(q.label||q.href)+' ↗</a>':'');
-  });
-  return '<details '+(group.expanded?'open':'')+'><summary>'+esc(group.title)+'</summary>'+questions.join('')+'</details>';
- });
- show('projectHelp','<h3 id="modal-heading">'+esc(row.helpLabel||'Установка и помощь')+'</h3><div class="helpScroll" tabindex="0">'+sections.join('')+'</div>');
-}
-
 function mountExamples(box,row){
- const examples=row.examples.filter(ex=>ex.images?.some(validPhoto));
- const href=safeLink(row.href);
- box.innerHTML='<div class="primaIntro"><h3>'+esc(row.title)+'</h3>'+
+ const slides=row.slides.filter(validPhoto),href=safeLink(row.href);
+ box.innerHTML='<div class="movieFeature"><div class="voicePlayer primaFrame"><button class="primaZoom"><img alt=""></button></div></div>'+
+  '<div class="movieNotes">'+(row.subtitle?'<small>'+esc(row.subtitle)+'</small>':'')+'<h3>'+esc(row.title)+'</h3>'+
   [row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')+
-  '<div class="primaActions">'+(href?'<a class="gold" href="'+href+'" '+external+'>'+esc(row.label||row.title)+' ↗</a>':'')+
-  (row.help?.length?'<button>'+esc(row.helpLabel||'Установка и помощь')+'</button>':'')+'</div></div>'+
-  '<div class="primaGallery"><div class="primaGrid"></div><div class="primaCaption"></div><div class="primaTabs"></div></div>';
- const help=box.querySelector('.primaActions button');
- if(help)help.onclick=()=>projectHelp(row);
- const [grid,caption,tabs]=box.lastChild.children;
- function select(ex,index){
-  [...tabs.children].forEach((el,k)=>el.setAttribute('aria-pressed',k===index));
-  caption.textContent=ex.body||'';
-  grid.replaceChildren();
-  const images=ex.images.filter(validPhoto);
-  const stack=images.length>1&&images.length<=3;
-  grid.classList.toggle('stack',stack);
-  let current=0;
-  const buttons=images.map((photo,i)=>{
-   const b=document.createElement('button'),img=new Image();
-   img.alt=photo.title;
-   b.title='Открыть на весь экран';
-   b.onclick=()=>{pictures=images;viewer(i)};
-   img.onload=()=>{
-    if(!b.isConnected)return;
-    const all=[...grid.querySelectorAll('img')];
-    if(all.every(el=>el.naturalWidth)){
-     grid.style.setProperty('--scale',1/all.reduce((n,el)=>n+el.naturalHeight/el.naturalWidth,0));
-    }
-   };
-   img.src=photo.image;
-   b.append(img);
-   grid.append(b);
-   return b;
-  });
-  function move(delta){
-   current=(current+delta+images.length)%images.length;
-   buttons.forEach((b,k)=>b.hidden=current!==k);
-  }
-  move(0);
-  grid.style.setProperty('--gaps',((images.length-1)*8+2)+'px');
-  if(images.length>1){
-   for(const dir of [-1,1]){
-    const b=document.createElement('button');
-    b.className='primaArrow';
-    b.textContent=dir<0?'‹':'›';
-    b.setAttribute('aria-label',dir<0?'Предыдущий пример':'Следующий пример');
-    b.onclick=()=>move(dir);
-    grid.append(b);
-   }
-  }
+  '<p class="slideText" aria-live="polite"></p>'+
+  (href?'<a href="'+href+'" '+external+'>'+esc(row.label||row.title)+' ↗</a>':'')+'</div>';
+ const frame=box.querySelector('.primaFrame'),zoom=frame.firstChild,img=zoom.firstChild;
+ const caption=box.querySelector('.slideText'),strip=document.createElement('div');
+ let current=0;
+ function select(index){
+  current=(index+slides.length)%slides.length;
+  const slide=slides[current];
+  img.src=slide.image;
+  img.alt=slide.title;
+  zoom.setAttribute('aria-label','Увеличить — '+slide.title);
+  caption.textContent=slide.body||'';
+  caption.hidden=!slide.body;
+  [...strip.children].forEach((el,k)=>el.setAttribute('aria-pressed',k===current));
+  const thumb=strip.children[current];
+  if(thumb)strip.scrollLeft=thumb.offsetLeft-(strip.clientWidth-thumb.offsetWidth)/2;
  }
- examples.forEach((ex,i)=>{
-  const b=document.createElement('button');
-  b.textContent=ex.title;
-  b.onclick=()=>select(ex,i);
-  tabs.append(b);
- });
- tabs.firstChild?.click();
+ zoom.onclick=()=>{pictures=slides;viewer(current)};
+ if(slides.length>1){
+  strip.className='movieStrip primaStrip';
+  frame.after(strip);
+  slides.forEach((slide,i)=>{
+   const thumb=document.createElement('button');
+   thumb.style.setProperty('--art',cssImage(slide.image));
+   thumb.textContent=slide.title;
+   thumb.onclick=()=>select(i);
+   strip.append(thumb);
+  });
+  for(const dir of [-1,1]){
+   const arrow=document.createElement('button');
+   arrow.className='primaArrow';
+   arrow.textContent=dir<0?'‹':'›';
+   arrow.setAttribute('aria-label',dir<0?'Предыдущий кадр':'Следующий кадр');
+   arrow.onclick=()=>select(current+dir);
+   frame.append(arrow);
+  }
+  let start;
+  zoom.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+  zoom.ontouchend=e=>{
+   if(!start)return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)){
+    if(e.cancelable)e.preventDefault();
+    select(current-Math.sign(dx));
+   }
+  };
+  box.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.stopPropagation();
+    e.preventDefault();
+    select(current+(e.key==='ArrowLeft'?-1:1));
+    if(strip.contains(e.target))strip.children[current].focus({preventScroll:true});
+   }
+  };
+ }
+ select(0);
 }
-
 function trailer(row){
  const id=String(row.video||'').match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})(?:[?&#]|$)/);
  return id?'<a class="trailer" href="'+safeLink(row.video)+'" '+external+'><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id[1]+'/hqdefault.jpg"><span>▶ '+esc(row.label||'YouTube')+'</span></a>':'';
@@ -370,7 +358,7 @@ function panelList(rows,activities){
   const url=safeLink(row.href);
   const articles=!activities&&row.articles?.length;
   const video=!activities&&trailer(row);
-  const layout=!activities&&(row.movies?.length?'movieShow':row.examples?.length?'primaShow':'');
+  const layout=!activities&&(row.movies?.length?'movieShow':row.slides?.some(validPhoto)?'primaShow':'');
   return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}>${articles?'<div class="lore shelf"></div>':layout?'<div class="'+layout+'"></div>':`<h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${video||""}${entries(row.entries)}${(activities||video)&&!url?"":`<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div>`}`}</div>`;
  });
  return '<div class="projectBar" role="tablist" aria-label="'+(activities?"Активности":"Проекты UNITE")+'">'+items.join('')+'</div>'+panels.join('');

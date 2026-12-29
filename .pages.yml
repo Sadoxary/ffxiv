@@ -192,8 +192,12 @@ content:
         - name: label
           label: "Текст ссылки на YouTube"
           type: string
-      - name: examples
-        label: "Русификатор · примеры перевода"
+      - name: subtitle
+        label: Подпись над названием проекта
+        type: string
+      - name: slides
+        label: Русификатор · лента скриншотов
+        description: Первый кадр открывается сразу. При добавлении второго появятся стрелки и миниатюры.
         type: object
         list:
           collapsible:
@@ -201,67 +205,16 @@ content:
             summary: '{title}'
         fields:
         - name: title
-          label: "Вкладка"
+          label: Название кадра
           type: string
+          required: true
+        - name: image
+          label: Скриншот
+          type: image
           required: true
         - name: body
-          label: "Подпись к примерам"
+          label: Подпись к кадру
           type: text
-        - name: images
-          label: "Скриншоты"
-          type: object
-          list:
-            collapsible:
-              collapsed: true
-              summary: '{title}'
-          fields:
-          - name: title
-            label: "Описание изображения"
-            type: string
-            required: true
-          - name: image
-            label: "Скриншот"
-            type: image
-            required: true
-      - name: helpLabel
-        label: "Название ссылки и окна помощи"
-        type: string
-      - name: help
-        label: "Разделы справки"
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{title}'
-        fields:
-        - name: title
-          label: "Название раздела"
-          type: string
-          required: true
-        - name: expanded
-          label: "Открывать сразу"
-          type: boolean
-        - name: questions
-          label: "Вопросы и ответы"
-          type: object
-          list:
-            collapsible:
-              collapsed: true
-              summary: '{title}'
-          fields:
-          - name: title
-            label: "Вопрос"
-            type: string
-            required: true
-          - name: body
-            label: "Ответ"
-            type: text
-          - name: href
-            label: "Ссылка (https://)"
-            type: string
-          - name: label
-            label: "Текст ссылки"
-            type: string
       - name: articles
         label: Статьи
         description: Первая статья открывается по умолчанию. Если список заполнен, он заменяет обычное описание проекта.
