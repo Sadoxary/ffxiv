@@ -255,6 +255,108 @@ function mountArticles(panel,rows){
  observer.observe(books);
  choose(0);
 }
+function mountMovies(box,row){
+ const movies=row.movies.filter(m=>m.title);
+ if(!movies.length)return;
+ box.innerHTML='<div class="movieFeature"><div class="voicePlayer"></div><div class="movieStrip"></div></div><div class="movieNotes"></div>';
+ const [feature,notes]=box.children,[film,strip]=feature.children;
+ function select(movie,index){
+  [...strip.children].forEach((el,k)=>el.setAttribute('aria-pressed',k===index));
+  const id=String(movie.video||'').match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})(?:[?&#]|$)/)?.[1];
+  film.replaceChildren();
+  film.style.backgroundImage=cssImage(mediaURL(movie.image)||mediaURL(row.image));
+  notes.innerHTML=(movie.subtitle?'<small>'+esc(movie.subtitle)+'</small>':'')+'<h3>'+esc(movie.title)+'</h3><p>'+esc(movie.body)+'</p>';
+  if(!id)return;
+  notes.innerHTML+='<a href="'+safeLink(movie.video)+'" '+external+'>'+esc(movie.label||'Смотреть на YouTube')+' ↗</a>';
+  film.innerHTML='<button aria-label="Смотреть трейлер '+esc(movie.title)+'"><svg aria-hidden="true" width="32" height="36" viewBox="0 0 32 36"><path fill="currentColor" d="M4 3Q4 1 6 2L30 17Q32 18 30 19L6 34Q4 35 4 33Z"/></svg></button>';
+  film.firstChild.onclick=()=>{
+   film.innerHTML='<iframe title="'+esc(movie.title)+'" allow="autoplay; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1"></iframe>';
+  };
+ }
+ movies.forEach((m,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=esc(m.title)+(m.status?'<small>'+esc(m.status)+'</small>':'');
+  b.style.setProperty('--art',cssImage(mediaURL(m.image)||mediaURL(row.image)));
+  b.onclick=()=>select(m,i);
+  strip.append(b);
+ });
+ strip.firstChild.click();
+}
+
+function projectHelp(row){
+ const sections=row.help.map(group=>{
+  const questions=(group.questions||[]).map(q=>{
+   const url=safeLink(q.href);
+   return '<h4>'+esc(q.title)+'</h4>'+ (q.body?'<p>'+esc(q.body)+'</p>':'')+
+    (url?'<a href="'+url+'" '+external+'>'+esc(q.label||q.href)+' ↗</a>':'');
+  });
+  return '<details '+(group.expanded?'open':'')+'><summary>'+esc(group.title)+'</summary>'+questions.join('')+'</details>';
+ });
+ show('projectHelp','<h3 id="modal-heading">'+esc(row.helpLabel||'Установка и помощь')+'</h3><div class="helpScroll" tabindex="0">'+sections.join('')+'</div>');
+}
+
+function mountExamples(box,row){
+ const examples=row.examples.filter(ex=>ex.images?.some(validPhoto));
+ const href=safeLink(row.href);
+ box.innerHTML='<div class="primaIntro"><h3>'+esc(row.title)+'</h3>'+
+  [row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')+
+  '<div class="primaActions">'+(href?'<a class="gold" href="'+href+'" '+external+'>'+esc(row.label||row.title)+' ↗</a>':'')+
+  (row.help?.length?'<button>'+esc(row.helpLabel||'Установка и помощь')+'</button>':'')+'</div></div>'+
+  '<div class="primaGallery"><div class="primaGrid"></div><div class="primaCaption"></div><div class="primaTabs"></div></div>';
+ const help=box.querySelector('.primaActions button');
+ if(help)help.onclick=()=>projectHelp(row);
+ const [grid,caption,tabs]=box.lastChild.children;
+ function select(ex,index){
+  [...tabs.children].forEach((el,k)=>el.setAttribute('aria-pressed',k===index));
+  caption.textContent=ex.body||'';
+  grid.replaceChildren();
+  const images=ex.images.filter(validPhoto);
+  const stack=images.length>1&&images.length<=3;
+  grid.classList.toggle('stack',stack);
+  let current=0;
+  const buttons=images.map((photo,i)=>{
+   const b=document.createElement('button'),img=new Image();
+   img.alt=photo.title;
+   b.title='Открыть на весь экран';
+   b.onclick=()=>{pictures=images;viewer(i)};
+   img.onload=()=>{
+    if(!b.isConnected)return;
+    const all=[...grid.querySelectorAll('img')];
+    if(all.every(el=>el.naturalWidth)){
+     grid.style.setProperty('--scale',1/all.reduce((n,el)=>n+el.naturalHeight/el.naturalWidth,0));
+    }
+   };
+   img.src=photo.image;
+   b.append(img);
+   grid.append(b);
+   return b;
+  });
+  function move(delta){
+   current=(current+delta+images.length)%images.length;
+   buttons.forEach((b,k)=>b.hidden=current!==k);
+  }
+  move(0);
+  grid.style.setProperty('--gaps',((images.length-1)*8+2)+'px');
+  if(images.length>1){
+   for(const dir of [-1,1]){
+    const b=document.createElement('button');
+    b.className='primaArrow';
+    b.textContent=dir<0?'‹':'›';
+    b.setAttribute('aria-label',dir<0?'Предыдущий пример':'Следующий пример');
+    b.onclick=()=>move(dir);
+    grid.append(b);
+   }
+  }
+ }
+ examples.forEach((ex,i)=>{
+  const b=document.createElement('button');
+  b.textContent=ex.title;
+  b.onclick=()=>select(ex,i);
+  tabs.append(b);
+ });
+ tabs.firstChild?.click();
+}
+
 function trailer(row){
  const id=String(row.video||'').match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})(?:[?&#]|$)/);
  return id?'<a class="trailer" href="'+safeLink(row.video)+'" '+external+'><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id[1]+'/hqdefault.jpg"><span>▶ '+esc(row.label||'YouTube')+'</span></a>':'';
@@ -268,7 +370,8 @@ function panelList(rows,activities){
   const url=safeLink(row.href);
   const articles=!activities&&row.articles?.length;
   const video=!activities&&trailer(row);
-  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}>${articles?'<div class="lore shelf"></div>':`<h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${video||""}${entries(row.entries)}${(activities||video)&&!url?"":`<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div>`}`}</div>`;
+  const layout=!activities&&(row.movies?.length?'movieShow':row.examples?.length?'primaShow':'');
+  return `<div role="tabpanel" tabindex="0" id="panel-${i}" aria-labelledby="project-${i}" ${i?'hidden':''}>${articles?'<div class="lore shelf"></div>':layout?'<div class="'+layout+'"></div>':`<h3>${esc(row.title)}</h3>${[row.first,row.second].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${video||""}${entries(row.entries)}${(activities||video)&&!url?"":`<div class="actions">${url?'<a class="gold" href="'+url+'" '+external+'>'+esc(row.label||'Открыть')+' ↗</a>':join()}</div>`}`}</div>`;
  });
  return '<div class="projectBar" role="tablist" aria-label="'+(activities?"Активности":"Проекты UNITE")+'">'+items.join('')+'</div>'+panels.join('');
 }
@@ -278,7 +381,9 @@ function selectPanel(i){
  buttons.forEach((button,k)=>{
   button.setAttribute('aria-selected',k===i);
   button.tabIndex=k===i?0:-1;
-  $('#panel-'+k).hidden=k!==i;
+  const panel=$('#panel-'+k);
+  panel.hidden=k!==i;
+  if(panel.hidden&&panel.querySelector('.voicePlayer iframe'))panel.querySelector('.movieStrip [aria-pressed=true]').click();
  });
  const activity=!!$('.activities');
  const image=activity?community.activities[i].image||sections[chapter].image:community.projects[i].image;
@@ -575,6 +680,9 @@ function render(){
   stage.querySelectorAll('.projectBar button').forEach((button,i)=>{
     const panel=$('#panel-'+i+' .lore');
     if(panel)mountArticles(panel,community.projects[i].articles);
+    const movie=$('#panel-'+i+' .movieShow'),examples=$('#panel-'+i+' .primaShow');
+    if(movie)mountMovies(movie,community.projects[i]);
+    if(examples)mountExamples(examples,community.projects[i]);
   });
   const bg=mediaURL(page===3?ui.chroniclesImage:ui.galleryImage);
   if(bg&&$('.album'))$('.album').style.background='linear-gradient(#061126bc,#061126ee),'+cssImage(bg)+' center/cover fixed';

@@ -153,7 +153,7 @@ content:
         type: string
         required: true
       - name: title
-        label: Название или ник
+        label: Название проекта
         type: string
         required: true
       - name: icon
@@ -162,6 +162,106 @@ content:
       - name: image
         label: Изображение
         type: image
+      - name: movies
+        label: "Озвучка · трейлеры"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+        - name: title
+          label: "Название"
+          type: string
+          required: true
+        - name: subtitle
+          label: "Подпись над заголовком"
+          type: string
+        - name: status
+          label: "Пометка на обложке"
+          type: string
+        - name: image
+          label: "Обложка"
+          type: image
+        - name: body
+          label: "Описание"
+          type: text
+        - name: video
+          label: "YouTube (оставьте пустым до выхода)"
+          type: string
+        - name: label
+          label: "Текст ссылки на YouTube"
+          type: string
+      - name: examples
+        label: "Русификатор · примеры перевода"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+        - name: title
+          label: "Вкладка"
+          type: string
+          required: true
+        - name: body
+          label: "Подпись к примерам"
+          type: text
+        - name: images
+          label: "Скриншоты"
+          type: object
+          list:
+            collapsible:
+              collapsed: true
+              summary: '{title}'
+          fields:
+          - name: title
+            label: "Описание изображения"
+            type: string
+            required: true
+          - name: image
+            label: "Скриншот"
+            type: image
+            required: true
+      - name: helpLabel
+        label: "Название ссылки и окна помощи"
+        type: string
+      - name: help
+        label: "Разделы справки"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+        - name: title
+          label: "Название раздела"
+          type: string
+          required: true
+        - name: expanded
+          label: "Открывать сразу"
+          type: boolean
+        - name: questions
+          label: "Вопросы и ответы"
+          type: object
+          list:
+            collapsible:
+              collapsed: true
+              summary: '{title}'
+          fields:
+          - name: title
+            label: "Вопрос"
+            type: string
+            required: true
+          - name: body
+            label: "Ответ"
+            type: text
+          - name: href
+            label: "Ссылка (https://)"
+            type: string
+          - name: label
+            label: "Текст ссылки"
+            type: string
       - name: articles
         label: Статьи
         description: Первая статья открывается по умолчанию. Если список заполнен, он заменяет обычное описание проекта.
