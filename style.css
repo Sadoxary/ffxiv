@@ -901,3 +901,11 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
  .books{user-select:none;cursor:grab}
  .books.dragging,.books.dragging *{cursor:grabbing!important}
 }
+
+/* Keep accordion artwork independent of the expanded text. */
+html:has(.screen.inner details){scrollbar-gutter:stable}
+.screen.inner:has(details){justify-content:flex-start}
+.screen.inner:has(details)>:is(.backdrop,.shade,.dust){position:fixed;height:100lvh}
+@media(max-width:700px){
+ .screen.inner:has(details)>.backdrop{height:48lvh}
+}
