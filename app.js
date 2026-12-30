@@ -165,16 +165,9 @@ function mountArticles(panel,rows){
   const current=results.querySelector('[aria-current=true]');
   if(current)results.scrollTop=current.offsetTop-results.offsetTop;
  };
- let index=0,first=-1,count=0;
- function choose(n){
-  index=(n+rows.length)%rows.length;
-  const mobile=innerWidth<=700,k=Math.min(rows.length,innerWidth<=950?5:7);
-  const start=mobile?Math.min(rows.length-k,Math.floor(index/k)*k):0;
-  const size=mobile?k:rows.length;
-  if(start!==first||count!==size){
-   first=start;count=size;books.replaceChildren();
-   for(let j=start;j<start+size;j++){
-    const row=rows[j],el=document.createElement('div'),btn=document.createElement('button');
+ let index=0;
+ const volumes=rows.map((row,j)=>{
+    const el=document.createElement('div'),btn=document.createElement('button');
     el.className='book';
     if(row.image){
      const img=new Image();
@@ -200,12 +193,20 @@ function mountArticles(panel,rows){
      if(row.spineY!=null&&row.spineY!=='')el.style.setProperty('--origin-y',y+'%');
     }
     btn.onclick=()=>choose(j);
-    el.append(btn);books.append(el);
-   }
-  }
+    el.append(btn);
+    return el;
+ });
+ books.append(...volumes);
+ function choose(n){
+  const mobile=matchMedia('(max-width:700px)').matches,k=Math.min(rows.length,innerWidth<=950?5:7);
+  const old=volumes[index];
+  index=(n+rows.length)%rows.length;
+  // Keep the open cover outside the native touch scroller.
+  if(old.parentNode!==books)books.insertBefore(old,volumes[volumes.indexOf(old)+1]||null);
+  if(mobile)books.before(volumes[index]);
   books.style.setProperty('--expanded',(books.clientWidth-(k-1)*(books.clientWidth*(innerWidth<=950?.08:.0715)+6))+'px');
-  [...books.children].forEach((el,j)=>{
-   const i=first+j,a=rows[i],on=i===index,btn=el.querySelector('button');
+  volumes.forEach((el,i)=>{
+   const a=rows[i],on=i===index,btn=el.querySelector('button');
    el.classList.toggle('active',on);el.querySelector('.synopsis')?.remove();
    btn.hidden=on;
    btn.title=a.label;
@@ -224,7 +225,13 @@ function mountArticles(panel,rows){
    if(url){const link=document.createElement('a');link.className='gold';link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Читать статью ↗';d.append(link)}
    el.append(d);
   });
-  if(!mobile){
+  if(mobile){
+   const spine=books.children[Math.min(index,books.childElementCount-1)];
+   if(spine){
+    const left=spine.offsetLeft-books.clientWidth/2+spine.offsetWidth/2;
+    books.scrollTo({left:Math.max(0,left),behavior:motion()});
+   }
+  }else{
    const pitch=books.clientWidth*(innerWidth<=950?.08:.0715)+6;
    const left=Math.max(0,Math.min(rows.length-k,index-Math.floor((k-1)/2)))*pitch;
    books.scrollTo({left,behavior:motion()});
@@ -277,14 +284,6 @@ function mountArticles(panel,rows){
  panel.step=dir=>choose(index+dir);
  q('.pag > button[aria-label="Предыдущая статья"]').onclick=()=>panel.step(-1);
  q('.pag > button:last-child').onclick=()=>panel.step(1);
- let start;
- books.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
- books.ontouchend=e=>{
-  if(!start||innerWidth>700)return;
-  const t=e.changedTouches[0],dx=t.clientX-start.clientX;
-  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(t.clientY-start.clientY))panel.step(-Math.sign(dx));
-  start=null;
- };
  let previousWidth=0;
  const observer=new ResizeObserver(()=>{
   if(!panel.isConnected)observer.disconnect();

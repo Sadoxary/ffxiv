@@ -776,7 +776,9 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 @media(max-width:700px){
 .screen.projects:has([role=tabpanel]:not([hidden]) .shelf){padding-top:calc(var(--head) + 99px);padding-bottom:10px}
 .projects:has([role=tabpanel]:not([hidden]) .shelf) .projectBar{gap:4px;margin-bottom:12px!important}
-.books{height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.shelf .books{position:relative;display:flex;height:auto;gap:5px;margin-top:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;overflow-anchor:none}
+.shelf .books .book{flex:0 0 max(78px,23%);scroll-snap-align:start;transition:none}
+.shelf .books img{pointer-events:none}
 .book{height:143px}.book.active{grid-row:1;grid-column:1/-1;height:auto;min-height:390px;display:flex;align-items:end}
 .synopsis{width:100%;position:relative;padding:100px 18px 20px}
 .shelf .synopsis .blurb{font-size:14px;line-height:1.42;margin-bottom:14px}
@@ -800,7 +802,7 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 .book .synopsis h3{color:#fffaf0}
 .book button b{overflow:hidden;text-overflow:ellipsis}
 @media(min-width:701px){.book .synopsis{max-height:calc(100% - 60px);overflow:auto;pointer-events:auto;background:linear-gradient(transparent,#05132670 40%)}}
-@media(max-width:700px){.book.active{grid-column:1/-1}.books{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .book button b{max-width:100%}.pag output{font-size:13px;letter-spacing:1px}}
+@media(max-width:700px){.book.active{grid-column:1/-1}.shelf .book button b{max-width:100%}.pag output{font-size:13px;letter-spacing:1px}}
 
 .shelf .contents{background:linear-gradient(#1b354eea,#07182bf7);border:1px solid #e3c18aaf;box-shadow:inset 0 1px #ffffff20,0 3px 10px #020a1880;color:#ffe1a9;border-radius:6px;transition:.2s}
 
