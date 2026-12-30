@@ -563,9 +563,9 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 @media(prefers-reduced-motion:reduce){.work{transition:none}}
 
 .screen.exhibition{isolation:isolate}
-.exhibition .reelSky{position:absolute;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);object-fit:cover;filter:blur(28px);opacity:0;transition:opacity .48s ease;z-index:-2;pointer-events:none}
+.exhibition .reelSky{position:fixed;inset:-48px;width:calc(100% + 96px);height:calc(100lvh + 96px);object-fit:cover;filter:blur(28px);opacity:0;transition:opacity .48s ease;z-index:-2;pointer-events:none}
 .exhibition .reelSky.active{opacity:1}
-.exhibition:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#040d1dce,#050e20a8 50%,#030b1bec)}
+.exhibition:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#040d1dce,#050e20a8 50%,#030b1bec)}
 @media(max-width:760px){.exhibition:before{background:linear-gradient(#030c1dee,#05122588 30%,#06112599 47%,#040e20ee 70%)}}
 @media(prefers-reduced-motion:reduce){.exhibition .reelSky{transition:none}}
 
@@ -661,7 +661,7 @@ body.flyDown .about>.tabs button[aria-pressed=true]:before{content:"";position:a
 .galleryModes a{display:flex;align-items:center;gap:7px;min-height:44px;font:600 18px var(--title);color:#d8e2f1;border-bottom:1px solid transparent}
 .galleryModes svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.4}
 .galleryModes a:hover,.galleryModes a[aria-current=true]{color:var(--gold);border-color:currentColor}
-html:has(.galleryModes){scrollbar-gutter:stable}
+html{scrollbar-gutter:stable}
 .album:has(.galleryModes) .shots{grid-column:1/-1;width:min(92%,1500px);margin:0 auto 32px;text-align:left}
 @media(min-width:901px){
  .galleryModes{justify-self:end;margin-right:4vw}
@@ -902,10 +902,14 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
  .books.dragging,.books.dragging *{cursor:grabbing!important}
 }
 
-/* Keep accordion artwork independent of the expanded text. */
-html:has(.screen.inner details){scrollbar-gutter:stable}
+/* Changing content height must not resize the artwork. */
 .screen.inner:has(details){justify-content:flex-start}
-.screen.inner:has(details)>:is(.backdrop,.shade,.dust){position:fixed;height:100lvh}
-@media(max-width:700px){
- .screen.inner:has(details)>.backdrop{height:48lvh}
+.screen.inner>:is(.backdrop,.shade,.dust){position:fixed;height:100lvh}
+.screen.album,.screen.album.exhibition{background-attachment:fixed}
+@media(max-aspect-ratio:1/1),(max-width:680px){
+ .screen.inner>.backdrop{height:56lvh}
 }
+@media(max-width:700px){
+ .screen.inner>.backdrop{height:48lvh}
+}
+.screen.projects:has([role=tabpanel]:not([hidden]) .lore)>.backdrop{height:100lvh}

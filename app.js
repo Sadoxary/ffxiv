@@ -42,7 +42,7 @@ function about(key){
   })):row.projects;
   const tabs=`<div class="tabs">${rows.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>`;
   if(row.faq)return faq(tabs);
-  if(row.kind==="jobs")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=cms2" title="Профессии FFXIV"></iframe></section>`;
+  if(row.kind==="jobs")return `<section class="about professions">${tabs}<iframe src="jobs/index.html?v=cms3" title="Профессии FFXIV"></iframe></section>`;
   const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
   const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
   return `<section class="screen inner about${key==="about"?" gamePage":""}${activities?" projects activities":row.projects?" projects":""}">${back(4,panels?.[0]?.image||row.image)}${tabs}
