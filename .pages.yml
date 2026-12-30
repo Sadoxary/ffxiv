@@ -236,9 +236,31 @@ content:
           type: string
           required: true
         - name: image
-          label: Обложка и полноэкранное изображение
+          label: Основная обложка книги
           type: image
           required: true
+        - name: spineImage
+          label: Отдельная картинка корешка
+          description: Если поле пустое, используется обложка.
+          type: image
+        - name: spineZoom
+          label: Масштаб корешка в процентах
+          type: number
+          options:
+            min: 100
+            max: 300
+        - name: spineX
+          label: Фокус по горизонтали (0 — слева, 100 — справа)
+          type: number
+          options:
+            min: 0
+            max: 100
+        - name: spineY
+          label: Фокус по вертикали (0 — сверху, 100 — снизу)
+          type: number
+          options:
+            min: 0
+            max: 100
         - name: portrait
           label: Показывать верх изображения (для портретов)
           type: boolean

@@ -752,20 +752,20 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 .book.active:before{background:linear-gradient(0deg,#030c1b 0%,#041023d9 28%,transparent 78%),linear-gradient(70deg,#051023b0,transparent 70%)}
 .book>button{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:15px;padding:0 0 24px;color:#fff4da;text-shadow:0 2px 6px black}
 .book>button b{writing-mode:vertical-rl;transform:rotate(180deg);font:600 clamp(21px,1.9vw,34px)/1 var(--title);max-height:76%;text-align:left;text-wrap:balance}
-.book>button small,.folio{letter-spacing:.18em;color:#ffdda0;font:12px Cinzel}
+.book>button small{letter-spacing:.18em;color:#ffdda0;font:12px Cinzel}
 .book>button:hover{background:#ffdf9c17;box-shadow:inset 0 -2px var(--gold)}
 .book>button:focus-visible{outline:2px solid white;outline-offset:-3px}
-.book.active>button{justify-content:start;align-items:end;padding:15px;cursor:zoom-in}
-.glass{border-radius:50%;border:1px solid #ffe4ae96;background:#051226ad;display:grid;place-items:center;width:39px;height:39px;font:26px Georgia}
+
+
 .synopsis{position:absolute;bottom:0;left:0;padding:clamp(24px,2.4vw,48px);pointer-events:none;width:var(--expanded);animation:bookReveal .38s .19s both}
 @keyframes bookReveal{from{opacity:0;transform:translateY(7px)}}
 .synopsis h3{font:600 clamp(31px,2.85vw,56px)/1.04 var(--title);margin:10px 0 14px;text-shadow:0 2px 8px #081224}
 .shelf .synopsis .blurb{font:clamp(15px,1.05vw,19px)/1.55 "Segoe UI",sans-serif;color:#fffaf2;margin:0 0 20px;max-width:62ch}
-.folio{display:flex;align-items:center;gap:12px;font:600 11px "Segoe UI";letter-spacing:.17em;text-transform:uppercase}
-.folio:after{content:"";height:1px;width:75px;background:#ffe4ae88}
 
 
-.pag{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 0;color:var(--gold)}
+
+
+.pag{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 0;color:var(--gold)}
 .pag > button{font:30px Georgia;color:var(--gold);min-width:44px;height:44px}
 .pag output{font:15px Cinzel;letter-spacing:3px}
 
@@ -785,9 +785,9 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 .pag{justify-content:space-between;gap:0}
 }
 @media(prefers-reduced-motion:reduce){.book,.synopsis{transition:none;animation:none}}
-.book:not(.active)>img{object-position:var(--focus) center}
+
 .book.active>img.race{object-position:50% top}
-.book:not(.active)>img.race{transform:scale(1.46);transform-origin:center 12%}
+
 .book>img{transition:transform .55s}
 .shelf .synopsis h3{text-transform:none;letter-spacing:normal;font-family:var(--title);text-wrap:balance}
 .shelf .book button b{letter-spacing:normal;word-spacing:normal;white-space:nowrap;font-size:clamp(20px,1.85vw,30px)}
@@ -802,11 +802,11 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
 @media(min-width:701px){.book .synopsis{max-height:calc(100% - 60px);overflow:auto;pointer-events:auto;background:linear-gradient(transparent,#05132670 40%)}}
 @media(max-width:700px){.book.active{grid-column:1/-1}.books{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .book button b{max-width:100%}.pag output{font-size:13px;letter-spacing:1px}}
 
-.shelf .glass,.shelf .contents{background:linear-gradient(#1b354eea,#07182bf7);border:1px solid #e3c18aaf;box-shadow:inset 0 1px #ffffff20,0 3px 10px #020a1880;color:#ffe1a9;border-radius:6px;transition:.2s}
-.shelf .glass{width:44px;height:44px}
+.shelf .contents{background:linear-gradient(#1b354eea,#07182bf7);border:1px solid #e3c18aaf;box-shadow:inset 0 1px #ffffff20,0 3px 10px #020a1880;color:#ffe1a9;border-radius:6px;transition:.2s}
+
 .shelf .contents{display:flex;justify-content:center;position:absolute;left:0;align-items:center;gap:12px;padding:0 18px;font:600 20px var(--title);height:46px}
 .shelf .contents:after{content:'';height:7px;width:7px;transform:translateY(-2px) rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin-left:10px}
-.shelf .contents:hover,.shelf .contents:focus-within,.book.active button:is(:hover,:focus-visible) .glass{border-color:#ffe2ae;color:#fff4d8;box-shadow:0 0 15px #f4c77c52,inset 0 0 14px #ffd79720}
+.shelf .contents:hover,.shelf .contents:focus-within{border-color:#ffe2ae;color:#fff4d8;box-shadow:0 0 15px #f4c77c52,inset 0 0 14px #ffd79720}
 @media(max-width:700px){.shelf .contents{position:relative;padding:0 9px;gap:6px;font-size:16px}.shelf .contents:after{margin:0}.shelf .contents svg{width:16px}.pag{flex-wrap:wrap}}
 @media(max-width:370px){.shelf .contents svg{display:none}}
 
@@ -893,3 +893,17 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
  .movieShow,.primaShow{display:flex;flex-direction:column;align-items:stretch;gap:12px}
  .movieStrip button{min-height:60px;font-size:19px;padding:8px}
 }
+
+.book.active>.spineOnly,.book:not(.active)>.coverOnly,.book>button[hidden],.wheelHint[hidden]{display:none}
+.book:not(.active)>img{object-position:var(--focus) var(--focus-y);transform:scale(var(--zoom,var(--default-zoom,1)));transform-origin:var(--focus) var(--origin-y,var(--default-y,50%))}
+@media(min-width:701px){
+ .book:not(.active)>img.race{--default-zoom:1.46;--default-y:12%;transform-origin:50% var(--origin-y,12%)}
+ .books{user-select:none;cursor:grab}
+ .books.dragging,.books.dragging *{cursor:grabbing!important}
+}
+.wheelHint{position:absolute;right:4px;display:flex;align-items:center;gap:8px;color:#ffdfa8;font:14px "Segoe UI",sans-serif}
+@media(max-width:700px){.wheelHint{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .wheelHint.introduce path{animation:wheelPrompt 1s ease-in-out 3}
+}
+@keyframes wheelPrompt{50%{transform:translateY(4px)}}

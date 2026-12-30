@@ -129,7 +129,7 @@ function mountArticles(panel,rows){
  const q=s=>panel.querySelector(s);
  const mobileNames={'География мира':'География','Основы эфирологии':'Эфир','Бозжа и хротгары':'Бозжа','История Уль’ды':'Уль’да','История Гридании':'Гридания','История Лимсы Ломинсы':'Лимса','«Покуда море не поглотит нас»':'Море'};
  const focus=[50,49,32,68,68,32,69,82,32,40,36,35,75,46,76];
- panel.innerHTML='<div class="books"></div><div class="pag"><button class="contents" popovertarget="bookIndex"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"/></svg>Оглавление</button><div popover id="bookIndex"><input type="search" aria-label="Поиск по статьям" placeholder="Поиск по статьям" autofocus><div class="bookResults"></div></div><button aria-label="Предыдущая статья">‹</button><output></output><button aria-label="Следующая статья">›</button></div>';
+ panel.innerHTML='<div class="books"></div><div class="pag"><button class="contents" popovertarget="bookIndex"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"/></svg>Оглавление</button><div popover id="bookIndex"><input type="search" aria-label="Поиск по статьям" placeholder="Поиск по статьям" autofocus><div class="bookResults"></div></div><button aria-label="Предыдущая статья">‹</button><span hidden class="wheelHint" title="Прокрутите колёсико или потяните полку мышью"><svg width="20" height="27" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="1" width="16" height="26" rx="8"/><path stroke-width="2.5" stroke-linecap="round" d="M10 6v4"/></svg>Листайте колёсиком</span><output></output><button aria-label="Следующая статья">›</button></div>';
  const books=q('.books'),toc=q('#bookIndex'),pad=n=>String(n).padStart(2,'0');
  rows=rows.map(a=>({...a,label:a.label||a.title||'',image:mediaURL(a.image)}));
 
@@ -178,16 +178,28 @@ function mountArticles(panel,rows){
     el.className='book';
     if(row.image){
      const img=new Image();
-     img.loading="lazy";img.src=row.image;img.alt='';
-     const id=row.image.match(/lore-(\d+)\.webp$/);
-     img.style.setProperty('--focus',((id&&focus[id[1]])||50)+'%');
+     img.loading="lazy";img.src=row.image;img.alt='';img.draggable=false;
      img.classList.toggle('race',!!row.portrait);
      el.append(img);
+     const custom=mediaURL(row.spineImage);
+     const spine=custom?new Image():img;
+     if(custom){
+      spine.loading='lazy';spine.alt='';spine.draggable=false;
+      spine.className='spineOnly';
+      spine.onerror=()=>{img.classList.remove('coverOnly');spine.remove()};
+      img.classList.add('coverOnly');
+      spine.src=custom;el.append(spine);
+     }
+     const id=(custom||row.image).match(/lore-(\d+)\.webp$/);
+     const bounded=(n,min,max,base)=>n==null||n===''||!Number.isFinite(+n)?base:Math.max(min,Math.min(max,+n));
+     const x=bounded(row.spineX,0,100,(id&&focus[id[1]])||50);
+     const y=bounded(row.spineY,0,100,50);
+     el.style.setProperty('--focus',x+'%');
+     el.style.setProperty('--focus-y',y+'%');
+     if(row.spineZoom!=null&&row.spineZoom!=='')el.style.setProperty('--zoom',bounded(row.spineZoom,100,300,100)/100);
+     if(row.spineY!=null&&row.spineY!=='')el.style.setProperty('--origin-y',y+'%');
     }
-    btn.onclick=()=>{
-     if(index!==j)choose(j);
-     else if(row.image){pictures=[row];viewer(0)}
-    };
+    btn.onclick=()=>choose(j);
     el.append(btn);books.append(el);
    }
   }
@@ -195,10 +207,10 @@ function mountArticles(panel,rows){
   [...books.children].forEach((el,j)=>{
    const i=first+j,a=rows[i],on=i===index,btn=el.querySelector('button');
    el.classList.toggle('active',on);el.querySelector('.synopsis')?.remove();
-   btn.hidden=on&&!a.image;
-   btn.title=on?'Увеличить иллюстрацию · '+a.title:a.label;
+   btn.hidden=on;
+   btn.title=a.label;
    btn.setAttribute('aria-label',btn.title);
-   btn.innerHTML=on?'<span class="glass"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>':'<b></b><small>'+roman(i+1)+'</small>';
+   btn.innerHTML=on?'':'<b></b><small>'+roman(i+1)+'</small>';
    if(!on){
     const short=mobile?mobileNames[a.label]||a.label:a.label;
     const limit=mobile?11:24;
@@ -206,9 +218,8 @@ function mountArticles(panel,rows){
     return;
    }
    const d=document.createElement('div');d.className='synopsis';
-   d.innerHTML='<div class="folio"></div><h3></h3><div class="blurb"></div>';
-   d.children[0].textContent=roman(i+1)+' ✦ '+a.label;
-   d.children[1].textContent=a.title;d.children[2].textContent=a.body||'';
+   d.innerHTML='<h3></h3><div class="blurb"></div>';
+   d.children[0].textContent=a.title;d.children[1].textContent=a.body||'';
    const url=safeLink(a.href);
    if(url){const link=document.createElement('a');link.className='gold';link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Читать статью ↗';d.append(link)}
    el.append(d);
@@ -218,11 +229,51 @@ function mountArticles(panel,rows){
    const left=Math.max(0,Math.min(rows.length-k,index-Math.floor((k-1)/2)))*pitch;
    books.scrollTo({left,behavior:motion()});
   }
+  requestAnimationFrame(updateHint);
   q('.pag output').textContent=pad(index+1)+' / '+rows.length;
  }
 
  function motion(){return matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}
  let target=0,last=0;
+ const hint=q('.wheelHint');
+ let drag=null,blockClick=false;
+ function updateHint(){
+  hint.hidden=innerWidth<=700||books.scrollWidth<=books.clientWidth+1;
+  if(!hint.hidden){
+   try{
+    if(!localStorage.getItem('unite-wheel')){
+     hint.classList.add('introduce');
+     localStorage.setItem('unite-wheel','1');
+    }
+   }catch{}
+  }
+ }
+ books.onpointerdown=e=>{
+  blockClick=false;
+  if(e.pointerType!=='mouse'||e.button!==0||innerWidth<=700||e.target.closest('a,input'))return;
+  drag={id:e.pointerId,x:e.clientX,left:books.scrollLeft};
+ };
+ books.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId||!(e.buttons&1))return;
+  const dx=e.clientX-drag.x;
+  if(!blockClick){
+   if(Math.abs(dx)<6||books.scrollWidth<=books.clientWidth+1)return;
+   books.setPointerCapture(e.pointerId);
+   books.classList.add('dragging');
+   blockClick=true;
+   last=0;
+  }
+  books.scrollTo({left:drag.left-dx,behavior:'instant'});
+ };
+ books.onlostpointercapture=books.onpointerup=books.onpointercancel=()=>{
+  drag=null;
+  books.classList.remove('dragging');
+ };
+ books.addEventListener('click',e=>{
+  if(blockClick&&e.detail){e.preventDefault();e.stopPropagation()}
+  blockClick=false;
+ },true);
+
  panel.closest('.screen').addEventListener('wheel',e=>{
   if(!panel.offsetWidth||dialog.open||toc.matches(':popover-open')||e.ctrlKey||e.metaKey||!e.deltaY||innerWidth<=700||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   if(document.documentElement.scrollHeight>innerHeight+1)return;
