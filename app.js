@@ -129,7 +129,7 @@ function mountArticles(panel,rows){
  const q=s=>panel.querySelector(s);
  const mobileNames={'География мира':'География','Основы эфирологии':'Эфир','Бозжа и хротгары':'Бозжа','История Уль’ды':'Уль’да','История Гридании':'Гридания','История Лимсы Ломинсы':'Лимса','«Покуда море не поглотит нас»':'Море'};
  const focus=[50,49,32,68,68,32,69,82,32,40,36,35,75,46,76];
- panel.innerHTML='<div class="books"></div><div class="pag"><button class="contents" popovertarget="bookIndex"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"/></svg>Оглавление</button><div popover id="bookIndex"><input type="search" aria-label="Поиск по статьям" placeholder="Поиск по статьям" autofocus><div class="bookResults"></div></div><button aria-label="Предыдущая статья">‹</button><span hidden class="wheelHint" title="Прокрутите колёсико или потяните полку мышью"><svg width="20" height="27" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="1" width="16" height="26" rx="8"/><path stroke-width="2.5" stroke-linecap="round" d="M10 6v4"/></svg>Листайте колёсиком</span><output></output><button aria-label="Следующая статья">›</button></div>';
+ panel.innerHTML='<div class="books"></div><div class="pag"><button class="contents" popovertarget="bookIndex"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1"/></svg>Оглавление</button><div popover id="bookIndex"><input type="search" aria-label="Поиск по статьям" placeholder="Поиск по статьям" autofocus><div class="bookResults"></div></div><button aria-label="Предыдущая статья">‹</button><output></output><button aria-label="Следующая статья">›</button></div>';
  const books=q('.books'),toc=q('#bookIndex'),pad=n=>String(n).padStart(2,'0');
  rows=rows.map(a=>({...a,label:a.label||a.title||'',image:mediaURL(a.image)}));
 
@@ -229,25 +229,12 @@ function mountArticles(panel,rows){
    const left=Math.max(0,Math.min(rows.length-k,index-Math.floor((k-1)/2)))*pitch;
    books.scrollTo({left,behavior:motion()});
   }
-  requestAnimationFrame(updateHint);
   q('.pag output').textContent=pad(index+1)+' / '+rows.length;
  }
 
  function motion(){return matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}
  let target=0,last=0;
- const hint=q('.wheelHint');
  let drag=null,blockClick=false;
- function updateHint(){
-  hint.hidden=innerWidth<=700||books.scrollWidth<=books.clientWidth+1;
-  if(!hint.hidden){
-   try{
-    if(!localStorage.getItem('unite-wheel')){
-     hint.classList.add('introduce');
-     localStorage.setItem('unite-wheel','1');
-    }
-   }catch{}
-  }
- }
  books.onpointerdown=e=>{
   blockClick=false;
   if(e.pointerType!=='mouse'||e.button!==0||innerWidth<=700||e.target.closest('a,input'))return;
