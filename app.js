@@ -484,6 +484,7 @@ function routeFor(key,i){
 
 function credit(row){
  return (row.author?'<strong class="credit">'+escapeText(row.author)+'</strong>':'')+
+   (row.recipient?'<span class="giftRecipient">Для '+esc(row.recipient)+'</span>':'')+
    (row.description?'<p class="description">'+escapeText(row.description)+'</p>':'');
 }
 let request=0;
@@ -491,13 +492,22 @@ const validPhoto=row=>row?.title && /^\/ffxiv\/media\/[^?#]+\.(png|jpe?g|avif|we
 function eventPath(title){
  return '#chronicles/'+encodeURIComponent(title);
 }
+function publicationParts(event){
+ const mode=event.publication||(event.stories?.length?'article':'gallery');
+ return {
+  stories:mode==='gallery'?[]:event.stories||[],
+  works:mode==='article'?[]:(event.works||[]).filter(validPhoto)
+ };
+}
 function folders(box,events){
  box.classList.add('folders');
  const cards=list=>list.map(event=>{
-   const count=event.works?.filter(validPhoto).length||0;
+   const {stories,works}=publicationParts(event);
+   const count=works.length;
+   const archiveLabel=[stories.length?esc(ui.story):'',count?esc(ui.works)+' · '+count:''].filter(Boolean).join(' · ');
    return `<a class="folder${eventCurrent(event)?' featured':''}" href="${escapeText(eventPath(event.title))}">
      <img loading="lazy" src="${escapeText(event.image)}" alt="">
-     <div><small class="label">${eventCurrent(event)?esc(event.dates||ui.upcoming):event.stories?.length?esc(ui.story):count?esc(ui.works)+' · '+count:esc(event.dates||'Завершено')}</small>
+     <div><small class="label">${eventCurrent(event)?esc(event.dates||ui.upcoming):archiveLabel||esc(event.dates||'Завершено')}</small>
      <h3>${escapeText(event.title)}</h3>${credit(event)}${eventCurrent(event)?'<span class="gold">'+esc(ui.details)+'</span>':''}</div></a>`;
  }).join('');
  const live=events.filter(e=>eventCurrent(e)),past=events.filter(e=>!eventCurrent(e));
@@ -649,7 +659,7 @@ function renderMoments(box,stories){
      photos.forEach((p,i)=>{
        const button=document.createElement('button');
        button.innerHTML='<img loading="lazy" src="'+esc(p.image)+'" alt=""><span>'+esc(p.title)+'</span>';
-       button.onclick=()=>{pictures=photos;viewer(i)};
+       button.onclick=()=>viewer(i,photos);
        images.append(button);
      });
      item.append(images);
@@ -678,16 +688,23 @@ function album(history){
      const heading=box.previousElementSibling;
      heading.previousElementSibling.innerHTML='<a href="#chronicles">← '+esc(ui.back)+'</a>';
      heading.textContent=event?.title||'Альбом не найден';
-     if(event?.stories?.length)return renderMoments(box,event.stories);
+     const {stories,works}=publicationParts(event||{});
+     if(stories.length&&!works.length&&!eventCurrent(event))return renderMoments(box,stories);
+     if(stories.length){
+       const article=document.createElement('div');
+       box.before(article);
+       renderMoments(article,stories);
+       if(works.length)box.closest('.album').classList.add('combined');
+     }
      if(event)heading.insertAdjacentHTML('afterend','<div class="summary">'+eventInfo(event)+'</div>');
-     rows=event?.works||[];
+     rows=works;
    }
    pictures=rows.filter(validPhoto);
    if(history&&pictures.length){
      box.closest('.album').classList.add('exhibition');
      const title=document.createElement('div');
      title.className='albumTitle';
-     box.before(title);
+     box.parentElement.querySelector('h2').before(title);
      title.append(box.parentElement.querySelector('h2'),box.parentElement.querySelector('.summary'));
      box.insertAdjacentHTML('beforebegin',modes);
    }
@@ -790,8 +807,8 @@ function show(type,html){
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;
 }
-function viewer(i){
-  const item=pictures[i];
+function viewer(i,source=pictures){
+  const item=source[i];
   show('viewer',`<div class="zoomStage"><img draggable="false" id="modal-heading" src="${escapeText(item.image)}" alt="${escapeText(item.title)}"></div>
     <div class="zoomTools"><button aria-label="Уменьшить" data-zoom="-1"></button><button aria-label="Увеличить" data-zoom="1"></button></div>`);
   const area=content.querySelector('.zoomStage'),img=area.firstChild;
@@ -911,10 +928,12 @@ dialog.addEventListener('close',()=>{content.innerHTML=''});
 $('#close').onclick=()=>dialog.close();
 
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
-window.addEventListener('hashchange',()=>{
+window.addEventListener('hashchange',event=>{
+  const stayAtGallery=$('.combined .galleryModes')&&new URL(event.oldURL).hash.replace(/\/grid$/,'')===location.hash.replace(/\/grid$/,'');
   if(dialog.open)dialog.close();
   if(location.hash.includes("/"))upper=false;
   render();window.scrollTo(0,0);stage.focus({preventScroll:true});
+  if(stayAtGallery)requestAnimationFrame(()=>$('.combined .galleryModes')?.scrollIntoView({block:'start'}));
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);

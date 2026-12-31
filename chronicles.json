@@ -4,6 +4,7 @@
     "image": "/ffxiv/media/unite-3.webp",
     "description": "Арт-ивент UNITE. Подробности и условия участия — в нашем Discord.",
     "status": "current",
+    "publication": "both",
     "join": "https://discord.gg/QdpbY6YZv"
   },
   {
@@ -11,6 +12,7 @@
     "image": "/ffxiv/media/20261116002914-1.webp",
     "description": "Конкурс скриншотов · Завершён",
     "status": "past",
+    "publication": "gallery",
     "works": [
       {
         "title": "Lin Lyn [Sagittarius]",
@@ -44,6 +46,7 @@
     "image": "/ffxiv/media/unite-7.webp",
     "description": "Конкурс скриншотов · 16 декабря 2025 · Завершён",
     "status": "past",
+    "publication": "gallery",
     "works": [
       {
         "title": "Fenny Arda ",
@@ -76,6 +79,7 @@
     "title": "Моменты UNITE",
     "image": "/ffxiv/media/auto-382444bd2851c840ba37b0f2.webp",
     "status": "past",
+    "publication": "article",
     "stories": [
       {
         "title": "Как мы вайпнули таблицу для Chaotic",

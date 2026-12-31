@@ -649,9 +649,20 @@ content:
     - name: body
       label: Подпись
       type: text
+  - name: publication
+    label: Формат публикации
+    type: select
+    required: true
+    default: gallery
+    description: Формат независим от статуса. В совместном режиме сначала идут тексты из «Историй», затем «Работы участников». Пустые блоки скрыты.
+    options:
+      values:
+        - { value: gallery, label: Галерея }
+        - { value: article, label: Статья }
+        - { value: both, label: Статья + галерея }
   - name: stories
     label: Истории
-    description: Перетаскивайте истории в нужном порядке. После сохранения сайт покажет их сверху вниз в том же порядке.
+    description: Добавьте один блок для статьи или несколько для отдельных глав. Их порядок можно менять перетаскиванием.
     type: object
     list:
       collapsible:
@@ -709,6 +720,9 @@ content:
       required: true
     - name: author
       label: Автор или соавторы через запятую
+      type: string
+    - name: recipient
+      label: Получатель подарка (если есть)
       type: string
     - name: description
       label: Описание

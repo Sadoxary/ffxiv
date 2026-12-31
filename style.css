@@ -915,3 +915,11 @@ dialog.viewer{width:100%;height:100dvh;max-height:none;max-width:none;border:0;m
  .screen.inner>.backdrop{height:48lvh}
 }
 .screen.projects:has([role=tabpanel]:not([hidden]) .lore)>.backdrop{height:100lvh}
+
+.giftRecipient{display:block;color:#ffdfa8;font-size:16px}
+.album.combined>div{display:block}
+.album.combined .moments{max-width:1300px;width:90%;margin:32px auto;text-align:left}
+.album.combined .galleryModes{scroll-margin-top:var(--head);border-top:1px solid var(--edge);margin:0 5% 22px;padding-top:16px}
+.album.combined .albumTitle{padding:10px 5%}
+.album.combined>div>.label{margin:18px 5% 0}
+.album.combined .moment article:only-child{margin-inline:auto}
