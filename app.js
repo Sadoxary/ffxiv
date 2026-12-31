@@ -396,7 +396,7 @@ function mountExamples(box,row){
   const thumb=strip.children[current];
   if(thumb)strip.scrollLeft=thumb.offsetLeft-(strip.clientWidth-thumb.offsetWidth)/2;
  }
- zoom.onclick=()=>{pictures=slides;viewer(current)};
+ zoom.onclick=()=>viewer(current,slides,zoom);
  if(slides.length>1){
   strip.className='movieStrip primaStrip';
   frame.after(strip);
@@ -514,10 +514,10 @@ function folders(box,events){
  box.innerHTML=(live.length?cards(live):'')+(past.length?'<h3>'+esc(ui.past)+'</h3>'+cards(past):'')||'<p>Событий пока нет.</p>';
 }
 let reel=null;
-function mountReel(box,items){
+function mountReel(box,items,index=0){
  const n=items.length;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,timer,paused=reduced.matches,busy=false,start,dragged=false;
+ let timer,paused=reduced.matches,busy=false,start,dragged=false;
  const page=box.closest('.album');
  page.classList.add('exhibition');
  const skies=[new Image(),new Image()];
@@ -556,7 +556,7 @@ function mountReel(box,items){
   else img.onload=fit;
   return el;
  }
- for(let i=n>1?-2:0;i<=(n>1?2:0);i++)film.append(card(i));
+ for(let i=n>1?-2:0;i<=(n>1?2:0);i++)film.append(card(index+i));
  function schedule(){
   clearTimeout(timer);
   if(!paused&&n>1&&box.isConnected)timer=setTimeout(()=>{
@@ -624,7 +624,7 @@ function mountReel(box,items){
     const r=button.firstElementChild.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom)return;
   }
-  viewer(index);
+  viewer(index,items,button);
  };
  let last=-Infinity;
  box.onwheel=e=>{
@@ -636,7 +636,7 @@ function mountReel(box,items){
   e.preventDefault();
   if(performance.now()-last>550){step(Math.sign(delta));last=performance.now()}
  };
- reel={step,stop:()=>clearTimeout(timer)};
+ reel={step,get index(){return index},stop:()=>clearTimeout(timer)};
 
  paint();
 }
@@ -659,7 +659,7 @@ function renderMoments(box,stories){
      photos.forEach((p,i)=>{
        const button=document.createElement('button');
        button.innerHTML='<img loading="lazy" src="'+esc(p.image)+'" alt=""><span>'+esc(p.title)+'</span>';
-       button.onclick=()=>viewer(i,photos);
+       button.onclick=()=>viewer(i,photos,button);
        images.append(button);
      });
      item.append(images);
@@ -708,11 +708,29 @@ function album(history){
      title.append(box.parentElement.querySelector('h2'),box.parentElement.querySelector('.summary'));
      box.insertAdjacentHTML('beforebegin',modes);
    }
-   if(!grid&&pictures.length)return mountReel(box,pictures);
+   let index=0;
+   function display(box,grid){
+     if(!grid&&pictures.length)return mountReel(box,pictures,index);
    box.innerHTML=pictures.map((row,i)=>{
      const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
      return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
    }).join('')||(history?'':'<p>Публикаций пока нет.</p>');
+   }
+   display(box,grid);
+   const modesBar=box.parentElement.querySelector('.galleryModes');
+   if(modesBar&&pictures.length)modesBar.switchView=()=>{
+     const old=modesBar.nextElementSibling;
+     const next=document.createElement('div');
+     next.className='shots';
+     const links=modesBar.querySelectorAll('a');
+     links.forEach(link=>link.setAttribute('aria-current',String(link.hash===location.hash)));
+     if(reel){index=reel.index;reel.stop();reel=null}
+     modesBar.closest('.album').querySelectorAll('.reelSky').forEach(el=>el.remove());
+     old.replaceWith(next);
+     display(next,links[1].hash===location.hash);
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+       next.animate([{opacity:.25},{opacity:1}],{duration:240,easing:'ease-out'});
+   };
  }).catch(()=>{if(token===request&&$('.shots'))$('.shots').textContent='Не удалось загрузить публикации. Обновите страницу.'});
  return '<section class="screen album'+(history?'':' exhibition')+'"><div><span class="label">'+esc(site.label)+'</span><h2>'+esc(history?ui.chroniclesTitle:ui.galleryTitle)+'</h2>'+(history?'':modes)+'<div class="shots">Загрузка…</div></div></section>';
 }
@@ -807,12 +825,54 @@ function show(type,html){
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;
 }
-function viewer(i,source=pictures){
+function viewer(i,source=pictures,trigger){
+  const origin=trigger?.querySelector('img')?.getBoundingClientRect();
   const item=source[i];
   show('viewer',`<div class="zoomStage"><img draggable="false" id="modal-heading" src="${escapeText(item.image)}" alt="${escapeText(item.title)}"></div>
     <div class="zoomTools"><button aria-label="Уменьшить" data-zoom="-1"></button><button aria-label="Увеличить" data-zoom="1"></button></div>`);
   const area=content.querySelector('.zoomStage'),img=area.firstChild;
   const [minus,plus]=content.querySelectorAll('[data-zoom]');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const timing={duration:380,easing:'cubic-bezier(.2,.7,.25,1)'};
+    dialog.animate([{opacity:0},{opacity:1}],timing);
+    const thumbnailTransform=()=>{
+      if(!img.naturalWidth)return 'scale(.9)';
+      const w=area.clientWidth,h=area.clientHeight;
+      const fit=Math.min(w/img.naturalWidth,h/img.naturalHeight);
+      return origin?.width
+        ? 'translate('+(origin.x+(origin.width-w)/2)+'px,'+(origin.y+(origin.height-h)/2)+'px) scale('+Math.min(1,origin.width/(img.naturalWidth*fit),origin.height/(img.naturalHeight*fit))+')'
+        : 'scale(.9)';
+    };
+    let closing=false;
+    const dismiss=()=>{
+      if(closing)return;
+      closing=true;
+      const exit={duration:280,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
+      img.animate([{offset:1,transform:thumbnailTransform(),opacity:.35}],exit);
+      const fade=dialog.animate([{offset:1,opacity:0}],exit);
+      fade.onfinish=()=>{
+        if(img.isConnected&&dialog.open)dialog.close();
+        fade.cancel();
+      };
+      dialog.addEventListener('close',()=>fade.cancel(),{once:true});
+    };
+    dialog.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();dismiss()}};
+    dialog.oncancel=e=>{e.preventDefault();dismiss()};
+    $('#close').onclick=dismiss;
+    dialog.addEventListener('close',()=>{
+      dialog.onkeydown=dialog.oncancel=null;
+      $('#close').onclick=()=>dialog.close();
+    },{once:true});
+    const enter=()=>{
+      if(closing||!img.isConnected||!dialog.open)return;
+      const start=thumbnailTransform();
+      const opening=img.animate([{transform:start,opacity:.35},{transform:'none',opacity:1}],timing);
+      for(const type of ['wheel','pointerdown'])area.addEventListener(type,()=>opening.cancel(),{once:true,signal:controller.signal});
+      opening.finished.catch(()=>{}).finally(()=>controller.abort());
+    };
+    const controller=new AbortController();
+    if(img.naturalWidth)enter();else img.addEventListener('load',enter,{once:true});
+  }
   let zoom=1,x=0,y=0;
   function paint(){
     if(!img.naturalWidth)return;
@@ -913,6 +973,7 @@ document.addEventListener('click',event=>{
   if(button){
     const key=button.dataset.do, i=Number(button.dataset.i);
     if(key==='chapter')pick(key,i);
+    else if(key==='photo')viewer(i,pictures,button);
     else actions[key](i);
   }
   if(event.target.closest('a[href^="#"]')){
@@ -929,11 +990,17 @@ $('#close').onclick=()=>dialog.close();
 
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
 window.addEventListener('hashchange',event=>{
-  const stayAtGallery=$('.combined .galleryModes')&&new URL(event.oldURL).hash.replace(/\/grid$/,'')===location.hash.replace(/\/grid$/,'');
+  const bar=$('.galleryModes');
+  if(bar?.switchView&&[...bar.querySelectorAll('a')].some(a=>a.hash===location.hash)){
+    if(dialog.open)dialog.close();
+    rememberSection();
+    bar.switchView();
+    return;
+  }
   if(dialog.open)dialog.close();
   if(location.hash.includes("/"))upper=false;
   render();window.scrollTo(0,0);stage.focus({preventScroll:true});
-  if(stayAtGallery)requestAnimationFrame(()=>$('.combined .galleryModes')?.scrollIntoView({block:'start'}));
+
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
@@ -970,7 +1037,7 @@ async function start(){
    return fallback;
  }
  const defaults={"brand": "FFXIV Unite", "subtitle": "СНГ сообщество", "home": "Главная", "community": "О нас", "about": "Об игре", "chronicles": "Хроники UNITE", "gallery": "Галерея", "label": "FFXIV ✦ UNITE", "gameLabel": "Final Fantasy XIV Online"};
- const captions={"faq": "Частые вопросы", "faqTitle": "Частые вопросы", "faqImage": "/ffxiv/media/unite-5.webp", "jobs": "Профессии", "galleryTitle": "Галерея", "chroniclesTitle": "Хроники UNITE", "announcement": "Анонс", "upcoming": "Анонс UNITE", "past": "Прошедшие события", "details": "Подробнее", "participants": "Участники", "join": "Принять участие", "back": "Все события", "achievement": "Достижение получено", "download": "Скачать", "story": "История", "works": "Работ", "soon": "Альбом готовится"};
+ const captions={"faq": "Частые вопросы", "faqTitle": "Частые вопросы", "faqImage": "/ffxiv/media/unite-5.webp", "jobs": "Профессии", "galleryTitle": "Галерея", "chroniclesTitle": "Хроники UNITE", "announcement": "Анонс", "upcoming": "Анонс UNITE", "past": "Прошедшие события", "details": "Подробнее", "participants": "Участники", "join": "Принять участие", "back": "Все события", "achievement": "Достижение получено", "download": "Скачать", "story": "История", "works": "Галерея", "soon": "Альбом готовится"};
  let activities,timer;
  [settings,sections,questions,community,events,site,ui,activities,projectsPage,creatorPage,timer]=await Promise.all([
    load('home',{subtitle:'СНГ сообщество',game:'Final Fantasy XIV'}),
