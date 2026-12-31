@@ -603,9 +603,23 @@ content:
   - name: description
     label: Дата и описание события
     type: text
-  - name: announcement
-    label: Показывать в анонсах и на главной
-    type: boolean
+  - name: status
+    label: Статус события
+    type: select
+    required: true
+    default: current
+    description: Текущие события видны вверху Хроник. Первое из них попадает на главную. Завершённые переходят в «Прошедшие события».
+    options:
+      values:
+        - { value: current, label: Текущее }
+        - { value: past, label: Завершено }
+        - { value: auto, label: По дате окончания }
+  - name: endDate
+    label: Последний день события (МСК)
+    type: date
+    description: Только для статуса «По дате окончания». Событие перейдёт в архив в полночь после этой даты. Без даты останется текущим.
+    options:
+      format: yyyy-MM-dd
   - name: dates
     label: Даты проведения
     type: string

@@ -3,14 +3,14 @@
     "title": "Тайный Санта 2026",
     "image": "/ffxiv/media/unite-3.webp",
     "description": "Арт-ивент UNITE. Подробности и условия участия — в нашем Discord.",
-    "announcement": true,
+    "status": "current",
     "join": "https://discord.gg/QdpbY6YZv"
   },
   {
     "title": "Прощай Dawntrail",
     "image": "/ffxiv/media/20261116002914-1.webp",
     "description": "Конкурс скриншотов · Завершён",
-    "announcement": false,
+    "status": "past",
     "works": [
       {
         "title": "Lin Lyn [Sagittarius]",
@@ -43,7 +43,7 @@
     "title": "Подземелье вкусностей",
     "image": "/ffxiv/media/unite-7.webp",
     "description": "Конкурс скриншотов · 16 декабря 2025 · Завершён",
-    "announcement": false,
+    "status": "past",
     "works": [
       {
         "title": "Fenny Arda ",
@@ -75,7 +75,7 @@
   {
     "title": "Моменты UNITE",
     "image": "/ffxiv/media/auto-382444bd2851c840ba37b0f2.webp",
-    "announcement": false,
+    "status": "past",
     "stories": [
       {
         "title": "Как мы вайпнули таблицу для Chaotic",

@@ -90,8 +90,33 @@ function updateClock(){
  clock.textContent=left>0?($('.home')?community.name:date)+' · '+d+' дн. '+time:community.name+' · '+date;
 }
 setInterval(updateClock,1000);
+function eventCurrent(event,now=Date.now()){
+ if(event.status==='auto'){
+  // The chosen calendar day is inclusive in Moscow (UTC+3).
+  const end=Date.parse(event.endDate+'T00:00:00+03:00');
+  return !Number.isFinite(end)||now<end+86400000;
+ }
+ return event.status?event.status==='current':event.announcement===true;
+}
+function watchEvents(){
+ const scheduled=events.filter(e=>e.status==='auto');
+ if(!scheduled.length)return;
+ let active=scheduled.filter(e=>eventCurrent(e)).length;
+ function refresh(){
+  const count=scheduled.filter(e=>eventCurrent(e)).length;
+  if(count===active)return;
+  active=count;
+  const bulletin=$('.home .bulletin');
+  if(bulletin){bulletin.outerHTML=news();updateClock()}
+  if(location.hash==='#chronicles'&&$('.folders'))folders($('.folders'),events.filter(validPhoto));
+  const event=scheduled.find(e=>eventPath(e.title)===location.hash.replace(/\/grid$/,''));
+  if(event&&$('.eventInfo'))$('.eventInfo').outerHTML=eventInfo(event);
+ }
+ setInterval(refresh,1000);
+ document.addEventListener('visibilitychange',refresh);
+}
 function news(){
- const event=events.find(e=>e.announcement&&validPhoto(e));
+ const event=events.find(e=>eventCurrent(e)&&validPhoto(e));
  return '<div class="bulletin">'+(countdown()?'<a href="#about/evercold">'+countdown()+'</a>':'')+
  (event?'<a href="'+esc(eventPath(event.title))+'">' +esc(ui.announcement)+' · '+esc(event.title)+' ↗</a>':'')+'</div>';
 }
@@ -101,8 +126,8 @@ function author(p){
 }
 function eventInfo(e){
  const url=safeLink(e.join);
- return '<div class="eventInfo">'+(e.announcement?'<img class="poster" src="'+esc(e.image)+'" alt="">':'')+
- '<div>'+esc(e.dates)+credit(e)+(e.announcement&&url?'<a class="gold" href="'+url+'" '+external+'>'+esc(e.joinLabel||ui.join)+'</a>':'')+
+ return '<div class="eventInfo">'+(eventCurrent(e)?'<img class="poster" src="'+esc(e.image)+'" alt="">':'')+
+ '<div>'+esc(e.dates)+credit(e)+(eventCurrent(e)&&url?'<a class="gold" href="'+url+'" '+external+'>'+esc(e.joinLabel||ui.join)+'</a>':'')+
  (e.participants?.length?'<h3>'+esc(ui.participants)+'</h3>'+e.participants.map(author).join(''):'')+'</div></div>';
 }
 function entries(rows=[]){
@@ -470,12 +495,12 @@ function folders(box,events){
  box.classList.add('folders');
  const cards=list=>list.map(event=>{
    const count=event.works?.filter(validPhoto).length||0;
-   return `<a class="folder${event.announcement?' featured':''}" href="${escapeText(eventPath(event.title))}">
+   return `<a class="folder${eventCurrent(event)?' featured':''}" href="${escapeText(eventPath(event.title))}">
      <img loading="lazy" src="${escapeText(event.image)}" alt="">
-     <div><small class="label">${event.announcement?esc(event.dates||ui.upcoming):event.stories?.length?esc(ui.story):count?esc(ui.works)+' · '+count:esc(ui.soon)}</small>
-     <h3>${escapeText(event.title)}</h3>${credit(event)}${event.announcement?'<span class="gold">'+esc(ui.details)+'</span>':''}</div></a>`;
+     <div><small class="label">${eventCurrent(event)?esc(event.dates||ui.upcoming):event.stories?.length?esc(ui.story):count?esc(ui.works)+' · '+count:esc(event.dates||'Завершено')}</small>
+     <h3>${escapeText(event.title)}</h3>${credit(event)}${eventCurrent(event)?'<span class="gold">'+esc(ui.details)+'</span>':''}</div></a>`;
  }).join('');
- const live=events.filter(e=>e.announcement),past=events.filter(e=>!e.announcement);
+ const live=events.filter(e=>eventCurrent(e)),past=events.filter(e=>!eventCurrent(e));
  box.innerHTML=(live.length?cards(live):'')+(past.length?'<h3>'+esc(ui.past)+'</h3>'+cards(past):'')||'<p>Событий пока нет.</p>';
 }
 let reel=null;
@@ -937,6 +962,7 @@ async function start(){
  for(const key in defaults)if(!site[key])site[key]=defaults[key];
  ui={...captions,...ui};
  community={...community,...timer,name:timer.name||'Evercold',activities:activities.items||[],projects:projectsPage.items||[],creators:creatorPage.items||[]};
+ watchEvents();
  sections.splice(1,0,{tab:ui.faq,faq:true});
  sections.splice(3,0,{kind:'jobs',tab:ui.jobs},{kind:'activities',tab:activities.tab||'Активности',title:activities.title||'Чем заняться вместе'});
  render();
